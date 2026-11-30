@@ -23,7 +23,7 @@ from summarize import get_or_create_summary, is_placeholder_summary, should_refr
 from transcription.gemini import gemini_outage
 from transcripts import get_or_create_transcript
 from utils import parse_date, read_text, write_json
-from youtube_channels import latest_channel_video_urls
+from youtube_channels import recent_channel_video_urls
 
 
 @dataclass
@@ -136,6 +136,8 @@ def discover_items(settings: Settings, publication_cutoff: date | None, stats: R
     for channel in channels:
         source_name = str(channel.get("name") or "").strip() or None
         content_type = str(channel.get("content_type") or "").strip() or None
+        channel_urls, listed_too_old = recent_channel_video_urls([channel], publication_cutoff)
+        stats.skipped_outside_window += listed_too_old
         queued_links.extend(
             RegistryLink(
                 url=url,
@@ -144,7 +146,7 @@ def discover_items(settings: Settings, publication_cutoff: date | None, stats: R
                 filter_by_publication_window=True,
                 require_publication_date=True,
             )
-            for url in latest_channel_video_urls([channel])
+            for url in channel_urls
         )
     queued_links = _dedupe_links(queued_links)
 
