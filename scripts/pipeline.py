@@ -14,15 +14,16 @@ from mistral_batch import SummaryBatchItem, summarize_with_mistral_batch
 from project_paths import INBOX, METADATA
 from public_epub import publish_public_epub
 from resources import find_resource, is_summarized_resource, list_resources, write_resource
-from unresolved import abandoned_items, clear_resolved, load_unresolved, record_unavailable, retryable_items
+from unresolved import DEFERRED_PREFIX, abandoned_items, clear_resolved, load_unresolved, record_unavailable, retryable_items
 from send_to_kindle import maybe_send_to_kindle
 from source_registry import RegistryLink, load_source_registry, registry_links, registry_youtube_channels
 from sources import MediaItem, read_inbox, resolve_link
 from substack import build_substack_post, substack_status
 from summarize import get_or_create_summary, is_placeholder_summary, should_refresh_summary, summary_path_for
+from transcription.gemini import gemini_outage
 from transcripts import get_or_create_transcript
 from utils import parse_date, read_text, write_json
-from youtube_channels import latest_channel_video_urls
+from youtube_channels import recent_channel_video_urls
 
 
 @dataclass
@@ -69,15 +70,14 @@ def update_knowledge_base(settings: Settings) -> RunStats:
             metadata.append(row)
             # Record it durably: last_run.json is gitignored and overwritten, so
             # without this the item vanishes once the publication window moves.
-            record_unavailable(item, "no transcript could be obtained")
+            record_unavailable(item, _failure_reason(item))
             print(f"Skipping resource without transcript: {item.title}")
             stats.unavailable_transcripts += 1
             continue
 
-        clear_resolved(item.id)
-
         existing_resource = find_resource(item.id)
         if existing_resource and is_summarized_resource(existing_resource):
+            clear_resolved(item.id)
             row["summary_path"] = ""
             row["resource_path"] = str(existing_resource)
             metadata.append(row)
@@ -135,6 +135,8 @@ def discover_items(settings: Settings, publication_cutoff: date | None, stats: R
     for channel in channels:
         source_name = str(channel.get("name") or "").strip() or None
         content_type = str(channel.get("content_type") or "").strip() or None
+        channel_urls, listed_too_old = recent_channel_video_urls([channel], publication_cutoff)
+        stats.skipped_outside_window += listed_too_old
         queued_links.extend(
             RegistryLink(
                 url=url,
@@ -143,7 +145,7 @@ def discover_items(settings: Settings, publication_cutoff: date | None, stats: R
                 filter_by_publication_window=True,
                 require_publication_date=True,
             )
-            for url in latest_channel_video_urls([channel])
+            for url in channel_urls
         )
     queued_links = _dedupe_links(queued_links)
 
@@ -323,9 +325,16 @@ def _write_resource_metadata(
         metadata.append(row)
         print(f"Skipping resource without generated summary: {item.title}")
         stats.placeholder_summaries += 1
+        # The transcript is saved, so a retry only needs a summary. Without this
+        # record the item is lost once the window moves past it. A summary
+        # failure is the model's outage, not the item's, so it is deferred.
+        record_unavailable(item, f"{DEFERRED_PREFIX} summary generation failed")
         return
 
     resource_path = write_resource(item, summary_path, transcript_path, transcript_method)
+    # Only an item with a written resource is resolved; clearing it as soon as
+    # a transcript existed lost every item whose summary then failed.
+    clear_resolved(item.id)
     summary_path.unlink(missing_ok=True)
     row["summary_path"] = str(summary_path)
     row["resource_path"] = str(resource_path)
@@ -342,3 +351,16 @@ def _dedupe_links(links: list[RegistryLink]) -> list[RegistryLink]:
         seen.add(link.url)
         unique.append(link)
     return unique
+
+
+def _failure_reason(item: MediaItem) -> str:
+    """Why an item produced no transcript, for the unresolved ledger.
+
+    A YouTube item that failed while Gemini was out (billing, key, quota) is
+    deferred: the outage, not the item, is the cause, so it must not use up the
+    item's retry budget.
+    """
+    outage = gemini_outage()
+    if item.source_type == "youtube" and outage:
+        return f"{DEFERRED_PREFIX} {outage}"
+    return "no transcript could be obtained"

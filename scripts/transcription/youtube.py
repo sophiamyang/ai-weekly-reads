@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 from project_paths import MEDIA
-from utils import youtube_video_id, ytdlp_js_runtime_args, ytdlp_player_client_args
+from utils import YTDLP_PLAYER_CLIENT, youtube_video_id, ytdlp_js_runtime_args, ytdlp_player_client_args
 
 # YouTube throttles caption requests from datacenter IPs, and the throttling
 # tightens the harder it is pushed. Space requests out and retry a blocked one
@@ -87,7 +87,14 @@ def _throttle_caption_requests() -> None:
     _last_caption_request_at = time.monotonic()
 
 
+# Player clients that serve no audio-only formats. Downloading audio with one
+# of these always fails, after a full yt-dlp extraction (~3-5 s per video).
+AUDIO_LESS_PLAYER_CLIENTS = {"ios"}
+
+
 def download_youtube_audio(url: str, item_id: str) -> Path | None:
+    if YTDLP_PLAYER_CLIENT in AUDIO_LESS_PLAYER_CLIENTS:
+        return None
     MEDIA.mkdir(parents=True, exist_ok=True)
     output_template = str(MEDIA / f"{item_id}.%(ext)s")
     command = [

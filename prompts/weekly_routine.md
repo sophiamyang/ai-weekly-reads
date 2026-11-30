@@ -108,8 +108,10 @@ Run it in the background; it takes 20+ minutes. Behaviour you should expect:
 - The Gemini fallback, with an 8 h/day free tier.
 - Items that fail are recorded in `knowledge_base/unresolved.json` and retried
   later.
-- A Gemini `402 payment_required` means the prepaid credits are used up. That
-  is worth reporting, but it is not a reason to stop.
+- A Gemini `402 payment_required` means the prepaid credits are used up. The
+  run stops calling Gemini and records the affected YouTube items as
+  `deferred:`. Deferred items keep their retry budget. Report it, but don't
+  stop the run.
 - Zero resources alongside "Connection refused" is a failed run (the proxy port
   changed), not an empty week: rerun.
 
@@ -177,9 +179,14 @@ pushed files.
 
        .venv/bin/python scripts/check_edition.py --min-items 3
 
-   A non-zero exit is a FAIL. It checks the edition date, the item count,
-   contents vs body, verbatim transcript passages, secrets and private data,
-   and unrendered markup.
+   A non-zero exit is a FAIL. It checks:
+   - the edition date, and that the EPUB is this week's build, not one left
+     over from a failed pandoc run
+   - the item count, and that the contents list matches the body
+   - verbatim passages from any raw transcript, and sections titled as
+     transcripts
+   - secrets and private data
+   - unrendered markup
 7. **Gate B, the independent reviewer:** spawn a fresh agent, not a fork, with
    the Agent tool. Its prompt is the text of `prompts/edition_review.md` below
    its `---` line, with `{SUBSTACK_POST}` set to the newest

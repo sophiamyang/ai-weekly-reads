@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import zipfile
 from datetime import date
 
 from project_paths import ROOT
@@ -25,6 +26,8 @@ from utils import read_text, split_frontmatter
 KB = ROOT / "knowledge_base"
 WEEKLY = ROOT / "weekly" / "latest.md"
 TOP_LEVEL = ROOT / "latest.md"
+WEEKLY_EPUB = ROOT / "weekly" / "latest.epub"
+TOP_LEVEL_EPUB = ROOT / "latest.epub"
 
 # Transcripts are scanned in windows of this many words, stepping by half a
 # window, so any verbatim run of 1.5x this length (60 words) is always caught.
@@ -80,6 +83,9 @@ def main() -> int:
         failures.append(f"Substack post is not dated {args.date}")
     if TOP_LEVEL.exists() and read_text(TOP_LEVEL) != weekly:
         failures.append("latest.md differs from weekly/latest.md")
+    # A failed pandoc build leaves last week's EPUB in place while the Markdown
+    # updates, and the post links to it.
+    failures.extend(_epub_problems(title))
 
     # 2. Enough items, and the table of contents matches the body.
     items = _contents_items(weekly)
@@ -95,6 +101,10 @@ def main() -> int:
     for name, text in public.items():
         if re.search(r"full transcript", text, re.I):
             failures.append(f"{name} mentions a full transcript section")
+        # Other publishers' notes can carry sections such as "Transcript-derived
+        # topical excerpts" of verbatim caption text.
+        for heading in re.findall(r"^#{1,6} .*transcript.*$", text, re.I | re.M):
+            failures.append(f"{name} has a transcript section: {heading.strip()!r}")
     leaks = _transcript_leaks(public)
     if leaks:
         failures.extend(leaks)
@@ -126,29 +136,50 @@ def _contents_items(text: str) -> list[str]:
 
 
 def _transcript_leaks(public: dict[str, str]) -> list[str]:
-    """Flag any LEAK_WINDOW_WORDS-word run shared with a recent raw transcript."""
+    """Flag any public text sharing a long verbatim run with any raw transcript.
+
+    Every transcript is scanned, not just this run's: after a fresh clone all
+    files share one mtime, and other publishers' notes can quote transcripts
+    written long ago. Public text is indexed at every word offset, transcripts
+    are probed every half window, so the whole store takes about a second.
+    """
     transcripts = KB / "raw_transcripts"
     if not transcripts.exists():
         return []
-    public_norm = {name: " ".join(_words(text)) for name, text in public.items()}
-    # Only transcripts behind resources in this edition matter; the edition is
-    # built from the newest resources, so the newest transcripts cover it.
-    recent = sorted(transcripts.glob("*.md"), key=lambda p: p.stat().st_mtime, reverse=True)[:120]
+    width = LEAK_WINDOW_WORDS
+    index: dict[int, str] = {}
+    for name, text in public.items():
+        words = _words(text)
+        for start in range(len(words) - width + 1):
+            index.setdefault(hash(tuple(words[start : start + width])), name)
     found: list[str] = []
-    for path in recent:
+    for path in sorted(transcripts.glob("*.md")):
         _fields, body = split_frontmatter(read_text(path))
         words = _words(body)
-        step = LEAK_WINDOW_WORDS // 2
-        for start in range(0, max(len(words) - LEAK_WINDOW_WORDS, 0), step):
-            window = " ".join(words[start : start + LEAK_WINDOW_WORDS])
-            for name, text in public_norm.items():
-                if window in text:
-                    found.append(f"{name} contains a long passage verbatim (a transcript leak) from {path.name}")
-                    break
-            else:
-                continue
-            break
+        for start in range(0, len(words) - width + 1, width // 2):
+            name = index.get(hash(tuple(words[start : start + width])))
+            if name:
+                found.append(f"{name} contains a long passage verbatim (a transcript leak) from {path.name}")
+                break
     return found
+
+
+def _epub_problems(expected_title: str) -> list[str]:
+    if not WEEKLY_EPUB.exists():
+        return ["weekly/latest.epub is missing"]
+    try:
+        with zipfile.ZipFile(WEEKLY_EPUB) as epub:
+            opf = next(name for name in epub.namelist() if name.endswith(".opf"))
+            package = epub.read(opf).decode("utf-8", "replace")
+    except (zipfile.BadZipFile, StopIteration, KeyError) as exc:
+        return [f"weekly/latest.epub is not a readable EPUB: {exc}"]
+    titles = re.findall(r"<dc:title[^>]*>(.*?)</dc:title>", package, re.S)
+    problems = []
+    if expected_title not in [t.strip() for t in titles]:
+        problems.append(f"weekly/latest.epub is a different edition (title {titles!r}); the EPUB build likely failed")
+    if TOP_LEVEL_EPUB.exists() and TOP_LEVEL_EPUB.read_bytes() != WEEKLY_EPUB.read_bytes():
+        problems.append("latest.epub differs from weekly/latest.epub")
+    return problems
 
 
 def _words(text: str) -> list[str]:

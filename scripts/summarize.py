@@ -111,6 +111,11 @@ def _mistral_summary(item: MediaItem, transcript: str, settings: Settings) -> st
         response.raise_for_status()
         payload = response.json()
         content = payload["choices"][0]["message"]["content"]
+        # The same check batch results get: a truncated or heading-less reply
+        # would otherwise be written as a finished, publishable summary.
+        issue = summary_quality_issue(content)
+        if issue:
+            raise RuntimeError(f"unusable summary ({issue})")
         return format_ai_summary(item, content)
     except Exception as exc:
         return _local_summary(item, transcript, settings, note=f"Mistral summary failed: {exc}")
@@ -220,6 +225,19 @@ def _first_summary_heading_index(content: str) -> int:
     return min(indexes) if indexes else -1
 
 
+# Show notes are context, not content. Without a cap, a description that
+# embeds the publisher's transcript sent that transcript twice.
+DESCRIPTION_PROMPT_CHARS = 4000
+
+
+def _prompt_description(description: str | None, transcript: str) -> str:
+    text = (description or "").strip()
+    probe = transcript.strip()[:200]
+    if probe and probe in text:
+        text = text[: text.find(probe)].rstrip()
+    return text[:DESCRIPTION_PROMPT_CHARS]
+
+
 def _summary_prompt(item: MediaItem, transcript: str) -> str:
     prompt_template = read_text(_prompt_path_for(item))
     return f"""
@@ -230,7 +248,7 @@ URL: {item.url}
 Source type: {item.source_type}
 Published: {item.published or "unknown"}
 Description:
-{item.description or ""}
+{_prompt_description(item.description, transcript)}
 
 Transcript:
 {transcript[:60000]}
