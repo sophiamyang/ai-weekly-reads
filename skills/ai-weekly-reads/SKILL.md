@@ -104,7 +104,8 @@ General Kindle/Gmail mechanics are in the reusable `kindle-delivery` skill. Proj
 Full background is in the reusable `substack-publishing` skill. What this pipeline needs:
 
 - Substack has no publishing API. Its Cloudflare protection keys on the **source IP**: this cloud environment and a residential IP are not challenged; GitHub Actions runner IPs are challenged on both HTML and the JSON API. Do not move drafting to Actions — a workflow for it was tried and removed. Never try to defeat the challenge or disable certificate verification.
-- `scripts/post_to_substack.py` drafts over the JSON API using the `python-substack` package and the `substack.sid` cookie in `SUBSTACK_SID`. Run it from the weekly cloud session. It creates a draft and never publishes; the user reviews and publishes.
+- `scripts/post_to_substack.py` drafts over the JSON API using the `python-substack` package and the `substack.sid` cookie in `SUBSTACK_SID`, and records the draft id in `output/_metadata/substack_draft.json`. Run it from the weekly cloud session. Drafting never publishes.
+- `scripts/post_to_substack.py --publish latest` (or a draft id/URL) publishes and emails subscribers. It is idempotent: a draft whose `is_published`/`post_date` is set is reported, not re-sent. The scheduled run calls it only after both release gates pass (see below); never call it as a side effect of anything else.
 - `scripts/substack.py` shadows the `python-substack` package. `_load_substack_api` in `post_to_substack.py` is a context manager that drops the scripts directory from `sys.path`, evicts cached `substack*` modules, yields the library's `Api`, and restores the repo module on exit. Preserve that guard, and keep it wrapping every call on the `Api` rather than just the import: the library defers `from substack.post import Post` and `from substack import mdrender` to draft-creation time, so restoring too early breaks drafting.
 - `create_draft_from_markdown` takes `(title, markdown, ...)`. Pass by keyword; a positional body silently lands in the title. The draft is returned nested under `draft`, not as a top-level `id`. `python-substack` is pinned to `>=0.6,<0.7` because the API surface changed across releases.
 - On failure it falls back to `scripts/email_substack_post.py`, which emails the post using the Kindle Gmail credentials. A failed draft is never a reason to abandon the run.
@@ -112,12 +113,15 @@ Full background is in the reusable `substack-publishing` skill. What this pipeli
 
 ## Scheduled Run Release
 
-The scheduled weekly run ends by opening and merging its own pull request:
+The scheduled weekly run is hands-free: it merges its own PR and publishes to Substack, behind two gates. The routine's prompt is kept in `prompts/weekly_routine.md`; the routine runs the copy pasted into its configuration, so paste changes there.
 
-1. Push the knowledge base to `sophiamyang/ai-knowledge-base` first, then the edition branch (`claude/weekly-reads-q9qk7j`), and confirm both report `0 0` from `git rev-list --left-right --count origin/<branch>...HEAD`.
-2. Open a PR titled `Weekly reads YYYY-MM-DD` into `main`, then squash-merge it once checks pass. The Substack post stays a draft; only the user publishes it.
-3. If the previous run's PR is still open, review and merge it before starting. Do not reset the edition branch while it holds unmerged work.
-4. Because the repo squash-merges, the edition branch is permanently diverged from `main`. Reset it with `git checkout -B` only when `git diff origin/main origin/<branch>` is empty. If a force-push is blocked, merge `main` into the branch and push normally.
+1. Push the knowledge base to `sophiamyang/ai-knowledge-base` first, then the edition branch (`claude/weekly-reads-q9qk7j`), and confirm both report `0 0` from `git rev-list --left-right --count origin/<branch>...HEAD`. Nothing goes public until both are pushed.
+2. Send Kindle, create the Substack draft, open a PR titled `Weekly reads YYYY-MM-DD` into `main`.
+3. Gate A: `scripts/check_edition.py` (deterministic: edition date, minimum item count, contents vs body, verbatim raw-transcript passages, secrets/private data, unrendered markup). Non-zero exit is a FAIL.
+4. Gate B: a fresh, independent reviewer agent given `prompts/edition_review.md` and the files, not the run's own conclusions. Only a well-formed `PASS` with no problems counts.
+5. Both PASS and PR checks green: squash-merge the PR, then `post_to_substack.py --publish latest`. Merge first: the post links to `weekly/latest.epub` on `main`.
+6. Either FAIL: nothing goes public. PR stays open, the post stays a draft, the gate output is commented on the PR, the user is notified. The next run reuses the held PR rather than resetting the branch.
+7. Because the repo squash-merges, the edition branch is permanently diverged from `main`. Force-pushes are blocked in the cloud session, so instead of resetting, `git checkout -B <branch> origin/main` then `git merge -s ours origin/<branch>` (content-neutral, makes the push a fast-forward) — only when `git diff origin/main origin/<branch>` is empty and no edition PR is open.
 5. The agent proxy port changes when the session reconnects, which makes yt-dlp fail with "Connection refused" and drops every video as "without resolvable publication date". A run that finds zero resources alongside that error is a failed run, not an empty week. Rerun with a fresh `HTTPS_PROXY` rather than reporting it.
 
 ## Commands
@@ -136,6 +140,8 @@ Default build commands generate artifacts only. Distribution is a separate expli
 .venv/bin/python scripts/send_latest_to_kindle.py
 .venv/bin/python scripts/send_latest_to_kindle.py --force
 .venv/bin/python scripts/email_substack_post.py
+.venv/bin/python scripts/post_to_substack.py --publish latest
+.venv/bin/python scripts/check_edition.py --min-items 3
 .venv/bin/python scripts/check_repo_health.py
 .venv/bin/python scripts/audit_knowledge_base.py
 .venv/bin/python scripts/normalize_knowledge_base.py
