@@ -9,20 +9,28 @@ Authentication is the `substack.sid` session cookie in SUBSTACK_SID. It grants
 full account access, so it is read from the environment at run time and never
 logged or written to disk.
 
-This creates a DRAFT and never publishes: review and publish from Substack.
+By default this creates a DRAFT and records its id in
+output/_metadata/substack_draft.json. Publishing is a separate, explicit step,
+`--publish`, which the scheduled run takes only after the edition has passed
+scripts/check_edition.py and an independent reviewer agent
+(prompts/edition_review.md). Publishing emails every subscriber and cannot be
+undone, so it never happens as a side effect of drafting.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from contextlib import contextmanager
 from pathlib import Path
 
 from config import load_settings
-from project_paths import ROOT, ensure_dirs
+from project_paths import METADATA, ROOT, ensure_dirs
 from substack import latest_substack_post
 from utils import load_dotenv
+
+DRAFT_RECORD = METADATA / "substack_draft.json"
 
 
 @contextmanager
@@ -67,11 +75,32 @@ def main() -> int:
         action="store_true",
         help="Do not email the post when drafting fails.",
     )
+    parser.add_argument(
+        "--publish",
+        metavar="DRAFT",
+        help=(
+            "Publish an existing draft instead of creating one: a draft id, a "
+            "/publish/post/<id> URL, or 'latest' for the draft this script last "
+            "created. Sends the post to subscribers. Run only after the edition "
+            "has passed check_edition.py and the reviewer agent."
+        ),
+    )
     args = parser.parse_args()
 
     ensure_dirs()
     load_dotenv(ROOT / ".env")
     settings = load_settings()
+
+    if args.publish:
+        try:
+            url = publish_draft(args.publish, settings)
+        except Exception as exc:
+            # No email fallback here: the draft still exists, and a failed
+            # publish must reach the user as a failure, not as a mailed copy.
+            print(f"Substack publish failed: {exc}", file=sys.stderr)
+            return 1
+        print(f"Substack post published: {url}")
+        return 0
 
     post = Path(args.post) if args.post else latest_substack_post()
     if not post or not post.exists():
@@ -117,7 +146,61 @@ def create_draft(post: Path, settings) -> str:
     draft_id = (result.get("draft") or {}).get("id")
     if not draft_id:
         raise RuntimeError(f"Substack accepted the request but returned no draft id: {result}")
-    return f"{publication_url}/publish/post/{draft_id}"
+    url = f"{publication_url}/publish/post/{draft_id}"
+    DRAFT_RECORD.write_text(
+        json.dumps({"draft_id": draft_id, "url": url, "title": title, "post": post.name}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return url
+
+
+def publish_draft(target: str, settings) -> str:
+    """Publish an existing draft and email it to subscribers.
+
+    Idempotent: a draft that is already published is reported, not re-sent,
+    so re-running a failed scheduled run cannot email subscribers twice.
+    """
+    cookie = os.environ.get("SUBSTACK_SID", "").strip()
+    if not cookie:
+        raise RuntimeError("SUBSTACK_SID is not set; cannot authenticate to Substack.")
+    publication_url = str((settings.substack or {}).get("publication_url") or "").rstrip("/")
+    if not publication_url:
+        raise RuntimeError("Missing substack.publication_url in config/settings.json.")
+
+    draft_id = _resolve_draft_id(target)
+    with _load_substack_api() as api_cls:
+        api = api_cls(publication_url=publication_url, cookies_string=f"substack.sid={cookie}")
+        draft = api.get_draft(draft_id)
+        if draft.get("is_published") or draft.get("post_date"):
+            print(f"Draft {draft_id} is already published; not sending again.")
+            return _post_url(publication_url, draft)
+
+        prepublish = api.prepublish_draft(draft_id) or {}
+        errors = prepublish.get("errors") if isinstance(prepublish, dict) else None
+        if errors:
+            raise RuntimeError(f"Substack prepublish check failed: {errors}")
+
+        published = api.publish_draft(draft_id, send=True, share_automatically=False)
+    return _post_url(publication_url, published if isinstance(published, dict) else draft)
+
+
+def _resolve_draft_id(target: str) -> int:
+    if target == "latest":
+        if not DRAFT_RECORD.exists():
+            raise RuntimeError(f"No recorded draft at {DRAFT_RECORD}; pass the draft id or URL.")
+        target = str(json.loads(DRAFT_RECORD.read_text(encoding="utf-8"))["draft_id"])
+    tail = target.rstrip("/").rsplit("/", 1)[-1]
+    if not tail.isdigit():
+        raise RuntimeError(f"Not a Substack draft id or URL: {target!r}")
+    return int(tail)
+
+
+def _post_url(publication_url: str, post: dict) -> str:
+    if post.get("canonical_url"):
+        return str(post["canonical_url"])
+    if post.get("slug"):
+        return f"{publication_url}/p/{post['slug']}"
+    return f"{publication_url}/publish/post/{post.get('id', '')}"
 
 
 def _split_post(text: str) -> tuple[str, str, str]:
