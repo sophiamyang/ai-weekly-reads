@@ -31,8 +31,10 @@ def read_json(path: Path, default: Any) -> Any:
 
 
 def write_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Through write_text, which writes a temp file and renames it: a run killed
+    # mid-write must not leave truncated JSON (unresolved.json is durable KB
+    # state, and read_json would raise on every later run).
+    write_text(path, json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
 def read_text(path: Path) -> str:
@@ -67,7 +69,14 @@ def yaml_value(value: Any) -> str:
         return '""'
     if isinstance(value, bool):
         return "true" if value else "false"
-    return json.dumps(str(value), ensure_ascii=False)
+    # json.dumps leaves these unescaped, but str.splitlines() splits on them,
+    # so a title containing one would be cut short when the note is read back.
+    return json.dumps(str(value), ensure_ascii=False).translate(_LINE_SEPARATOR_ESCAPES)
+
+
+_LINE_SEPARATOR_ESCAPES = {
+    ord(ch): f"\\u{ord(ch):04x}" for ch in "\u0085\u2028\u2029\x0b\x0c\x1c\x1d\x1e"
+}
 
 
 def split_frontmatter(markdown: str) -> tuple[dict[str, Any], str]:

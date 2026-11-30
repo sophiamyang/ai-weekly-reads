@@ -4,7 +4,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from project_paths import RESOURCES
+from project_paths import RESOURCES, WEEKLY_BOOKS
 from obsidian_metadata import obsidian_aliases, resource_tags, without_topics, yaml_list_block
 from obsidian_graph import refresh_resource_graph
 from reading_priority import normalize_reading_priority
@@ -96,20 +96,51 @@ def readable_resource_filename(title: str, item_id: str, current: Path | None = 
 
 
 def list_resources(limit: int | None = None, since: date | None = None) -> list[Path]:
+    """Summarized, Kindle-eligible resources, newest first.
+
+    With `since` (a weekly edition), resources already included in an earlier
+    week's book are left out. The window is inclusive at both ends, so an item
+    published on the cutoff day used to appear in two consecutive editions;
+    deduping against what shipped also covers a run that is late by a day.
+    """
     resources: list[tuple[Path, dict]] = []
+    shipped = previously_shipped_resources(before=date.today()) if since is not None else set()
     for path in RESOURCES.glob("*.md"):
+        if path.stem in shipped:
+            continue
         fields = _resource_fields(path)
+        if fields.get("status") != "summarized" or not _resource_fields_in_window(fields, since):
+            continue
         if not as_bool(fields.get("send_to_kindle", True)):
             print(f"Excluding resource marked send_to_kindle: false: {fields.get('title') or path.stem}")
             continue
-        if fields.get("status") == "summarized" and _resource_fields_in_window(fields, since):
-            resources.append((path, fields))
+        resources.append((path, fields))
 
     resources.sort(key=lambda row: _resource_sort_key(*row), reverse=True)
     paths = [path for path, _fields in resources]
     if limit is not None:
         return paths[:limit]
     return paths
+
+
+_BOOK_LINK = re.compile(r"\[\[resources/([^|\]]+)")
+_BOOK_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+
+
+def previously_shipped_resources(before: date, books_dir: Path = WEEKLY_BOOKS) -> set[str]:
+    """Resource note stems linked from weekly books dated before `before`.
+
+    Today's own book is excluded so rebuilding the same edition is stable.
+    """
+    shipped: set[str] = set()
+    if not books_dir.exists():
+        return shipped
+    for book in books_dir.glob("*.md"):
+        match = _BOOK_DATE.search(book.stem)
+        if not match or match.group(1) >= before.isoformat():
+            continue
+        shipped.update(link.strip() for link in _BOOK_LINK.findall(read_text(book)))
+    return shipped
 
 
 def is_summarized_resource(path: Path) -> bool:

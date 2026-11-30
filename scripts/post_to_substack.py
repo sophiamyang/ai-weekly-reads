@@ -128,6 +128,10 @@ def create_draft(post: Path, settings) -> str:
     if not publication_url:
         raise RuntimeError("Missing substack.publication_url in config/settings.json.")
 
+    # Forget the previous draft first. If this one fails, `--publish latest`
+    # must find nothing rather than last week's draft: re-publishing a held
+    # edition, or reporting "already published" for the wrong week.
+    DRAFT_RECORD.unlink(missing_ok=True)
     title, subtitle, body = _split_post(post.read_text(encoding="utf-8"))
     print(f"Creating draft: {title!r} ({len(body)} chars)")
 
@@ -188,7 +192,14 @@ def _resolve_draft_id(target: str) -> int:
     if target == "latest":
         if not DRAFT_RECORD.exists():
             raise RuntimeError(f"No recorded draft at {DRAFT_RECORD}; pass the draft id or URL.")
-        target = str(json.loads(DRAFT_RECORD.read_text(encoding="utf-8"))["draft_id"])
+        record = json.loads(DRAFT_RECORD.read_text(encoding="utf-8"))
+        current = latest_substack_post()
+        if not current or record.get("post") != current.name:
+            raise RuntimeError(
+                f"The recorded draft is for {record.get('post')!r}, not the current post "
+                f"{current.name if current else None!r}; refusing to publish a stale draft."
+            )
+        target = str(record["draft_id"])
     tail = target.rstrip("/").rsplit("/", 1)[-1]
     if not tail.isdigit():
         raise RuntimeError(f"Not a Substack draft id or URL: {target!r}")

@@ -75,10 +75,9 @@ def update_knowledge_base(settings: Settings) -> RunStats:
             stats.unavailable_transcripts += 1
             continue
 
-        clear_resolved(item.id)
-
         existing_resource = find_resource(item.id)
         if existing_resource and is_summarized_resource(existing_resource):
+            clear_resolved(item.id)
             row["summary_path"] = ""
             row["resource_path"] = str(existing_resource)
             metadata.append(row)
@@ -326,9 +325,16 @@ def _write_resource_metadata(
         metadata.append(row)
         print(f"Skipping resource without generated summary: {item.title}")
         stats.placeholder_summaries += 1
+        # The transcript is saved, so a retry only needs a summary. Without this
+        # record the item is lost once the window moves past it. A summary
+        # failure is the model's outage, not the item's, so it is deferred.
+        record_unavailable(item, f"{DEFERRED_PREFIX} summary generation failed")
         return
 
     resource_path = write_resource(item, summary_path, transcript_path, transcript_method)
+    # Only an item with a written resource is resolved; clearing it as soon as
+    # a transcript existed lost every item whose summary then failed.
+    clear_resolved(item.id)
     summary_path.unlink(missing_ok=True)
     row["summary_path"] = str(summary_path)
     row["resource_path"] = str(resource_path)

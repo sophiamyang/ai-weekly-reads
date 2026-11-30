@@ -54,6 +54,15 @@ The knowledge base persists across ephemeral cloud sessions in the private repo 
 
 Items that are discovered but never produce a transcript are recorded in `knowledge_base/unresolved.json`, which the private KB repo tracks. This exists because `output/_metadata/last_run.json` is gitignored and overwritten every run, so without it a failed item leaves no trace and is never rediscovered once the publication window moves past it — a silent loss. Each run retries up to `MAX_RETRIES_PER_RUN` of those, oldest first and ignoring the publication window, gives up after `MAX_ATTEMPTS`, and `scripts/audit_knowledge_base.py` reports anything abandoned. Retries are capped because they compete with new content for the same daily Gemini quota.
 
+Failures caused by the run's environment rather than the item are recorded with a `deferred:` reason and do not spend one of the item's `MAX_ATTEMPTS`. Two causes do this:
+
+- a Gemini outage (402/401, an invalid key, or a quota streak), which also stops Gemini being called for the rest of the run;
+- a failed summary.
+
+Items are cleared from the ledger only once a resource is written. `audit_knowledge_base.py` counts deferred items separately.
+
+Weekly editions skip resources already linked from an earlier week's book in `weekly_books/`. The window is inclusive at both ends, so without this an item published on the cutoff day shipped twice.
+
 Each run checks the configured source inspection windows, filters recurring sources to the configured publication window, computes stable IDs, skips resources that already exist in `knowledge_base/resources/`, and processes every new in-window item it discovers.
 
 - Use `publication_window_days` in `config/settings.json` for the weekly publishing window; the default is 7.
@@ -61,14 +70,14 @@ Each run checks the configured source inspection windows, filters recurring sour
 - Increase `publication_window_days`, `lookback_count`, or both when a source publishes heavily or the weekly run has been skipped.
 - `max_items_per_run` in `config/settings.json` is an optional safety cap; `0` means unlimited.
 - `weekly_resource_limit` controls how many recent resource notes are included in the weekly book.
-- YouTube channels use `yt-dlp --flat-playlist` to collect recent video URLs. Preserve explicit channel tabs such as `/streams`; they intentionally restrict discovery to that content type.
+- YouTube channels use `yt-dlp --flat-playlist` with `youtubetab:approximate_date` to collect recent video URLs. That option belongs to the channel-tab extractor, not the player client, so the single-client pin stays. Videos whose approximate listing date is more than 2 days before the cutoff are dropped before the full metadata extraction, which cut it from ~260 to ~35 videos per run. Undated or borderline videos still get the exact check. Preserve explicit channel tabs such as `/streams`; they intentionally restrict discovery to that content type.
 - Channel items whose publication date cannot be resolved are treated as outside the weekly window and skipped, so a transient yt-dlp metadata failure cannot flood a run with the full lookback backlog. Podcast RSS items with missing dates are still included.
 - Transcript acquisition constraints (YouTube bot checks, caption throttling, the Gemini fallback, podcast RSS handling) are documented in the reusable `youtube-transcripts` and `podcast-transcripts` skills. The essentials this pipeline depends on are repeated below so a run never depends on those being loaded.
 - All yt-dlp calls pin `player_client=ios` (`ytdlp_player_client_args` / `ytdlp_extractor_args` in `scripts/utils.py`); exactly one client, since a fallback list re-triggers the block. Without it videos lose their publication date and are silently dropped from the weekly window.
 - `fetch_youtube_captions` paces requests, retries a blocked video, and circuit-breaks after a streak so a hardened block cannot add ~25 minutes to a run.
 - `scripts/transcription/gemini.py` is the working fallback from a blocked IP: it hands the video URL to the Gemini Interactions API, which fetches server-side. Needs `GEMINI_API_KEY`. Settings: `youtube_transcription_provider` (default `gemini`) and `youtube_transcription_model` (default `gemini-3.7-flash`). Free tier allows 8 hours of video per day; a heavy backlog rolls to the next run.
 - Its output is stored as an ordinary raw transcript, so summaries still come from Mistral and read consistently across sources.
-- Audio download is not a workaround for blocked captions: the ios client exposes no audio-only formats.
+- Audio download is not a workaround for blocked captions: the ios client exposes no audio-only formats, so `download_youtube_audio` returns immediately under it.
 - Podcasts use RSS feeds and stable IDs derived from GUID/link/audio URL.
 - `source_type` describes how an item was fetched/transcribed; optional `content_type` describes how the digest should label it, such as YouTube-hosted podcasts.
 - `follow_builders` settings can adapt a compatible JSON feed for podcast transcript ingestion.
