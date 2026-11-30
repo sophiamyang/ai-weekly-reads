@@ -33,6 +33,13 @@ MAX_ATTEMPTS = 4
 # could consume the whole quota and no new item would be transcribed at all.
 MAX_RETRIES_PER_RUN = 10
 
+# A failure caused by the run's environment rather than the item (Gemini out of
+# credits or quota) says nothing about whether the item can ever be
+# transcribed. Recording it under this prefix keeps the item queued without
+# spending one of its MAX_ATTEMPTS: otherwise a single billing outage pushes
+# a whole backlog toward abandonment.
+DEFERRED_PREFIX = "deferred:"
+
 _ITEM_FIELDS = {field.name for field in dataclass_fields(MediaItem)}
 
 
@@ -42,16 +49,21 @@ def load_unresolved(path: Path = UNRESOLVED_PATH) -> dict[str, dict]:
 
 
 def record_unavailable(item: MediaItem, reason: str, path: Path = UNRESOLVED_PATH) -> None:
-    """Note that an item failed, or bump its attempt count if already known."""
+    """Note that an item failed, or bump its attempt count if already known.
+
+    A reason starting with DEFERRED_PREFIX records the failure without counting
+    it as an attempt.
+    """
     entries = load_unresolved(path)
     today = date.today().isoformat()
     existing = entries.get(item.id) or {}
+    counted = 0 if reason.startswith(DEFERRED_PREFIX) else 1
     entries[item.id] = {
         # Descriptions are third-party show-note text and are not needed to
         # retry, so they are left out rather than persisted.
         **{k: v for k, v in item.to_dict().items() if k != "description"},
         "reason": reason,
-        "attempts": int(existing.get("attempts") or 0) + 1,
+        "attempts": int(existing.get("attempts") or 0) + counted,
         "first_seen": existing.get("first_seen") or today,
         "last_attempt": today,
     }
@@ -87,6 +99,11 @@ def retryable_items(path: Path = UNRESOLVED_PATH) -> list[MediaItem]:
     # ones, then bounded.
     items.sort(key=lambda i: i.published or "")
     return items[:MAX_RETRIES_PER_RUN]
+
+
+def deferred_items(path: Path = UNRESOLVED_PATH) -> list[dict]:
+    """Items last held back by an outage, not by their own failure."""
+    return [e for e in load_unresolved(path).values() if str(e.get("reason") or "").startswith(DEFERRED_PREFIX)]
 
 
 def abandoned_items(path: Path = UNRESOLVED_PATH) -> list[dict]:

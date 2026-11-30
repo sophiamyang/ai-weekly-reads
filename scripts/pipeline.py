@@ -14,12 +14,13 @@ from mistral_batch import SummaryBatchItem, summarize_with_mistral_batch
 from project_paths import INBOX, METADATA
 from public_epub import publish_public_epub
 from resources import find_resource, is_summarized_resource, list_resources, write_resource
-from unresolved import abandoned_items, clear_resolved, load_unresolved, record_unavailable, retryable_items
+from unresolved import DEFERRED_PREFIX, abandoned_items, clear_resolved, load_unresolved, record_unavailable, retryable_items
 from send_to_kindle import maybe_send_to_kindle
 from source_registry import RegistryLink, load_source_registry, registry_links, registry_youtube_channels
 from sources import MediaItem, read_inbox, resolve_link
 from substack import build_substack_post, substack_status
 from summarize import get_or_create_summary, is_placeholder_summary, should_refresh_summary, summary_path_for
+from transcription.gemini import gemini_outage
 from transcripts import get_or_create_transcript
 from utils import parse_date, read_text, write_json
 from youtube_channels import latest_channel_video_urls
@@ -69,7 +70,7 @@ def update_knowledge_base(settings: Settings) -> RunStats:
             metadata.append(row)
             # Record it durably: last_run.json is gitignored and overwritten, so
             # without this the item vanishes once the publication window moves.
-            record_unavailable(item, "no transcript could be obtained")
+            record_unavailable(item, _failure_reason(item))
             print(f"Skipping resource without transcript: {item.title}")
             stats.unavailable_transcripts += 1
             continue
@@ -342,3 +343,16 @@ def _dedupe_links(links: list[RegistryLink]) -> list[RegistryLink]:
         seen.add(link.url)
         unique.append(link)
     return unique
+
+
+def _failure_reason(item: MediaItem) -> str:
+    """Why an item produced no transcript, for the unresolved ledger.
+
+    A YouTube item that failed while Gemini was out (billing, key, quota) is
+    deferred: the outage, not the item, is the cause, so it must not use up the
+    item's retry budget.
+    """
+    outage = gemini_outage()
+    if item.source_type == "youtube" and outage:
+        return f"{DEFERRED_PREFIX} {outage}"
+    return "no transcript could be obtained"

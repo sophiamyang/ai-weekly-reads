@@ -16,6 +16,16 @@ QUOTA_FAILURE_STREAK_BEFORE_GIVING_UP_RETRIES = 2
 
 _consecutive_quota_failures = 0
 
+# Set once Gemini is unusable for the rest of this run: billing exhausted, a bad
+# key, or a quota streak. Every later video would fail the same way, so stop
+# calling it, and let the pipeline record those items as deferred rather than
+# charging the failure to the item (see unresolved.record_unavailable).
+_outage: str | None = None
+# 401/402 are account-level: no video can succeed until the user fixes billing
+# or the key. 403 is deliberately not here — Gemini also returns it for a
+# single video it may not access.
+ACCOUNT_FAILURE_STATUS_CODES = (401, 402)
+
 TRANSCRIPT_PROMPT = (
     "Transcribe the spoken audio of this video verbatim as plain text.\n"
     "Rules:\n"
@@ -28,7 +38,16 @@ TRANSCRIPT_PROMPT = (
 
 
 def can_transcribe_youtube(settings: Settings) -> bool:
-    return bool(settings.youtube_transcription_provider == "gemini" and os.environ.get("GEMINI_API_KEY"))
+    return bool(
+        settings.youtube_transcription_provider == "gemini"
+        and os.environ.get("GEMINI_API_KEY")
+        and _outage is None
+    )
+
+
+def gemini_outage() -> str | None:
+    """Why Gemini stopped being used this run, or None if it is still in use."""
+    return _outage
 
 
 def youtube_transcription_method(settings: Settings) -> str:
@@ -46,7 +65,7 @@ def transcribe_youtube(url: str, settings: Settings) -> str | None:
         print("google-genai is not installed; skipping Gemini YouTube transcription.")
         return None
 
-    global _consecutive_quota_failures
+    global _consecutive_quota_failures, _outage
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     delays = RETRY_DELAYS_SECONDS
@@ -69,6 +88,9 @@ def transcribe_youtube(url: str, settings: Settings) -> str | None:
             if not _is_retryable(exc):
                 _consecutive_quota_failures = 0
                 print(f"Gemini transcription failed for {url}: {exc}")
+                if _is_account_failure(exc):
+                    _outage = f"Gemini account error ({_describe(exc)}): check billing and GEMINI_API_KEY"
+                    print(f"{_outage}. Not calling Gemini again this run.")
                 return None
             print(f"Gemini transcription throttled for {url}: {_describe(exc)}")
             continue
@@ -82,7 +104,18 @@ def transcribe_youtube(url: str, settings: Settings) -> str | None:
 
     _consecutive_quota_failures += 1
     print(f"Gemini transcription gave up for {url}")
+    if _consecutive_quota_failures >= QUOTA_FAILURE_STREAK_BEFORE_GIVING_UP_RETRIES:
+        # The daily video quota does not reset mid-run.
+        _outage = "Gemini quota exhausted"
+        print(f"{_outage}. Not calling Gemini again this run.")
     return None
+
+
+def _is_account_failure(exc: Exception) -> bool:
+    code = getattr(exc, "code", None)
+    if isinstance(code, int) and code in ACCOUNT_FAILURE_STATUS_CODES:
+        return True
+    return "api key not valid" in str(exc).lower()
 
 
 def _is_retryable(exc: Exception) -> bool:

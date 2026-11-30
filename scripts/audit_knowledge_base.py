@@ -8,7 +8,7 @@ from obsidian_metadata import is_operational_tag, resource_tags
 from project_paths import INDEXES, METADATA, RAW_TRANSCRIPTS, RESOURCES, WEEKLY_BOOKS
 from resources import is_summarized_resource
 from transcript_store import read_transcript_text
-from unresolved import abandoned_items, load_unresolved
+from unresolved import abandoned_items, deferred_items, load_unresolved
 from utils import read_json, read_text, split_frontmatter
 
 
@@ -61,7 +61,11 @@ def main() -> None:
     unresolved = load_unresolved()
     if unresolved:
         abandoned = abandoned_items()
-        print(f"Unresolved items: {len(unresolved)} without a transcript, {len(abandoned)} past the retry limit")
+        deferred = deferred_items()
+        print(
+            f"Unresolved items: {len(unresolved)} without a transcript, {len(abandoned)} past the retry limit, "
+            f"{len(deferred)} deferred by an outage (not counted against their retries)"
+        )
     print("")
     _print_issues(
         "Items abandoned without a transcript",
