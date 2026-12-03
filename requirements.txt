@@ -4,7 +4,7 @@
 # yt-dlp is deliberately left uncapped: it tracks YouTube's frequent extractor
 # changes, and an old pin is the failure mode here rather than the fix. It still
 # needs a floor so a stale resolver cannot fall far behind.
-beautifulsoup4>=4.12.0,<5
+beautifulsoup4>=4.15.0,<5
 feedparser>=6.0.0,<7
 google-api-python-client>=2.130.0,<3
 google-auth-httplib2>=0.4.2,<1
