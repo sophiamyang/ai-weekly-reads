@@ -111,8 +111,23 @@ def transcribe_youtube(url: str, settings: Settings) -> str | None:
     return None
 
 
+def _status_code(exc: Exception) -> int | None:
+    """HTTP status of an SDK error.
+
+    The classic genai errors expose it as ``code``; the Interactions API client
+    raises ``APIStatusError``, which sets ``status_code`` and leaves ``code`` None.
+    Reading only ``code`` missed every 402, so a depleted account never stopped
+    Gemini and each video was charged an attempt instead of being deferred.
+    """
+    for attr in ("code", "status_code"):
+        value = getattr(exc, attr, None)
+        if isinstance(value, int):
+            return value
+    return None
+
+
 def _is_account_failure(exc: Exception) -> bool:
-    code = getattr(exc, "code", None)
+    code = _status_code(exc)
     if isinstance(code, int) and code in ACCOUNT_FAILURE_STATUS_CODES:
         return True
     return "api key not valid" in str(exc).lower()
@@ -124,7 +139,7 @@ def _is_retryable(exc: Exception) -> bool:
     Matches on the SDK's numeric status code rather than the error text, so a
     permanent failure whose message merely contains "429" is not retried.
     """
-    code = getattr(exc, "code", None)
+    code = _status_code(exc)
     if isinstance(code, int):
         return code in RETRYABLE_STATUS_CODES
     # No status code means the request never got a reply: a timeout or a dropped
@@ -133,5 +148,5 @@ def _is_retryable(exc: Exception) -> bool:
 
 
 def _describe(exc: Exception) -> str:
-    code = getattr(exc, "code", None)
+    code = _status_code(exc)
     return f"{type(exc).__name__} {code}" if isinstance(code, int) else type(exc).__name__
