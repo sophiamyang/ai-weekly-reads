@@ -1,9 +1,9 @@
 ---
-title: "AI Weekly Reads - 2026-11-28"
+title: "AI Weekly Reads - 2026-12-12"
 aliases:
-  - "AI Weekly Reads - 2026-11-28"
-  - "AI Weekly Reads 2026-11-28"
-created: "2026-11-28"
+  - "AI Weekly Reads - 2026-12-12"
+  - "AI Weekly Reads 2026-12-12"
+created: "2026-12-12"
 type: "weekly-book"
 status: "ready"
 language: "en"
@@ -11,469 +11,623 @@ language: "en"
 
 # AI Weekly Reads
 
-Week of 2026-11-28
+Week of 2026-12-12
 
 [Download the latest EPUB for Kindle](latest.epub)
 
 ## Contents
 
-1. [Latent Space / Podcast] 2026-11-27 - Inside the AI Training Data Market — Gabe Greenberg, G2i
-2. [Latent Space / Podcast] 2026-11-26 - How Clay Builds GTM Agents — Jeff Barg, Head of AI
-3. [Latent Space / Podcast] 2026-11-25 - The Revolution vs The Renaissance — Thariq Shihipar, OpenAI
-4. [Training Data / Podcast] 2026-11-24 - OpenAI’s Noam Brown: Why Game Theory Didn’t Lead to General Intelligence (Live at No Limit Finals)
-5. [Unsupervised Learning / Podcast] 2026-11-24 - Ep 98: China Expert on Jensen’s Return
-6. [Lenny's Podcast / Podcast] 2026-11-22 - First principles: What it takes to be a great product manager in the AI era | Sherif Mansour
+1. [Latent Space / Podcast] 2026-12-10 - Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special
+2. [No Priors / Podcast] 2026-12-10 - How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI
+3. [The MAD Podcast with Matt Turck / Podcast] 2026-12-10 - Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)
+4. [AI & I by Every / Podcast] 2026-12-09 - Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In
+5. [Latent Space / Podcast] 2026-12-08 - ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify
+6. [Latent Space / Podcast] 2026-12-07 - 🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs
+7. [Latent Space / Podcast] 2026-12-06 - NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026
+8. [Lenny's Podcast / Podcast] 2026-12-06 - Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)
 
 ## Reading Notes
 
-# Inside the AI Training Data Market — Gabe Greenberg, G2i
+# Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special
 
-- **Published:** 2026-11-27
-- **Podcast:** [Latent Space](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_the_ai_training_data_market_gabe_greenberg_g2i)
-- **Speaker:** Gabe Greenberg – CEO, G2i
+- **Published:** 2026-12-10
+- **Podcast:** [Latent Space](https://latent.space/p/lovable)
+- **Speaker:** Fabian Haddin, CTO and co-founder, Lovable
 
 ## One-Sentence Takeaway
-
-G2i's human-data pipeline for frontier labs has scaled from $15M to a projected $100M in revenue in one year by shifting from gig-work annotators to staff-level engineers and exclusive, high-quality datasets.
+Lovable’s coding agents and integrated cloud/business infrastructure let non-technical users build, host, and monetize full-stack software at scale, turning "vibe coding" into a production-ready workflow.
 
 ## Short Summary
+Lovable combines multi-agent coding, forking, and parallel exploration with a vertically integrated platform (compute, databases, payments, analytics) to let users—technical or not—build and operate entire businesses. The company emphasizes reliability through runtime optimizations, model routing, and rigorous evaluation, while expanding into business services like incorporation and banking to reduce friction further.
 
-Frontier labs now treat data as a first-class lever in post-training, spending 4–6% (and sometimes up to 50%) of compute budgets on human data to avoid waste. G2i has captured this demand by building a proprietary network of staff engineers who can design RL environments and curate niche datasets (coding, STEM, 3D, robotics) that are “just hard enough” to be trainable but not so hard they become evals. The market is concentrated—five or six labs account for most revenue—and procurement is fast, pilot-style, and partner-oriented rather than enterprise RFP. Exclusivity clauses are negotiable: labs will pay a premium for exclusivity or accept off-the-shelf data at a discount, depending on their immediate benchmark needs.
+The conversation highlights Lovable’s technical depth (e.g., rewriting Vite in Rust for performance, dynamic model selection) and its ambition to replace traditional CMS, SaaS, and even legal/financial tooling with agent-driven automation.
 
 ## Main Ideas
-
-- Frontier labs are shifting human-data spend from 2–3% to 4–6% (and sometimes 50%) of total compute budgets because better data reduces wasted flops during post-training.
-- G2i moved from 6,000 gig workers in 2023–24 to staff-level engineers today, emphasizing agentic coding ability, taste, and the ability to design RL environments rather than simple annotation.
-- The market is concentrated: five or six labs drive most revenue; procurement is pilot-based, fast (minutes to allocate millions), and lacks formal RFPs.
-- Exclusivity is negotiable: labs pay more for exclusive datasets or accept off-the-shelf data at a discount depending on benchmark urgency.
-- G2i’s internal multi-agent orchestration platform (ORC.ai) is used to run its own “software factory,” and is now being productized for enterprise, security, and government use cases.
+- **Multi-agent orchestration**: Lovable runs hundreds of agents in parallel to explore solutions, merge results, and verify correctness via build/type errors, then scales to business-level validation (e.g., A/B testing, user metrics).
+- **Vertical integration**: The platform bundles hosting, databases, payments, and analytics to eliminate the friction of stitching together disparate services, positioning itself as a one-stop "software factory."
+- **Model routing and cost optimization**: A proprietary router directs simple tasks (e.g., button color changes) to smaller/fine-tuned models for speed and cost savings, while complex tasks use top-tier models, all under a token-based pricing scheme.
+- **Design and anti-slop measures**: Lovable enforces opinionated defaults via curated eval sets and design systems to avoid the "generated slop" aesthetic, ensuring outputs look professionally designed even for non-technical users.
+- **Infrastructure specialization**: Performance-critical tools (e.g., Vite) are forked and rewritten (e.g., in Rust) to optimize for Lovable’s scale, with changes open-sourced back to the community.
 
 ## Questions And Answers
+**Q: How does Lovable handle the "all AI-generated sites look the same" problem?**
+A: Lovable’s design team runs large-scale evals to set opinionated defaults, ensuring outputs avoid "purple slop" and resemble professional work unless users override them.
 
-**Q: What changed in human data between 2023–24 and today?**
-A: In 2023–24, labs hired mid-level engineers in gig-work fashion; today they hire staff-level engineers for complex data set building, taste work, and RL environment design.
+**Q: How do you prioritize model selection for cost vs. quality?**
+A: A routing model assesses task complexity; simple requests go to smaller/fine-tuned models, while ambiguous or complex tasks default to the highest-quality model available.
 
-**Q: How do labs decide between exclusive and off-the-shelf data?**
-A: If a lab needs a quick benchmark lift, they’ll buy off-the-shelf at a discount; if they want a competitive moat, they’ll pay a premium for exclusivity.
+**Q: What’s the next technical bottleneck after solving software generation?**
+A: Real-world integrations like business incorporation, banking, and compliance—areas where code alone isn’t sufficient and human/agent collaboration is required.
 
 ## Notable Details
-
-- G2i revenue: $15M in 2023 → projected $100M in 2024; profitable, no VC backing; could triple next year.
-- Labs can allocate multi-million-dollar budgets in minutes; researchers can spend $10M in 60 seconds.
-- RL environment anti-patterns include confusing production code quality with RL verifier requirements; G2i screens for agentic engineers who can design features in 30 minutes.
-- Data pricing is based on average handling time (AHT): a two-week task with 10% iteration is one unit, not a flat “per task.”
-- Security risks include leaked instructions, supply-chain issues, and competitors in the same pool; incidents have exposed training material but rarely cost vendors their status because alternatives are scarce.
-- G2i’s ORC.ai multi-agent orchestration platform is built in Rust, hostable anywhere, and used internally for coding, security, and government workflows.
+- Lovable reports $600M annualized revenue, $13B valuation, 70M+ projects built, and 1B+ monthly visits.
+- Users can fork agents, computers, and previews to explore parallel solutions (e.g., 100 agents testing variations), then merge results.
+- The company open-sourced *Orange Juice*, a Rust rewrite of Vite, optimized for Lovable’s workloads (e.g., reducing RAM usage at scale).
+- Pricing shifted from per-message to output-token-based to accommodate model verbosity differences without margin erosion.
+- 80% of Lovable users aim to monetize their projects, driving demand for business tooling (e.g., analytics, A/B testing, payments).
+- Internal memo: "Kill CMS" argued that traditional CMSs are unnecessary when natural language + previews outperform schema-based editors.
 
 ## Actionable Takeaways
-
-- If you’re a startup with ≥10 employees and a few terabytes of clean, cohesive data, consider monetizing it via curated data marketplaces.
-- Invest in staff-level engineers who can design RL environments and curate “trainable” datasets rather than simple annotation tasks.
-- For enterprise pilots, expect fast, pilot-style procurement with minimal RFP overhead; focus on partner-style collaboration and gap analysis.
-- Watch for labs shifting more compute spend to post-training data (4–6% and up); this is a leading indicator of demand for high-quality human data.
-- Evaluate multi-agent orchestration platforms (e.g., ORC.ai) if you need opinionated governance, inter-agent comms, and SDK-driven extensibility.
+- Watch Lovable’s expansion into business services (incorporation, banking) as a signal of agent platforms moving beyond code into operational workflows.
+- For agent systems, prioritize verifiable outputs (e.g., build errors) to enable parallel exploration; business-level validation remains harder.
+- Optimize infrastructure for your specific scale (e.g., forking/open-sourcing tools like Vite) rather than relying on generic solutions.
+- Use model routing to balance cost/quality, but anchor pricing in measurable units (e.g., output tokens) to avoid model-specific surprises.
+- Evaluate agent outputs against "slop" risks by enforcing opinionated defaults and rigorous design evals.
 
 ## People, Companies, Tools, And Links Mentioned
-
-- Gabe Greenberg – CEO, G2i
-- G2i – [g2i.ai](https://g2i.ai)
-- ORC.ai – G2i’s multi-agent orchestration platform
-- SuiBench / SuiBench Pro – industry benchmarks referenced for coding tasks
-- Anthropic – cited as an example of labs rebuilding tooling (e.g., GitHub alternatives)
-- YC startups – mentioned as potential data sellers
+- [Lovable](https://labo.dev)
+- [Syntax.fm](https://syntax.fm/about)
+- [AI Engineer CODE](https://latent.space/p/lovable)
+- [DeepGram](https://dgram.com/contextiseverything)
+- [Orange Juice (Rust rewrite of Vite)](https://github.com/lovableai/orange-juice)
+- Estonia’s business incorporation API
+- Vite
+- Postgres
+- Firebug (legacy Chrome extension)
 
 ## Reading Priority
 
-Medium – A concrete insider view of the frontier-lab data market, pricing, and procurement dynamics with vendor-presented scale and mechanisms.
+High – Lovable’s scale, technical depth, and vertical integration make this a rare, concrete look at how coding agents are evolving into full-stack business platforms.
 
 ***
 
-# How Clay Builds GTM Agents — Jeff Barg, Head of AI
+# How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI
 
-- **Published:** 2026-11-26
-- **Podcast:** [Latent Space](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_clay_builds_gtm_agents_jeff_barg_head_of_ai)
-- **Speaker:** Jeff Barg, Head of AI
-
-## How Clay Builds GTM Agents — Jeff Barg, Head of AI
-
-**URL:** [Latent Space Podcast](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_clay_builds_gtm_agents_jeff_barg_head_of_ai)
-**Source type:** podcast
-**Published:** 2026-11-26
-
-***
+- **Published:** 2026-12-10
+- **Podcast:** [No Priors](https://traffic.megaphone.fm/PDP6562642866.mp3)
+- **Speaker:** Scott Wu, Co-founder and CEO, Cognition
 
 ## One-Sentence Takeaway
+Cognition’s Devin demonstrates that agentic AI can already deliver enterprise-scale productivity gains—like cutting Citibank’s outsourcing spend by 30%—while the broader shift to recursive self-improvement and intelligence saturation is poised to reshape knowledge work, cybersecurity, and strategic decision-making.
 
-Clay’s AI agents are designed to be as effective as external coding harnesses like Claude Code, ensuring users get similar results whether they use Clay’s native agent or an external tool, while focusing on go-to-market engineering as a creative, data-driven discipline.
+## Short Summary
+Scott Wu argues that AI coding agents like Devin are not replacing software engineers but expanding what they can build, much like past tooling (cloud, Python) grew the profession from <1M to 35M engineers. Enterprises adopt Devin to accelerate in-house development and reduce vendor dependence, with Citibank reporting a 30% cut in outsourcing spend by bringing work back in-house.
+
+Wu predicts a near-term “vuln-pocalypse” as AI lowers the barrier for attackers to nation-state-level capabilities, but believes defense can ultimately win if organizations deploy AI-driven security at scale. He also forecasts that recursive self-improvement (RSI) will accelerate AI progress, while intelligence saturation—where additional model capability yields diminishing returns for many tasks—will shift focus to change management and real-world adoption bottlenecks.
+
+## Main Ideas
+- **Agentic coding at scale**: Devin is deployed by enterprises (e.g., Citibank, US government) to reduce outsourcing and accelerate in-house development, with Citibank reporting a 30% reduction in outsourcing spend in 2026 by shifting work to internal teams augmented by Devin.
+- **Model-agnostic approach**: Cognition integrates models from OpenAI, Anthropic, Google, and open-source providers, optimizing for task-specific tradeoffs (e.g., cost, speed, style) rather than relying on a single "smartest" model.
+- **Cybersecurity arms race**: AI lowers the barrier for attackers to exploit vulnerabilities at scale, giving "every individual hacker nation-state capabilities from two years ago"; defense can win if organizations deploy AI-driven security (e.g., vulnerability scanning, remediation) as aggressively as attackers deploy offensive tools.
+- **Recursive self-improvement (RSI)**: AI is increasingly contributing to its own development, from writing code to generating research hypotheses, which Wu expects to accelerate progress in AI and adjacent fields like robotics and biology.
+- **Intelligence saturation**: Many tasks will soon hit a ceiling where additional model intelligence yields diminishing returns, shifting the bottleneck to change management, adoption, and real-world constraints (e.g., supply chains, regulation).
+
+## Questions And Answers
+- **Will AI kill software engineering jobs?**
+  No—historically, tooling (e.g., Python, cloud) made engineering easier and expanded the profession from <1M to 35M engineers; Devin similarly enables more people to build more software, faster.
+
+- **How is Citibank using Devin?**
+  Citibank reduced outsourcing spend by 30% in 2026 by using Devin to bring development in-house, allowing internal teams to ship faster and handle more projects.
+
+- **Is the "SaaS-pocalypse" overblown?**
+  Yes—while AI reduces friction in switching software, complex systems (e.g., 20M engineering-hours of work) still justify SaaS, but competitive pressure and migration ease will increase.
+
+- **Will AI break cybersecurity?**
+  Short-term risk is high: AI enables attackers to find and exploit vulnerabilities at scale, but long-term, AI-driven defense (e.g., formal verification, automated remediation) can dominate if adopted rapidly.
+
+## Notable Details
+- Cognition reports revenue growth from $0 to $1.3B run rate in under 2 years (first dollar: Sept 2024; $1B: Sept 2026).
+- Citibank’s CEO Jane Fraser cited a 30% reduction in outsourcing spend in 2026 due to Devin-enabled in-house development.
+- Wu claims "every individual hacker now has nation-state attack capabilities from two years ago" due to AI-driven vulnerability exploitation.
+- Devin evolved from a cloud-based agent for background tasks (e.g., version upgrades) to handling "everything" in the last 3–6 months.
+- Wu predicts AI labs could become the most valuable companies in the world by 2027, potentially exceeding $10T in value.
+- In poker, AI bots beat top humans by margins far larger than expected (e.g., 17 big blinds/100 hands in heads-up hold’em), suggesting humans underestimate the depth of intelligence gaps.
+
+## Actionable Takeaways
+- **Enterprise adoption**: Evaluate coding agents like Devin for in-house development to reduce outsourcing and accelerate delivery, especially for tasks with clear verification (e.g., tests, version control).
+- **Security posture**: Prioritize AI-driven vulnerability scanning and remediation to counter the rising threat of AI-powered attacks; assume attackers are already using these tools.
+- **Model selection**: Optimize for task-specific tradeoffs (cost, speed, style) rather than defaulting to the "smartest" model; model-agnostic approaches can yield better outcomes.
+- **Intelligence saturation**: Focus on adoption and change management—many organizations are likely using AI for <10% of possible use cases, and the bottleneck is no longer just model capability.
+- **Watch RSI**: Track progress in recursive self-improvement, as it may accelerate AI capabilities in research, robotics, and biology faster than expected.
+
+## People, Companies, Tools, And Links Mentioned
+- [Cognition](https://cognition.ai)
+- [Devin](https://cognition.ai)
+- Citibank
+- Jane Fraser (CEO, Citibank)
+- Alex Stamos (Security Advisor, Cognition)
+- OpenAI
+- Anthropic
+- Google
+- Harvey
+- Base10
+- Decagon
+- US Government
+- Noam Brown (OpenAI)
+- [No Priors Podcast](https://no-priors.com)
+- Twitter: [@NoPriorsPod](https://twitter.com/NoPriorsPod), [@Saranormous](https://twitter.com/Saranormous), [@EladGil](https://twitter.com/EladGil), [@ScottWu46](https://twitter.com/ScottWu46), [@cognition](https://twitter.com/cognition)
+
+## Reading Priority
+
+High – A rare, concrete look at how agentic AI is already delivering enterprise-scale value (e.g., Citibank’s 30% outsourcing cut) and reshaping cybersecurity, with actionable insights for adoption and strategy.
+
+***
+
+# Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)
+
+- **Published:** 2026-12-10
+- **Podcast:** [The MAD Podcast with Matt Turck](https://podcasters.spotify.com/pod/show/firstmark/episodes/Every-Piece-of-Software-Will-Need-to-Be-Rewritten--Matan-Grinberg-Factory-e3tuaht)
+- **Speaker:** Matan Grinberg, Co-founder and CEO, Factory
+
+## One-Sentence Takeaway
+Software will need continuous rewriting as frontier models expose new vulnerabilities, requiring enterprises to adopt model-agnostic software factories that automate security remediation, migrations, and development workflows at scale.
+
+## Short Summary
+
+The discovery that AI advances may break current encryption standards (e.g., RSA, Diffie-Hellman) signals a broader shift: software must be rewritten repeatedly as models improve and uncover new vulnerabilities. Matan Grinberg argues that static codebases are unsustainable, and enterprises must transition to "software factories"—automated, model-agnostic systems that orchestrate agents to handle tasks like post-quantum migration, legacy modernization, and product development.
+
+The bottleneck isn’t coding but institutional knowledge: factories codify constraints, security, and workflows into deterministic validators (linters, tests, CI) to offload context from agents. Open models already account for over 50% of tokens at many Factory customers, driven by cost, control, and resilience (e.g., avoiding frontier model denials during cyber incidents). Yet, enterprises split on token spend trajectories—some embrace exponential growth, while others cap budgets, risking competitive lag.
+
+## Main Ideas
+- **Continuous rewriting as a necessity**: Frontier models will repeatedly expose vulnerabilities in existing software, forcing cycles of rewrites—first for post-quantum cryptography, then for other model-driven risks. Enterprises must reduce software cycle times from months to days to stay secure.
+- **Software factories > IDEs or teammates**: Factories decouple workflows from org charts, allowing first-principles optimization of information flow, permissions, and validation. This avoids the "teammate paradigm" trap of mirroring human hierarchies, which limits scalability.
+- **Institutional knowledge as the bottleneck**: The hard part of software isn’t writing code but encoding tribal knowledge (regulatory rules, design systems, security constraints) into deterministic checks. Factories turn this knowledge into reusable, agent-accessible artifacts (e.g., linters, MCP tools).
+- **Model-agnostic harnesses outperform specialized ones**: Supporting diverse models (OpenAI, Anthropic, open-source) forces harnesses to generalize, improving performance across all models—akin to how models trained on broad data outperform those fine-tuned on narrow datasets.
+- **Open models gain share for cost, control, and resilience**: Enterprises use open models for non-frontier tasks, cost savings, and to avoid dependency on frontier providers that may block requests (e.g., during cyber incidents). Token share for open models exceeds 50% at many Factory customers, though dollar share lags due to lower prices.
+
+## Questions And Answers
+**Q: How urgent is the post-quantum migration?**
+A: Companies should act within months, not weeks, but the bigger lesson is to permanently accelerate software update cycles. Critical infrastructure may need phased model releases to allow red-teaming before public deployment.
+
+**Q: Why are agents better than humans for tasks like cryptographic migration?**
+A: Migration involves formulaic but repetitive work (e.g., replacing RSA/Diffie-Hellman instances across a codebase). Agents scan, triage, and implement changes at scale, handling nuances in interfaces faster than humans. Factory’s open-source *Migrate Post Quantum* skill automates this end-to-end, including PR submissions.
+
+**Q: What’s the biggest barrier to enterprise AI ROI today?**
+A: The architecture of context and information—not model capability. Factories must codify tribal knowledge into deterministic validators (tests, linters) to reduce agent context load and human review bottlenecks.
+
+**Q: Will model providers absorb harnesses?**
+A: Not inevitably. Harnesses can stay relevant by expanding faster than models (e.g., via model-agnostic orchestration, dynamic routing) and by leveraging enterprise demand for optionality. Model providers would need a overwhelming performance lead to avoid commoditization.
+
+## Notable Details
+- Factory shipped an open-source *Migrate Post Quantum* skill within 24 hours of the U.S. government’s post-quantum advisory, enabling agents to scan codebases, identify vulnerable cryptographic methods, and submit remediation PRs.
+- At many Factory customers, open models now carry **over 50% of tokens** (though dollar share is lower due to pricing). Grinberg previously predicted 90% open-model token share within 12 months; progress is tracking toward this but not yet achieved.
+- **70% of Factory’s own codebase** in some parts is written by Factory’s agents, according to Grinberg.
+- A Harvard study cited in the conversation found AI agents increased pull requests by 36% but finished work by only 14%, with review time rising 56%—highlighting the need to address bottlenecks beyond code generation.
+- Factory’s model router dynamically routes tasks to optimal models based on language, context, and codebase size, achieving **10x cost efficiency** for some customers versus competitors, according to Grinberg.
+- Missions (long-running agent tasks) and Workstreams (continuous or lump-sum workflows) enable agents to work coherently for weeks, with orchestration to avoid conflicts (e.g., overlapping code changes).
+
+## Actionable Takeaways
+- **Audit cryptographic dependencies**: Prioritize post-quantum migration for RSA/Diffie-Hellman usage, using automated tools like Factory’s *Migrate Post Quantum* skill to accelerate remediation.
+- **Codify tribal knowledge**: Convert institutional constraints (security, compliance, design systems) into deterministic validators (linters, CI checks) to reduce agent context load and human review overhead.
+- **Adopt model-agnostic harnesses**: Avoid vendor lock-in by designing workflows that route tasks dynamically across models, balancing cost, capability, and resilience.
+- **Start with high-ROI use cases**: Enterprises should begin with cybersecurity remediation, legacy modernization (e.g., COBOL to Java), or product lifecycle automation to demonstrate value and drive adoption.
+- **Watch token spend trajectories**: Monitor whether your organization’s AI budget follows an exponential (frontier-focused) or S-curve (cost-constrained) path, as this may signal competitive risk.
+
+## People, Companies, Tools, And Links Mentioned
+- [Factory](https://factory.ai)
+- [Droid (Factory’s coding agent)](https://factory.ai)
+- [Migrate Post Quantum (Factory’s open-source skill)](https://github.com/factoryai)
+- Anthropic
+- OpenAI
+- Google (Neon model)
+- AWS (Ergo model)
+- Thinking Machines
+- Neumotron
+- Kimi 3
+- Cognition
+- Cursor
+- Cloud Code
+- Fable
+- MCP (Model Context Protocol)
+- Figma
+- WhatsApp
+- Signal
+- Jira
+- Linear
+- Slack
+- Teams
+- DataDog
+- [U.S. Government post-quantum advisory](https://www.nist.gov)
+- [Jack Dorsey’s blog post on organizational structure](https://blueskyweb.xyz)
+
+## Reading Priority
+
+High – The conversation offers a rare, concrete look at how enterprises are operationalizing AI agents for security and development, with actionable insights on software factories, model-agnostic harnesses, and the rising dominance of open models.
+
+***
+
+# Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In
+
+- **Published:** 2026-12-09
+- **Podcast:** [AI & I by Every](https://episode.flightcast.com/01M9B9FC696D85JJPWTMWJDJBH.mp3)
+
+## One-Sentence Takeaway
+AI’s economic impact will be uneven and path-dependent, with near-term returns concentrated in compute and infrastructure while broader diffusion hinges on solving real-world integration and adoption bottlenecks.
+
+## Short Summary
+The conversation centers on whether AI’s rapid scaling and lofty valuations are justified, contrasting venture capital’s long-term bets with public markets’ demand for near-term fundamentals. Will England (Walleye Capital) argues that AI’s advances in closed systems like math and coding do not automatically translate to open, physical-world problems, warning of uneven progress and overhyped timelines. Lauren Reeder (Sequoia) highlights early-stage opportunities in AI infrastructure and robotics, emphasizing founder depth and market pull as key signals. Both agree that returns are currently concentrated in hardware and compute, with broader diffusion dependent on solving adoption, scalability, and economic viability.
+
+## Main Ideas
+- AI’s progress in deterministic domains (e.g., coding, math) does not guarantee success in open, stochastic systems (e.g., biology, physical robotics, markets), where real-world constraints and feedback loops complicate outcomes.
+- Near-term AI returns are disproportionately accruing to compute providers and hardware makers (e.g., data centers, GPUs), while broader economic benefits remain uncertain and unevenly distributed.
+- Early-stage investing in AI prioritizes founders with deep, lived experience in a problem space (e.g., chip stacks, robotics control systems) and unique insights into emerging gaps, such as purpose-built inference infrastructure for agents.
+- Adoption in enterprise and consumer markets depends on solving workflow-specific problems (e.g., security, IP concerns) and achieving the right form factor, not just technological capability.
+- The AI build-out (projected at 3.5% of GDP over five years) may face a demand-supply mismatch if VC-backed startups fail to sustain usage, though corporate adoption could offset some volatility.
+
+## Questions And Answers
+**Q: Where will the returns on AI’s massive build-out (3.5% of GDP) come from?**
+A: Returns are currently concentrated in compute and hardware (e.g., data centers, GPUs), but broader diffusion requires solving real-world integration, scalability, and economic viability—outcomes that are not guaranteed.
+
+**Q: How do you evaluate terminal value in AI investing?**
+A: Public markets (England) focus on tangible, asset-based businesses with clear fundamentals, while early-stage VC (Reeder) bets on founder quality, market pull, and long-term execution in growing markets.
+
+**Q: What’s missing for broader AI diffusion beyond frontier labs?**
+A: Companies building customer-specific solutions (e.g., Harvey, Pace) that tailor models to niche workflows and verticals, bridging the gap between raw capability and practical adoption.
+
+## Notable Details
+- Walleye Capital projects **3.5% of GDP** will be spent on AI build-out over the next five years, exceeding historical spending on highways, electricity, and canals combined.
+- England describes current compute demand as driven by a **"WeWork model"**: VC-backed startups rent liquid-cooled GPU space at high markups, while corporate adoption lags due to security and IP concerns.
+- Reeder cites **Sale Research** (inference infrastructure for agents) as an example of a founder with deep domain expertise (chip stacks, NVIDIA, Together AI) addressing a niche gap in the market.
+- Robotics progress: A startup reduced robotic arm setup time from **6 months to 2 weeks** using models to automate control system parameterization, but scaling remains constrained by physical and economic bottlenecks.
+- England skepticism: **"Flying cars are physically possible but not economically or legally viable yet"**—highlighting the gap between technical feasibility and real-world deployment.
+- Compute supply: England expects constraints through **2028**, with new capacity already in progress, but demand from non-VC sources (e.g., corporates) remains uncertain.
+
+## Actionable Takeaways
+- Watch for **infrastructure and compute providers** as near-term beneficiaries, but scrutinize their long-term moats beyond hardware arbitrage.
+- In early-stage investing, prioritize founders with **deep, hands-on experience** in their problem domain and a clear "customer pull" dynamic.
+- Assess AI adoption in **enterprise and physical-world use cases** (e.g., robotics, healthcare) for realistic timelines and economic viability, not just technical feasibility.
+- Monitor **corporate AI spend** (vs. VC-backed demand) as a signal of sustainable growth in compute and tooling.
+- Avoid assuming **exponential progress** in open systems (e.g., biology, markets) without addressing real-world constraints (e.g., liability, manufacturing, regulation).
+
+## People, Companies, Tools, And Links Mentioned
+- [Sequoia Capital](https://www.sequoiacap.com)
+- [Walleye Capital](https://www.walleyecapital.com)
+- [Anthropic](https://www.anthropic.com)
+- [Sale Research](https://www.saleresearch.com)
+- [Harvey](https://www.harvey.ai)
+- [Pace](https://www.pace.com)
+- [Serval](https://www.serval.ai)
+- [Profound](https://www.profound.com)
+- [Instinct](https://www.instinct.ai)
+- [Together AI](https://www.together.ai)
+- [DeepMind](https://deepmind.com)
+- [SpaceX](https://www.spacex.com)
+- [Thesis: 2027](https://every.to/youtube-every-offer?utm_source=youtube&utm_campaign=thesis2027&utm_content=thesistalkisitpricedin)
+- [Every](https://every.to)
+
+## Reading Priority
+
+Medium – A nuanced debate on AI’s economic realities, with concrete examples and cautious optimism about diffusion beyond early adopters.
+
+***
+
+# ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify
+
+- **Published:** 2026-12-08
+- **Podcast:** [Latent Space](https://latent.space/p/apify)
+
+## One-Sentence Takeaway
+Agentic commerce will likely begin with agents autonomously purchasing API calls and tools rather than physical goods, requiring new payment rails and economic autonomy for agents to scale.
+
+## Short Summary
+Apify operates a two-sided marketplace of 100,000+ tools (primarily web scrapers and automation workflows) built by 5,000+ developers and used by ~100,000 customers, growing to ~$100M ARR. The company argues that agentic commerce will first emerge in API/tool purchases, not physical goods, and is preparing for this shift by supporting emerging payment protocols like MPP.
+
+The conversation highlights the challenges of scaling a two-sided marketplace, the strategic value of being the "one API key to unlock all others," and the growing importance of distribution as software creation costs approach zero. Security and agent infrastructure (e.g., MCP integrations) are also top concerns.
+
+## Main Ideas
+- Agentic commerce will likely start with agents buying API calls and digital tools rather than physical products, as this is a natural first step toward economic autonomy.
+- Apify’s marketplace model (100,000+ tools, 5,000+ creators) demonstrates that distribution—not just creation—is the bottleneck as AI lowers software development costs.
+- The company is positioning itself as the "OpenRouter for tools," aiming to be the default integration layer for agents to access a vast library of services via a single API key.
+- Current agentic payment protocols (e.g., X402, MPP) have negligible volume (~$1.5M/month globally for X402, ~$1.5K for MPP), but Apify is early adopter to avoid future billing system overhauls.
+- Security is a growing concern: Apify recently faced an incident (under investigation) and believes systems are increasingly difficult to protect as attack surfaces expand.
+
+## Questions And Answers
+**Q: Why focus on agentic commerce when volume is still low?**
+A: Apify views it as a strategic bet—preparing now avoids scrambling later. Their variable billing model (e.g., pay-per-event or compute) requires early adaptation to agent payment standards.
+
+**Q: What’s the biggest challenge in scaling Apify’s marketplace?**
+A: Demand is the current constraint. Supply (creators) grows easily when demand exists, but attracting users is harder. Apify is investing in marketing and integrations (e.g., Laravel, MCP) to expand adoption.
+
+**Q: Why not expand into LLM routing (like OpenRouter)?**
+A: Focus and the innovator’s dilemma: Apify’s core business (tools, not inference) is already complex. Spinning off a new team for LLM routing would divert resources from their network-effect advantage in tools.
+
+## Notable Details
+- Apify pays ~$2M/month to creators (4x YoY growth), with some creators earning primary income from the platform.
+- The marketplace includes long-tail tools (e.g., niche Asian data sources) that serve small but profitable customer segments.
+- Apify’s ARR is ~$80M, growing 3x YoY, with 100,000+ customers and 100,000+ tools ("actors").
+- Most users interact with Apify only once (to get an API key), then integrate it into agents/workflows without returning to the UI.
+- Apify built its own billing system (now handling 10,000+ invoices/day) after outgrowing early providers like Braintree and Stripe Billing.
+- Recent security incident involved a breach via an employee’s computer; Apify is reworking infrastructure to prevent recurrence.
+
+## Actionable Takeaways
+- Watch for agentic payment protocols (e.g., MPP, X402) gaining traction—early adoption could be a moat for tool marketplaces.
+- Distribution is becoming the critical bottleneck as AI reduces software creation costs; platforms like Apify solve this for creators.
+- If building agent workflows, prioritize integrations with tool marketplaces (e.g., Apify) to access a broad library via a single API key.
+- Security audits and SOC 2 certification are table stakes, but expect breaches to rise as attack surfaces grow; plan for rapid response and transparency.
+
+## People, Companies, Tools, And Links Mentioned
+- [Apify](https://apify.com)
+- [Stripe](https://stripe.com)
+- [OpenRouter](https://openrouter.ai)
+- [MCP (Model Context Protocol)](https://modelcontextprotocol.io)
+- [MPP (MicroPayment Protocol)](https://mpp protocol)
+- [X402](https://x402.com)
+- [Sequoia Capital](https://www.sequoiacap.com)
+- Alfred Lin (Sequoia)
+- [Airbyte](https://airbyte.com)
+- [Temporal](https://temporal.io)
+- [Laravel](https://laravel.com)
+- [Notion](https://notion.so)
+- [Fireworks AI](https://fireworks.ai)
+- [Jira by Atlassian](https://jira.dev)
+
+## Reading Priority
+
+Medium – A concrete look at how agentic commerce may emerge first in digital tooling, with insights from a fast-growing marketplace at the center of this shift.
+
+***
+
+# 🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs
+
+- **Published:** 2026-12-07
+- **Podcast:** [Latent Space](https://latent.space/p/multiply)
+- **Speaker:** Fred Parietti, Co-founder and CEO, Multiply Labs
+
+## One-Sentence Takeaway
+Personalized cell therapies require sterile, high-precision robotic automation to achieve mass-production economics at batch size = 1, with learning-from-video demonstration now enabling rapid task replication.
+
+## Short Summary
+Multiply Labs builds robotic systems for GMP-compliant manufacturing of advanced biological therapies (e.g., CAR-T, gene therapies), where sterility, reproducibility, and regulatory constraints demand purpose-built hardware and software. Unlike lab automation, manufacturing requires closed, contamination-proof processes—making human involvement a liability and robots a necessity.
+
+The company leverages learning-from-video demonstration (now requiring only 1–10 examples per task) to replicate complex manual steps without altering biology, while parallelizing workflows to scale personalized therapies. Humanoids on wheels handle loading/unloading, but core processes rely on high-precision robotic arms in sealed, electropolished stainless-steel environments.
+
+## Main Ideas
+- **Sterility as a constraint**: GMP-compliant manufacturing demands closed, contamination-proof processes—unlike lab automation, where cross-contamination is acceptable. Humans in clean rooms are the biggest contamination risk, making full automation ideal.
+- **Learning from video > teleoperation**: Video demonstration (now requiring only 1–10 examples per task) is the dominant approach for teaching robots, as it scales better than teleoperation (expensive, data-poor) and avoids disturbing experts.
+- **Parallelism over speed**: Biology’s rigidity (fixed processes, no arbitrary changes) allows scaling via parallelism (e.g., 100+ incubators running identical workflows) rather than accelerating individual steps.
+- **Purpose-built vs. general-purpose robots**: Core manufacturing uses high-precision, fixed robotic arms, while loading/unloading leverages wheeled humanoids for flexibility—avoiding the inefficiency of full humanoid deployment.
+- **Geopolitical supply chain hurdles**: US lacks hardware manufacturing ecosystems; Europe (Italy, Germany) and allied nations are viable alternatives to China for robotics production.
+
+## Questions And Answers
+**Q: Why not redesign lab processes for easier automation?**
+A: Biology is unpredictable—even minor changes (e.g., reagent swaps, container types) can kill cells or invalidate regulatory approval. Multiply’s motto: *"Never mess with biology."*
+
+**Q: How do you handle contamination or failures?**
+A: Closed processes isolate each patient’s batch; robots detect leaks via camera monitoring and eject failed batches. Rare spills are sterilized with vaporized hydrogen peroxide (validated for FDA compliance).
+
+**Q: What’s the business model?**
+A: Fee-per-batch aligns costs with usage, letting Multiply participate in therapy value without owning drugs or taking regulatory risk.
+
+**Q: Where do humanoids fit?**
+A: Wheeled, legless humanoids (e.g., from Almond Robotics) load/unload robots outside clean rooms—flexible for varied facility layouts, but purpose-built arms dominate inside.
+
+## Notable Details
+- CAR-T therapy involves ~5,000–6,000 tasks over 2 weeks; a single contamination event ruins the entire batch.
+- Current CAR-T manufacturing costs: $100K–$300K per patient (therapy price: $400K–$500K).
+- Multiply’s robots use electropolished stainless steel, sealed clean rooms, and redundant sensors to meet FDA sterility standards.
+- Video-based imitation learning now requires only 1–10 demonstrations (down from 100–1,000), enabled by recent algorithmic advances.
+- Humanoid design preferences: no legs (costly, risky), two arms with pinch grippers (sufficient for 90% of tasks), and swappable articulated hands for rare dexterous needs.
+- Supply chain: Relies on European (e.g., Formula One suppliers) and US (e.g., Almond Robotics) manufacturers to avoid geopolitical bans.
+
+## Actionable Takeaways
+- For personalized therapies, prioritize **parallelism** and **sterility** over process speed—biology’s constraints make reproducibility non-negotiable.
+- Adopt **video-based demonstration** for robot training where possible; teleoperation is costly and scales poorly.
+- Evaluate **purpose-built robots** for core tasks and **humanoids** for flexible logistics (e.g., loading/unloading).
+- Audit supply chains for **geopolitical resilience**—US hardware manufacturing remains nascent, while Europe offers existing ecosystems.
+- Watch for **auto-cleaning** advancements (e.g., vapor sterilization) to reduce human intervention in clean rooms.
+
+## People, Companies, Tools, And Links Mentioned
+- [Multiply Labs](https://www.multiplylabs.com)
+- Fred Parietti
+- [Almond Robotics](https://www.almondrobotics.com)
+- Unitree (robotics manufacturer)
+- AstraZeneca (partner)
+- Tesla Optimus
+- NVIDIA (partner)
+- FDA (regulatory body)
+- CAR-T (Chimeric Antigen Receptor T-cell therapy)
+- GMP (Good Manufacturing Practices)
+
+## Reading Priority
+
+High – This conversation reveals a rare, concrete intersection of robotics, AI, and biomanufacturing, with actionable insights on scaling personalized therapies and the practical limits of automation in regulated environments.
+
+***
+
+# NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026
+
+- **Published:** 2026-12-06
+- **Podcast:** [Latent Space](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026)
+- **Speakers:** Rayhan: Co-founder, alphaXiv; Lino: CTO/Engineering, alphaXiv; Daniel: Co-founder, alphaXiv
+
+## One-Sentence Takeaway
+The AI research landscape in 2026 is defined by a shift toward cost-effective, architecture-driven, and post-training innovations—such as recursive agents, self-distillation, and custom inference kernels—while pre-training regains momentum as a key lever for performance gains.
 
 ***
 
 ## Short Summary
 
-Clay positions itself as a “creative tool for growth,” helping revenue teams build systems to find and qualify customers at scale. The company’s AI agents—Claygent for task-level work and Sculptor for orchestrating multi-step workflows—are built to be flexible enough for power users like go-to-market engineers while remaining accessible to less technical users. Jeff Barg, Head of AI at Clay, emphasizes that the goal is not to make Clay’s agent *markedly better* than external harnesses, but to ensure it integrates seamlessly into the platform and delivers consistent value.
+The most consequential trends in AI research this year center on practical, compute-efficient advances: recursive and multi-agent systems (e.g., RLM harnesses), post-training techniques like self-distillation and fine-tuning with sampling, and inference optimizations (e.g., diffusion-based speculative decoding, Hawkeye’s kernel generation). Pre-training is resurging as a focus, with labs reporting renewed perplexity improvements after a period of stagnation.
 
-The conversation highlights the evolution of Clay’s agent stack, from early web-crawling agents to a modern coding-agent architecture that leverages CLI-based workflows. Barg also discusses the company’s approach to model routing, post-training, and infrastructure, emphasizing cost efficiency, scalability, and user trust. A key insight is that go-to-market engineering is increasingly a software engineering discipline, blending data mining, entity resolution, and automation into scalable revenue systems.
+Architecture innovation—loop transformers, DeepSeek’s V4.1, and Mamba 3—demonstrates that model design remains a high-impact lever, particularly for reasoning and memory efficiency. Meanwhile, interpretability work grapples with reproducibility, as papers like *Dead Salmon* expose pitfalls in sparse autoencoder analyses.
 
 ***
 
 ## Main Ideas
 
-- Clay’s AI agents (Claygent and Sculptor) are designed to be as effective as external coding harnesses like Claude Code, with usage split nearly 50/50 between Clay’s native agent and external tools.
-- The company explicitly avoids making its agent *markedly better* than alternatives, prioritizing platform integration and user choice over competitive differentiation.
-- Go-to-market engineering is framed as a creative, software-driven discipline that combines data engineering, prompt engineering, and traditional software development to build scalable revenue systems.
-- Clay rebuilt its agent architecture to use a CLI-based coding agent in a cloud sandbox, improving expressivity and enabling access to all Clay platform primitives.
-- Model routing and post-training are emerging priorities, with a focus on cost reduction and performance optimization, though frontier model training remains challenging and premature for most teams.
+- **Post-training is the new frontier for accessible research**: Self-distillation, on-policy distillation, and fine-tuning with sampling offer compute-efficient ways to improve models without massive pre-training budgets, though they face tradeoffs like catastrophic forgetting or biased teacher signals.
+- **Recursive and multi-agent systems are maturing**: The RLM (Recursive Language Model) harness reframes context as an external variable, enabling nested agent decomposition and scaling test-time compute—already influencing commercial systems like Prime Agent and Cloud Code.
+- **Pre-training is back**: After a lull, labs report renewed gains in base model perplexity (e.g., OpenAI’s published graph), signaling a shift away from the "pre-training gains are exhausted" narrative of 2024–2025.
+- **Inference and systems work is becoming democratized**: Models can now write high-performance custom kernels (e.g., Hawkeye), and diffusion-based speculative decoding (D-Flash, D-Spark) improves latency without sacrificing quality, lowering the barrier for engineers to optimize inference stacks.
+- **Architecture matters more than ever**: Loop transformers, DeepSeek’s V4.1 (with causal encoder-decoder and KV cache compression), and Mamba 3 show that tailored architectures can outperform brute-force scaling for specific tasks like reasoning or long-context inference.
 
 ***
-
 ## Questions And Answers
 
-**Q: What percentage of Clay users use the native agent versus external harnesses like Claude Code?**
-A: Usage is split close to 50/50 between Clay’s agent and external harnesses.
+**Q: Why are self-distillation papers controversial?**
+A: Early hype framed them as a silver bullet for continual learning, but follow-up work (e.g., *The Limits of On-Policy Self-Distillation*) shows tradeoffs: models either forget prior tasks or fail to generalize beyond biased teacher data. The techniques remain valuable for niche, compute-efficient improvements.
 
-**Q: Why does Clay not make its agent markedly better than external tools?**
-A: Clay wants users to get similar results whether they use Clay’s agent or point an external tool like Claude Code at Clay. The goal is platform integration and user choice, not competitive differentiation.
+**Q: How are models changing inference engineering?**
+A: Frontier models can now generate performant custom kernels (e.g., Hawkeye) and optimize inference stacks (e.g., OpenAI’s 80% price cut for o5.6, attributed to model-written inference improvements). Diffusion models are also being repurposed as drafters in speculative decoding.
 
-**Q: What was the hardest part about building Clay’s Signals product?**
-A: The diversity of customer needs and the scale of use cases—some users tracked every customer interaction, career progressions, news mentions, and more—created unexpected complexity in designing a system that could handle such varied and large-scale workflows.
+**Q: What’s driving the resurgence of pre-training?**
+A: After a period of diminishing returns, new architectural and data strategies (e.g., DeepSeek’s V4.1, Xiaomi’s Mimo 2.6) have unlocked further perplexity reductions, as evidenced by OpenAI’s internal metrics and industry chatter.
 
-**Q: What’s the biggest learning from Avenue that was applied to Clay?**
-A: Focus on a single customer persona. At Avenue, the team struggled to define a core customer, but at Clay, everything is built for the go-to-market engineer, enabling deeper product-market fit.
+**Q: Are multi-agent systems scaling meaningfully?**
+A: Research is shifting from single-agent harnesses (e.g., RLM) to swarms of hundreds or thousands of agents, with open questions about scaling laws, alignment, and real-world applicability (e.g., OpenAI’s Navier-Stokes solution using 1,000 agents).
 
 ***
-
 ## Notable Details
 
-- Clay maintains a company dataset of 40 million companies and can run ICP (ideal customer profile) queries across all of them for around $1,500 in inference costs.
-- Clay’s agent product (Claygent) was launched in November 2023, enabling structured data extraction from web searches directly into spreadsheet cells.
-- Sculptor, launched in September 2024, acts as an orchestrator for Claygent agents, building multi-step workflows like outbound campaigns.
-- Clay rebuilt its agent stack to use a CLI-based coding agent in a cloud sandbox, improving expressivity and enabling access to all Clay platform primitives.
-- The company is exploring post-training and model routing to reduce costs and improve performance, targeting inference spend in the $10–$100 million range for material savings.
-- Clay’s internal data stack includes ClickHouse for product use and Snowflake for analytics, with most in-product data pipelines hand-rolled on Postgres.
-- BullMQ is used for agent durability, though the team acknowledges potential scalability limits as usage grows.
+- alphaXiv’s Top 100 list combines readership metrics, researcher input, and NeurIPS highlights, filtering ~40,000 arXiv submissions/month.
+- **Hawkeye**: Frontier models can write state-of-the-art custom kernels for diverse hardware after context learning from examples, a capability that emerged only in 2026.
+- **D-Flash/D-Spark**: Use diffusion models as drafters in speculative decoding, dynamically optimizing for multi-request serving scenarios.
+- **DeepSeek V4.1**: Introduced a causal encoder-decoder architecture, aggressive KV cache compression, and n-gram attention, diverging sharply from V4. According to the guest, the architecture change was so significant that some called it "DC V5."
+- **Xiaomi Mimo 2.6**: Demonstrated multi-post teacher distillation for continual learning, with a 5-day, 3.5M-token RL run and live updates on training fixes.
+- **Dead Salmon**: Showed that sparse autoencoders can produce "interpretability" signals in randomly initialized models, paralleling the dead salmon fMRI meme and casting doubt on some interpretability claims.
 
 ***
 ## Actionable Takeaways
 
-- If building AI agents for enterprise workflows, prioritize platform integration and user choice over competitive differentiation—users often prefer familiar tools.
-- Invest in robust observability (e.g., LangSmith) and throttling mechanisms early to handle spiky inference workloads and provider outages.
-- Focus on a single core customer persona to drive product depth and clarity, even if early traction comes from broader use cases.
-- Consider post-training and model routing only after inference spend reaches material levels ($10–$100M), and avoid premature frontier model training.
-- Build a canonical data context layer (e.g., audiences) to unify CRM, Gong, and other data sources, enabling richer agent workflows.
-- Monitor the balance between native agent adoption and external harness usage—it signals whether your platform is sticky enough for power users.
+- **Explore post-training for quick wins**: Fine-tuning with sampling or self-distillation can yield meaningful improvements with modest compute, but validate for catastrophic forgetting and generalization.
+- **Watch for architecture-driven gains**: Loop transformers and other non-standard designs (e.g., Mamba 3, Gated DeltaNet) may offer efficiency or reasoning benefits over brute-force scaling.
+- **Leverage models for inference optimization**: Use frontier models to generate custom kernels (Hawkeye) or speculative decoding drafts (D-Flash) to reduce latency/cost.
+- **Monitor pre-training’s comeback**: If OpenAI’s perplexity trends hold, expect a wave of new pre-training techniques and data strategies in 2027.
+- **Treat interpretability claims skeptically**: Replicate results (e.g., *Dead Salmon*’s critique of sparse autoencoders) before adopting new methods.
 
 ***
 ## People, Companies, Tools, And Links Mentioned
-
-- **Clay** – [clay.com](https://www.clay.com/)
-- **Avenue** – Acquired by Clay; previously focused on marketplace operations observability.
-- **Cursor / Cloud Code** – External coding harnesses used by Clay’s go-to-market team.
-- **LangSmith** – Used for agent observability and debugging.
-- **BullMQ** – Job queue used for agent durability.
-- **ClickHouse** – Used for in-product data storage and querying.
-- **Snowflake** – Used for analytics.
-- **Postgres** – Underlying database for most in-product data pipelines.
-- **Grokbot** – Mentioned as a preferred external agent harness by some users.
-- **Jev** – A classifier model discussed as a potential fit for Clay’s use cases.
-- **GLM 5.3 Flash / Opus** – Reference models for cost-performance comparisons.
-- **Temporal** – Mentioned in context of workflow orchestration (not used by Clay).
+- [alphaXiv](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026)
+- OpenAI
+- DeepSeek
+- Xiaomi (Mimo 2.6)
+- Prime Intellect (Prime Agent)
+- Cloud Code
+- Anthropic
+- Cognition
+- Harvey
+- Base 10
+- NVIDIA
+- AMD
+- Google (TPUs)
+- VLLM
+- SGLang
+- D-Flash
+- D-Spark
+- Hawkeye
+- Loop Transformers
+- Mamba 3
+- Gated DeltaNet
+- Dead Salmon (paper)
+- RLM (Recursive Language Model)
+- OS World (eval)
+- Agent’s Last Exam (eval)
+- RKGI (eval)
+- TB and TB Science (evals)
+- CL Bench
+- Poolside (open model)
+- Nemotron (open model)
+- Grokbot
+- Dot (Anthropic)
+- 3Blue1Brown
+- Karpathy
+- Jan LeCun
+- Jan Stoica
+- Yann LeCun
+- Alex Zhang
+- Demis Hassabis
+- Sebastian Roschka
+- Swix
+- Ashilang
+- Fialem
+- Tridau
+- [NeurIPS 2025 alphaXiv interview](https://www.youtube.com/watch?v=T0mZJjl_dsA)
+- [OpenAI o5.6 price cut announcement](https://openai.com)
+- [Hugging Face](https://huggingface.co)
+- [Local Llama](https://github.com/jmorganca/ollama)
 
 ***
 ## Reading Priority
 
-High – Clay’s approach to agent design, model routing, and infrastructure offers practical insights for AI teams building enterprise agents, especially in go-to-market contexts. The emphasis on user choice and platform integration is a thoughtful counterpoint to competitive agent-first strategies.
+Medium – A dense but practical overview of 2026’s most impactful AI research trends, with concrete examples and actionable insights for engineers and founders.
 
 ***
 
-# The Revolution vs The Renaissance — Thariq Shihipar, OpenAI
+# Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)
 
-- **Published:** 2026-11-25
-- **Podcast:** [Latent Space](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/the_revolution_vs_the_renaissance_thariq_shihipar_openai)
-- **Speaker:** Thariq Shihipar, OpenAI
-
-## One-Sentence Takeaway
-
-AI can simultaneously industrialize software production (revolution) and elevate craftsmanship and personal expression (renaissance), and the best outcomes come from intentionally designing the human feedback loop back into the process.
-
-## Short Summary
-
-Thariq Shihipar argues that AI-driven software development is entering a dual phase: a revolution that makes software cheaper and more reliable at scale, and a renaissance that allows for personal craftsmanship and marginal quality improvements. He emphasizes that the most valuable software emerges when humans actively participate in the loop—not as bottlenecks to be removed, but as taste-makers and evaluators. His own work—building a game with a custom “/human” scripting layer—illustrates how structured human-in-the-loop development can yield software that is both functional and personally resonant. He also critiques the rush to fully autonomous “dark factories” and advocates for decision models, personal software, and multi-agent communication as promising frontiers.
-
-## Main Ideas
-
-- AI is both an **industrial revolution** (scalable, reliable, standardized output) and a **renaissance** (personal, expressive, high-taste output), and both can coexist in the same project.
-- Fully autonomous agents (“dark factories”) risk producing “slop” because they lack human feedback and dogfooding during development.
-- Thariq uses a custom scripting language called “/human” to create human-readable, spec-like code that he can play with, adjust, and understand—bridging AI generation and human taste.
-- **Decision models** (fast, low-latency, single-forward-pass models) are undervalued today but offer a powerful middle ground between hardcoded logic and full inference loops, especially for support bots and dynamic systems.
-- Personal software is becoming feasible: small, niche tools that integrate deeply with native platforms (e.g., macOS docks, iPhone Shortcuts, widgets) can be prototyped quickly and iterated based on real usage.
-- Multi-agent communication—letting different AI assistants (e.g., Dot, Duet, Grokbot) share context—could reduce redundancy and improve user experience, but today’s ecosystem encourages redundant clones rather than coherent integration.
-- The future of AI research may turn into **knowledge work**: models handle the technical heavy lifting (wet labs, compute, correctness), while humans focus on strategy, resource allocation, and stakeholder buy-in.
-- AI-native enterprises won’t emerge from pure efficiency gains alone; true value comes from frontier applications (robotics, biology, energy) where AI accelerates discovery and unlocks new revenue streams.
-
-## Questions And Answers
-
-**Q: You mentioned being wrong about “Bash is all you need” and “React is all you need.” What changed your mind?**
-
-A: As models become more general, they can work in whatever format you want—including drawing in Figma or generating code in multiple paradigms—so the idea that everything must be forced into one narrow format (like Bash or React) is outdated.
-
-**Q: How do you balance the Industrial Revolution and Renaissance in a single project?**
-
-A: Use AI to generate the underlying primitives (e.g., a game engine in WebAssembly), then layer a human-readable scripting language on top for iteration and taste-making. Automate balance testing, but keep a human in the loop to avoid boring, perfectly balanced outcomes.
-
-**Q: What excites you most about decision models today?**
-
-A: They enable fast, low-latency responses with known behavior after one forward pass—ideal for support bots, routing, and systems where you want predictable, interpretable decisions without heavy inference loops.
-
-## Notable Details
-
-- Thariq builds a game using a custom scripting language called “/human,” where files are human-readable specs with strict formatting (no single-letter vars, dense comments, limited line length) to make the code understandable and tweakable.
-- He found that default game mechanics (e.g., shift-to-boost) are easy for models to generate, but marginal improvements in feel and nuance require human iteration.
-- In a card/board game simulation, AI-generated balance tweaks failed to create meaningful diversity; Thariq argues for adding variance (e.g., randomized tech trees, roguelike elements) to make imbalances interesting and fun.
-- He uses Anthropic’s Claude and OpenAI’s Codex daily and reports not being token- or compute-bottlenecked on a $200/month plan.
-- Thariq is exploring **weight-space programming**, **memory models**, and “do what I meant, not what I said” models as promising variants of decision models.
-- He built a macOS dock alternative that combined focus states and activities, but ultimately didn’t use it—highlighting the difficulty of predicting personal needs without prototyping and dogfooding.
-- He repurposes old NLP tasks (NER, extractive summarization) under new names as “decision models,” arguing that many classic models were effectively decision engines in disguise.
-
-## Actionable Takeaways
-
-- Build a “/human” layer in your projects: a folder or module where code is written for humans first, with strict formatting and rich comments, to enable iteration and taste-making.
-- Use **decision models** for tasks that require fast, predictable, single-pass decisions (e.g., routing, support bots, state machines), especially when user input is unpredictable.
-- Prototype **personal software** aggressively—use native hooks (Shortcuts, widgets, iMessage, Apple Health) to create tools that fit your exact workflow, even if they’re niche.
-- Design for **human-in-the-loop** in agent systems: don’t remove the human; make it easy to test, dogfood, and refine outputs in real time.
-- Avoid “dark factory” traps: autonomy without evaluation leads to slop. Keep a tight feedback loop between generation and use.
-- Experiment with **multi-agent communication**: connect your AI assistants (e.g., Dot, Duet, Grokbot) via a shared context file to reduce redundancy and improve coherence.
-- Watch for **frontier applications** (robotics, biology, energy) where AI accelerates discovery—not just enterprise efficiency.
-
-## People, Companies, Tools, And Links Mentioned
-
-- **Thariq Shihipar** – AI Engineer and Researcher, OpenAI
-- **Claude** – Anthropic’s language model
-- **Codex** – OpenAI’s code generation model
-- **/human** – Thariq’s custom scripting layer for human-readable, spec-like code
-- **WebAssembly** – Target runtime for the game engine in his project
-- **Decision models** – Fast, low-latency models optimized for single-forward-pass decisions
-- **Frontier Lab** – Thariq’s card/board game project
-- **Shortcuts (Apple)** – Automation tool for iPhone and macOS
-- **Jira by Atlassian** – Mentioned as a tool for managing agent swarms and shared context
-- **Lucius (Luna)** – OpenAI’s decision model
-- **Sol** – OpenAI’s system-one model
-- **Opus 5.5** – OpenAI model cited for improved efficiency and intelligence
-- **RSI (Recursive Self-Improvement)** – The idea that models improve their own training, inference, or research processes
-- **WoW (World of Warcraft)** – Mentioned as a “prosthetic for achievement” for organizing teams and solving complex coordination problems
-
-## Reading Priority
-
-Medium – Thariq Shihipar offers a thoughtful, practitioner-oriented perspective on balancing automation with craftsmanship in AI-driven development, grounded in concrete examples and clear tradeoffs.
-
-***
-
-# OpenAI’s Noam Brown: Why Game Theory Didn’t Lead to General Intelligence (Live at No Limit Finals)
-
-- **Published:** 2026-11-24
-- **Podcast:** [Training Data](https://pscrb.fm/rss/p/traffic.megaphone.fm/CPUAI4645919503.mp3)
+- **Published:** 2026-12-06
+- **Podcast:** [Lenny's Podcast](https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role)
 
 ## One-Sentence Takeaway
-
-Game theory alone is insufficient for general intelligence because humans are irrational; the path to advanced AI lies in training models to imitate human behavior and reason step-by-step, not in scaling up pre-training.
-
-## Short Summary
-
-Noam Brown’s research trajectory—from building superhuman poker AIs to Diplomacy bots—revealed a critical flaw in relying on game theory: it assumes perfect rationality, which humans do not exhibit. This insight led to a “crisis of faith” and a pivot toward training models on human data to capture real-world irrationality. At OpenAI, Brown contributed to the development of reasoning models like o1, which combine chain-of-thought reasoning with reinforcement learning to scale test-time compute. He argues that AI progress today resembles a “centaur period,” where humans and AI collaborate, with models excelling in narrow domains but still requiring human guidance for long-term planning and problem decomposition. Brown also contends that recursive self-improvement (RSI) is accelerating AI development, making it a pivotal time for students to join labs rather than wait for formal education to conclude.
-
-## Main Ideas
-
-- Game theory assumes rational players, but humans are predictably irrational; modeling human behavior through imitation learning is more effective for AI than pure game-theoretic approaches.
-- The breakthrough in AI reasoning came from combining chain-of-thought prompting with reinforcement learning, enabling models to “think before acting” and scale test-time compute.
-- OpenAI’s o1 and later models demonstrate that reasoning can be trained, not just scaled, addressing limitations of larger pre-trained models that struggle with tasks like chess or poker.
-- AI today is in a “centaur period,” where human-AI collaboration is essential; humans must guide models by breaking problems into solvable sub-tasks and leveraging the models’ strengths.
-- Recursive self-improvement (RSI) is accelerating AI progress, with models already aiding in tasks like data quality and tool development, though bottlenecks like compute and long-tail weaknesses remain.
-
-## Questions And Answers
-
-**Q: Why can’t models build a great poker bot on their own?**
-A: Models lack long-term planning and organizational skills; they may over-optimize irrelevant details (e.g., CFR numerics) and fail to recognize when they’re heading down the wrong path. Humans compensate by decomposing problems and guiding the model toward solvable sub-tasks.
-
-**Q: Is chain-of-thought the right way to scale test-time compute?**
-A: Chain-of-thought is a sufficient but imperfect solution; it verbalizes reasoning in English, which may not capture all forms of thought (e.g., visual thinking). However, it has proven effective for scaling reasoning in language models.
-
-**Q: Should promising students drop out to join AI labs now?**
-A: Brown argues yes, citing rapid progress and the value of hands-on experience in labs. He notes that several successful hires joined after dropping out or skipping senior year.
-
-**Q: Will an AI win the World Series of Poker in the next five years?**
-A: Unlikely if the AI plays a game-theoretic optimal (GTO) strategy due to high variance, but a 20% chance exists if the AI excels at reading opponents’ tells and exploiting weaknesses.
-
-## Notable Details
-
-- Brown’s poker bots won the MIT PokerBots competition in 2014 and 2015, earning $10,000 in prize money, which he donated to avoid exploiting non-experts.
-- Diplomacy was chosen as a harder challenge than poker or Go because it involves natural language negotiation, cooperation, and alliances, requiring models to capture human irrationality.
-- In the Ultimatum Game, game theory suggests offering a penny, but humans reject unfair offers, highlighting the need for models to learn from human data rather than assume rationality.
-- OpenAI’s reasoning models (e.g., o1) improve with longer “thinking” time before responding, scaling test-time compute to enhance performance across domains.
-- Brown uses “building a poker bot” as a personal evaluation metric for new models; early models were 10–20x worse than humans, but recent models (e.g., Astra) can create competent river solvers autonomously.
-- RSI is not new—human technological progress has always been recursive—but AI’s generality and speed make it unprecedented, with models already aiding in data quality and tool development.
-
-## Actionable Takeaways
-
-- If you’re building agents, pair them with humans to handle their “jagged” capabilities; break problems into sub-tasks where the model excels and let humans handle the rest.
-- For research or coding tasks, use models to generate ideas or prototypes, then iterate with human oversight to correct long-term planning flaws.
-- Evaluate new models by asking them to build a poker bot or solve a complex game; this reveals their strengths (e.g., river solving) and weaknesses (e.g., full-game planning).
-- Stay close to the lab environment if you’re a student; hands-on experience with RSI and rapid iteration may outpace formal education in AI research.
-- Watch for models that combine reasoning with tool use (e.g., compilers, search) as a proxy for future RSI breakthroughs.
-
-## People, Companies, Tools, And Links Mentioned
-
-- **Noam Brown** – [OpenAI profile](https://openai.com/index/author/noam-brown/)
-- **Alfred Lin** – Partner at Sequoia Capital
-- **MIT PokerBots competition**
-- **OpenAI o1**
-- **GPT-6 Astra**
-- **Counter-Strike** (video game)
-- **Ultimatum Game**
-- **CFR (Counterfactual Regret Minimization)**
-- **JEPA (Joint Embedding Predictive Architecture)**
-- **World Series of Poker (WSOP)**
-
-## Reading Priority
-
-Medium – Noam Brown’s insights on reasoning, game theory, and the “centaur period” offer a grounded perspective on AI’s current trajectory and limitations.
-
-***
-
-# Ep 98: China Expert on Jensen’s Return
-
-- **Published:** 2026-11-24
-- **Podcast:** [Unsupervised Learning](https://unsupervised-learning.simplecast.com/episodes/ep-98-china-expert-on-jensens-return-hq9diKMj)
-
-## One-Sentence Takeaway
-
-Jensen Huang’s return as NVIDIA CEO stabilizes the AI ecosystem and U.S. AI leadership, but the deeper issue—willful blindness to chip smuggling into China—remains unresolved and politically explosive.
+Forward deployed engineers (FDEs) shorten the feedback loop between customers and product development, enabling faster, more accurate iterations—especially critical in AI-driven markets where speed and precision determine competitive advantage.
 
 ## Short Summary
+Forward deployed engineering (FDE) is surging (400% YoY growth in job postings) because it collapses the traditional chain of customer requests → sales → product → engineering, replacing it with engineers embedded directly with customers. This model thrives in high-ACV, complex enterprise environments (e.g., Serval’s $3B AI-native ServiceNow challenger) where rapid, customer-informed iteration is essential. The role demands a rare blend of engineering skill, product sense, and communication—bridging gaps that legacy org structures (e.g., PMs as intermediaries) struggle to fill.
 
-Jordan Schneider argues that NVIDIA’s chip smuggling to China, tolerated under Jensen Huang’s leadership, was the real scandal—not the alleged affair with a Chinese national. The political backlash, including a new U.S. Commerce rule cutting off Chinese remote access via Malaysian data centers, forced Huang’s temporary ouster and rapid reinstatement. While Huang’s return strengthens NVIDIA and U.S. AI infrastructure, the long-term risk is bipartisan outrage over AI’s dual-use risks and public backlash, which money alone cannot solve.
-
-The conversation also highlights structural vulnerabilities: China’s dominance in rare earths for robotics, the fragility of humanoid robotics demos, and the likelihood that China will soon impose export controls on strategic AI data and models. Schneider warns AI founders to expect tightening global controls and geopolitical friction regardless of U.S. administration.
-
-## Main Ideas
-
-- NVIDIA’s alleged willful blindness to chip smuggling into China—including military-linked use—was the core scandal, not the personal affair allegations.
-- The U.S. Commerce Department’s new rule blocking Chinese remote access via Malaysian data centers gained momentum due to the spy scandal and smuggling reports.
-- Jensen Huang’s return stabilizes NVIDIA and the AI ecosystem, but the political and regulatory environment remains volatile and bipartisan.
-- Humanoid robotics are still largely non-functional in real-world demos, and China’s control over rare earths for magnets creates a strategic dependency.
-- China is likely to impose export controls on AI models and robotics data, mirroring U.S. export control strategies.
-- Public backlash against AI is growing, driven by cyber incidents and labor concerns, and could lead to restrictive legislation within 2–3 years.
-
-## Questions And Answers
-
-**Q: Why did Jensen Huang get ousted and then reinstated so quickly?**
-A: The board likely believed Trump intervened to secure a settlement (e.g., a $25M fine) and prevent further market disruption, as NVIDIA’s stock drop and political pressure made the situation untenable.
-
-**Q: Will the U.S. Commerce rule on remote access be reversed?**
-A: It’s possible if Trump pressures the Commerce Department, but Congress could codify the rule to prevent reversal. The rule’s fate depends on political momentum and bipartisan outrage.
-
-**Q: Is AI a “normal technology” that can be safely exported, or a dual-use threat?**
-A: The speaker argues AI is now a dual-use technology with clear national security implications, especially after models like Mythos demonstrated offensive cyber capabilities.
-
-## Notable Details
-
-- NVIDIA is reportedly facing a $25M fine as part of a settlement related to illegal chip sales to China.
-- The U.S. Commerce rule blocks Chinese access to advanced chips via Malaysian data centers and requires approval for fabbing advanced chips in TSMC.
-- A Supermicro executive used hair dryers to remove labels from server racks to smuggle NVIDIA chips into China.
-- Chinese military procurement orders show demand for NVIDIA chips despite export bans.
-- Only 2% of Americans want AI to progress faster, indicating significant public skepticism.
-- Rare earth magnets used in robotics are 99% sourced from China, with no easy substitutes.
-- DeepMind’s robot could “barely pick up a muffin” at a recent conference, highlighting the state of humanoid robotics.
-
-## Actionable Takeaways
-
-- Expect continued and possibly escalating U.S. export controls on AI chips, data, and models regardless of administration.
-- Factor in high probability of Chinese export controls on strategic AI data and robotics components over the next 12–24 months.
-- Plan for regulatory risk in AI infrastructure and enterprise deployments, especially those involving Chinese entities or data centers.
-- Monitor public sentiment and state-level legislation as AI becomes a campaign issue in 2026–2028.
-- Consider supply chain diversification for critical components (e.g., rare earth magnets) to reduce dependency on China.
-
-## People, Companies, Tools, And Links Mentioned
-
-- **Jensen Huang** – CEO of NVIDIA
-- **Jordan Schneider** – Host of *ChinaTalk*
-- **Jacob Effron** – Host of *Unsupervised Learning*
-- **NVIDIA** – AI chip manufacturer
-- **Supermicro** – Server manufacturer implicated in smuggling
-- **Megaspeed** – Company linked to military chip procurement in China
-- **Mythos** – AI model cited as evidence of AI’s dual-use nature
-- **U.S. Commerce Department** – Issued the remote access rule
-- **Pangram** – Tool used to analyze the Commerce rule
-- **ChinaTalk** – Newsletter and podcast on China and technology
-- [ChinaTalk](https://www.chinatalk.media)
-- [Unsupervised Learning Podcast](https://unsupervised-learning.simplecast.com)
-
-## Reading Priority
-
-Medium – Jordan Schneider’s analysis of U.S.-China AI competition, NVIDIA’s regulatory and geopolitical risks, and the dual-use nature of AI models. - Low - Host banter, podcast housekeeping, and repetitive anecdotes about Jensen Huang’s ouster/reinstatement.
-
-***
-
-# First principles: What it takes to be a great product manager in the AI era | Sherif Mansour
-
-- **Published:** 2026-11-22
-- **Podcast:** [Lenny's Podcast](https://www.lennysnewsletter.com/p/first-principles-what-it-takes-to)
-- **Speaker:** Sherif Mansour, Head of AI and Product Craft at Atlassian
-
-## One-Sentence Takeaway
-In the AI era, the most valuable product managers focus on building a "shared brain" for their teams—filling context gaps and steering direction rather than increasing throughput or becoming builders themselves.
-
-## Short Summary
-The core role of a product manager (PM) is to create alignment and context—customer, product/market, and business—so teams can make better decisions independently. AI amplifies both strengths and weaknesses, making direction (not speed) the primary bottleneck. PM roles are growing fastest in the AI era because organizations need more people to steer strategy, not just execute.
-
-Atlassian’s experiments with AI builder teams (where PMs and designers became builders) initially boosted speed but ultimately revealed that direction, not throughput, was the real challenge. The best PMs are those who can identify and close context gaps, whether through shared experiences (e.g., involving engineers in customer interviews) or frameworks like the "artist/scientist/GM" triangle to match PMs to the right work.
+Serval’s approach—no central PMs, deployment teams under engineering, and AI agents (like Catalyst) accelerating prototyping—shows how FDEs can co-design products with customers while avoiding feature bloat through high talent bars, distributed ownership, and rigorous prioritization.
 
 ## Main Ideas
-- **PMs own decision-making velocity, not decisions themselves.** Their primary job is to fill context gaps (customer, product/market, business) so teams can align and act autonomously. This scales better than centralized decision-making, especially in larger organizations.
-- **AI amplifies strengths and weaknesses.** Tools like AI lower the barrier to prototyping and building, but they don’t replace specialization. Teams still need domain expertise to identify "AI slop" (low-quality outputs) and refine solutions.
-- **Direction, not throughput, is the bottleneck.** Atlassian’s experiment with AI builder teams showed that while speed increased initially, the real need was for PMs to provide strategic direction and coherence.
-- **Diverse PM archetypes thrive in different contexts.** The "artist/scientist/GM" triangle helps match PMs to roles: artists lead with vision and experience, scientists with hypotheses and data, and GMs with business metrics. Few excel at all three.
-- **"Bolting AI on" can be a valid strategy.** For established products, adding AI to existing workflows (e.g., Atlassian’s RovoAgents in Jira) is often more practical than rebuilding from scratch. This approach helps discover high-value use cases before productizing them.
+- **FDEs eliminate the "telephone game" of customer feedback**: Traditional chains (AE → SE → PM → Engineer) distort or drop critical requests; FDEs own the full loop from discovery to deployment, reducing drift and missed opportunities.
+- **AI accelerates the need for FDEs**: The gap between cutting-edge tech (e.g., LLMs, coding agents) and legacy enterprise tools is historically wide, requiring on-the-ground engineers to bridge it—especially for AI-native products where workflows must be reimagined, not just ported.
+- **The role demands a "45-degree" skill mix**: FDEs must excel at **communication**, **product sense**, and **engineering** (e.g., understanding data models to reframe customer requests into generalizable solutions). Serval splits this into *Deployment Strategists* (product/relationship-focused) and *Deployed SWEs* (technical builders).
+- **No PMs ≠ No product discipline**: Serval replaces centralized PMs with distributed ownership: DSs and D-SWEs collaborate with core engineering pods, using high talent density and rapid prototyping (via AI agents like Catalyst) to validate ideas before full builds.
+- **Speed enables co-design with customers**: FDEs can prototype features *during* customer calls (e.g., spinning up a working demo in hours), making customers feel heard and turning them into active collaborators—critical for adoption in competitive markets.
 
 ## Questions And Answers
-**Q: Why are PM roles growing fastest in the AI era?**
-A: AI reduces the cost of building, making throughput less of a constraint. Organizations now need more PMs to provide direction, align teams, and ensure the right problems are being solved.
+**Q: How do FDEs avoid building everything customers ask for?**
+A: By combining deep product knowledge (e.g., data models) with communication skills to reframe requests into generalizable solutions, and using a tiered review process (DS → D-SWE → pod leads) to assess impact and feasibility. High talent bars and rapid prototyping (via AI) help validate ideas before full investment.
 
-**Q: Should PMs learn to code or build with AI?**
-A: PMs should focus on accelerating their team’s decision-making velocity. If coding or prototyping helps fill a context gap (e.g., clarifying vision), it can be useful, but it’s rarely the bottleneck. Specialization still matters.
+**Q: What types of companies benefit most from FDEs?**
+A: High-ACV, complex enterprise SaaS (e.g., ServiceNow competitors) where customization and speed are decisive. Serval’s model scales from mid-market (DSs handling 30+ pilots) to strategic accounts (1:1 FDE embeds). AI-native products especially need FDEs to guide customers through workflow reinvention.
 
-**Q: How can teams spot AI slop?**
-A: Seniors with domain expertise are best at identifying low-quality AI outputs, while juniors (or "AI natives") are more likely to experiment with new tools and workflows. Diverse teams balance innovation with quality.
-
-**Q: When is starting with a solution (not a problem) the right approach?**
-A: Two cases: (1) **Product discovery**—observing how customers manually solve problems (e.g., grouping sticky notes in Confluence) can reveal opportunities to productize workflows. (2) **Strategy**—starting with existing assets (e.g., Amazon’s inventory scale) to identify unique advantages.
+**Q: Are PMs obsolete?**
+A: No. Traditional PMs still add value, but FDEs (or "Deployment Strategists") evolve the role by increasing direct customer exposure. PMs may transition into FDE orgs for higher impact, while engineering-heavy teams (e.g., Serval’s pods) absorb product thinking.
 
 ## Notable Details
-- Atlassian’s AI builder experiment: Teams initially moved faster without PMs/designers, but within a month, roles reverted because direction (not speed) was the issue.
-- **38% of juniors** (internal and customer data) are more likely to adopt new tools than seniors, though seniors achieve higher quality and productivity with familiar tools.
-- **RovoAgents**: Atlassian’s AI agents run ~10 million times/month in Jira/Confluence workflows, with some use cases later productized (e.g., sticky note grouping in whiteboards).
-- **Artist PM signals**: Early indicators include visual thinking (e.g., drawing on whiteboards), focusing on experience over metrics, and starting with solutions to work backward into problems.
-- **Hiring trend**: Atlassian is hiring more juniors to bring "AI-native" ways of working, complementing seniors who excel at identifying quality issues.
+- Serval’s **Catalyst** (internal coding agent) lets FDEs prototype features in real-time during customer calls, often delivering working demos within days.
+- **Pilot programs** (4-week hackathons) are Serval’s primary proof mechanism for enterprise prospects, with FDEs leading the technical validation.
+- **Talent density is non-negotiable**: Serval’s deployment team (~40 people in a 200-person company) requires engineers with strong systems thinking to distribute product decisions safely.
+- **Hardware engineering** is the fastest-growing role *outside* software, per Serval’s data—highlighting broader shifts in tech hiring.
+- **Pod structure**: Core engineering teams own product areas (e.g., ticketing), while FDEs overlay across customers, ensuring alignment without centralized PMs.
 
 ## Actionable Takeaways
-- **Audit context gaps** in your team: Are engineers missing customer empathy? Are designers unaware of business constraints? Design activities (e.g., joint customer interviews) to close them.
-- **Use the artist/scientist/GM framework** to hire or recalibrate PMs. Match archetypes to the work (e.g., artists for experience-led projects, scientists for growth).
-- **Start with existing workflows** when adding AI: Identify human or rigid workflows in your product and "bolt on" AI to assist steps before rebuilding.
-- **Pair juniors with seniors** to balance experimentation and quality. Juniors bring fresh, tool-agnostic perspectives; seniors provide domain expertise.
-- **Celebrate weaknesses publicly** to normalize specialization. Build teams where strengths complement each other (e.g., an artist PM paired with a GM-focused counterpart).
+- **For engineers**: Develop product sense and communication skills to transition into FDE roles; AI tools (e.g., coding agents) will amplify your impact.
+- **For PMs**: Consider FDE/Deployment Strategist roles to gain direct customer exposure and faster feedback loops.
+- **For companies**: Adopt FDEs if you sell complex, high-ACV products where speed and customization drive adoption—but only if you can hire for the rare 3-axis skill set.
+- **Watch for**: AI agents (like Catalyst) turning FDEs into "force multipliers" by automating prototyping and configuration.
+- **Avoid**: Assuming FDEs replace PMs entirely; they redefine the collaboration model, not the need for product discipline.
 
 ## People, Companies, Tools, And Links Mentioned
-- [Atlassian](https://www.atlassian.com)
-- [Jira](https://www.atlassian.com/software/jira)
-- [Confluence](https://www.atlassian.com/software/confluence)
-- [WorkOS](https://workos.com)
+- [Serval](https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role)
+- [ServiceNow](https://www.servicenow.com/)
+- [Palantir](https://www.palantir.com/)
+- [Sequoia Capital](https://www.sequoiacap.com/)
+- [WorkOS](https://workos.com/)
 - [DX](https://getdx.com/lenny)
-- [Balsamiq](https://balsamiq.com)
-- [Sherif Mansour on Medium](https://sherifmansour.medium.com)
-- [How to: Use the Product Management Craft Triangle](https://sherifmansour.medium.com/how-to-use-the-product-management-craft-triangle-a6048b1c9bc9)
-- [Direct the ship, don't row it](https://sherifmansour.medium.com/direct-the-ship-dont-row-it-28785929626f)
-- [On hiring "juniors" in the world of AI](https://sherifmansour.medium.com/on-hiring-juniors-in-the-world-of-ai-b1d05843f167)
+- [Cursor](https://www.cursor.com/)
+- [Sierra](https://www.sierra.ai/)
+- [Decagon](https://decagon.ai/)
+- [The Mythical Man-Month](https://www.amazon.com/Mythical-Man-Month-Software-Engineering-Anniversary/dp/0201835959)
+- [Sapiens: A Brief History of Humankind](https://www.amazon.com/dp/B0741F3M7C)
+- [The Mathematical Theory of Communication](https://www.amazon.com/dp/0252725484)
+- [Jack Gaul’s LinkedIn](https://www.linkedin.com/in/jack-tone-gaul)
+- [Jack Gaul’s X](https://x.com/tone_it_downn)
+- [Lenny’s Newsletter](https://www.lennysnewsletter.com)
+- [Lenny’s Podcast](https://lennyspodcast.com/mostreplayedmoments)
+- [Lenny’s Data](https://lennysdata.com/)
 
 ## Reading Priority
 
-Medium – A counterintuitive but practical take on PM roles in the AI era, with actionable frameworks and Atlassian’s internal experiments as evidence.
+Medium – A deep dive into a rapidly growing role (FDE) that redefines product-customer collaboration, with concrete examples from Serval’s AI-native enterprise model.
 
 ***
