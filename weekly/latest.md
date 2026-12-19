@@ -1,9 +1,9 @@
 ---
-title: "AI Weekly Reads - 2026-12-12"
+title: "AI Weekly Reads - 2026-12-19"
 aliases:
-  - "AI Weekly Reads - 2026-12-12"
-  - "AI Weekly Reads 2026-12-12"
-created: "2026-12-12"
+  - "AI Weekly Reads - 2026-12-19"
+  - "AI Weekly Reads 2026-12-19"
+created: "2026-12-19"
 type: "weekly-book"
 status: "ready"
 language: "en"
@@ -11,623 +11,916 @@ language: "en"
 
 # AI Weekly Reads
 
-Week of 2026-12-12
+Week of 2026-12-19
 
 [Download the latest EPUB for Kindle](latest.epub)
 
 ## Contents
 
-1. [Latent Space / Podcast] 2026-12-10 - Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special
-2. [No Priors / Podcast] 2026-12-10 - How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI
-3. [The MAD Podcast with Matt Turck / Podcast] 2026-12-10 - Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)
-4. [AI & I by Every / Podcast] 2026-12-09 - Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In
-5. [Latent Space / Podcast] 2026-12-08 - ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify
-6. [Latent Space / Podcast] 2026-12-07 - 🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs
-7. [Latent Space / Podcast] 2026-12-06 - NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026
-8. [Lenny's Podcast / Podcast] 2026-12-06 - Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)
+1. [Latent Space / Podcast] 2026-12-18 - Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes
+2. [Latent Space / Podcast] 2026-12-17 - 🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics
+3. [No Priors / Podcast] 2026-12-17 - What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity
+4. [Latent Space / Podcast] 2026-12-17 - The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain
+5. [Unsupervised Learning / Podcast] 2026-12-17 - Ep 100: The State of Compute With Sail CEO Neil Movva
+6. [The MAD Podcast with Matt Turck / Podcast] 2026-12-17 - AI Cracked Riemann. But Can It Really Invent? | Kenneth Stanley (ex-OpenAI)
+7. [AI & I by Every / Podcast] 2026-12-16 - Jev’s Cofounder Doesn’t Hold Back on Modern AI
+8. [Latent Space / Podcast] 2026-12-15 - How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest
+9. [Lenny's Podcast / Podcast] 2026-12-15 - Google is cooking: Inside DeepMind’s non-stop push to win the frontier
+10. [Unsupervised Learning / Podcast] 2026-12-14 - Ep 99: What’s Next for AI Training Data: Synthetic Data, RL & Owning Your Model
+11. [Latent Space / Podcast] 2026-12-13 - ⚡ Silicon Valley Is Reward Hacking — Jessy Huang
+12. [Lenny's Podcast / Podcast] 2026-12-13 - A grounding conversation on what AI is not changing | Jeff Patton
 
 ## Reading Notes
 
-# Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special
+# Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes
 
-- **Published:** 2026-12-10
-- **Podcast:** [Latent Space](https://latent.space/p/lovable)
-- **Speaker:** Fabian Haddin, CTO and co-founder, Lovable
+- **Published:** 2026-12-18
+- **Podcast:** [Latent Space](https://latent.space/p/atlassian)
+- **Speaker:** Mike Cannon-Brookes, CEO, Atlassian
 
 ## One-Sentence Takeaway
-Lovable’s coding agents and integrated cloud/business infrastructure let non-technical users build, host, and monetize full-stack software at scale, turning "vibe coding" into a production-ready workflow.
+Human-agent collaboration in software development requires structured context, deliberate modalities, and continuous learning—not autonomous "dark factories."
 
 ## Short Summary
-Lovable combines multi-agent coding, forking, and parallel exploration with a vertically integrated platform (compute, databases, payments, analytics) to let users—technical or not—build and operate entire businesses. The company emphasizes reliability through runtime optimizations, model routing, and rigorous evaluation, while expanding into business services like incorporation and banking to reduce friction further.
+Atlassian CEO Mike Cannon-Brookes argues that AI agents should augment, not replace, human teams, emphasizing structured collaboration modalities (pairing, delegation, autonomous loops) and the need for rich, typed context (via Atlassian’s Teamwork Graph). He dismisses the idea of fully autonomous "dark factories" as impractical, advocating instead for "living factories" where humans remain in control, review critical changes, and iteratively improve processes.
 
-The conversation highlights Lovable’s technical depth (e.g., rewriting Vite in Rust for performance, dynamic model selection) and its ambition to replace traditional CMS, SaaS, and even legal/financial tooling with agent-driven automation.
+The conversation highlights Atlassian’s investments in context layers (250B+ objects in Teamwork Graph), developer productivity (DX’s SDLC Index tracking 340K+ engineers), and tools like Story Factory (auto-generating marketing assets from code) and Dia (a browser with embedded coding/agent capabilities). Cannon-Brookes also stresses the importance of learning from mistakes, sharing knowledge, and avoiding "AI slop" through frameworks like the No AI Slop Manifesto.
 
 ## Main Ideas
-- **Multi-agent orchestration**: Lovable runs hundreds of agents in parallel to explore solutions, merge results, and verify correctness via build/type errors, then scales to business-level validation (e.g., A/B testing, user metrics).
-- **Vertical integration**: The platform bundles hosting, databases, payments, and analytics to eliminate the friction of stitching together disparate services, positioning itself as a one-stop "software factory."
-- **Model routing and cost optimization**: A proprietary router directs simple tasks (e.g., button color changes) to smaller/fine-tuned models for speed and cost savings, while complex tasks use top-tier models, all under a token-based pricing scheme.
-- **Design and anti-slop measures**: Lovable enforces opinionated defaults via curated eval sets and design systems to avoid the "generated slop" aesthetic, ensuring outputs look professionally designed even for non-technical users.
-- **Infrastructure specialization**: Performance-critical tools (e.g., Vite) are forked and rewritten (e.g., in Rust) to optimize for Lovable’s scale, with changes open-sourced back to the community.
+- **Agents as teammates, not replacements**: Atlassian’s Agentic Multiplayer Protocol (AMP) defines four collaboration modes—pairing, delegation, back-and-forth Q&A, and autonomous loops—each requiring different human oversight and integration into existing workflows (e.g., Jira, Confluence).
+- **Context is the bottleneck**: The Teamwork Graph (250B+ objects) provides typed, permissioned context (e.g., linking Jira issues to PRs, docs, and external tools) to reduce token costs by 20–40% and improve agent accuracy by pre-indexing and inferring relationships.
+- **Dark factories are a myth**: Fully autonomous software development is dismissed as "total bullshit"; instead, Cannon-Brookes advocates for "living factories" where humans stay in the loop, review critical changes, and evolve processes iteratively.
+- **Productivity requires measurement**: DX’s SDLC Index (340K+ engineers) tracks trends like AI code survivorship (70% merged in October 2026) and token spend efficiency, revealing that organizations are optimizing ROI as costs rise.
+- **Wizards must share magic**: Top AI-native engineers ("wizards") should document and democratize their techniques to lift the entire team’s productivity, avoiding silos ("wizard towers").
 
 ## Questions And Answers
-**Q: How does Lovable handle the "all AI-generated sites look the same" problem?**
-A: Lovable’s design team runs large-scale evals to set opinionated defaults, ensuring outputs avoid "purple slop" and resemble professional work unless users override them.
+**Q: How does Atlassian’s Teamwork Graph improve agent performance?**
+A: It pre-indexes and types objects (e.g., PRs, docs, specs) across tools, enabling agents to retrieve only the most relevant context. This reduces token usage by 20–40% and speeds up responses by avoiding brute-force searches.
 
-**Q: How do you prioritize model selection for cost vs. quality?**
-A: A routing model assesses task complexity; simple requests go to smaller/fine-tuned models, while ambiguous or complex tasks default to the highest-quality model available.
+**Q: What’s the role of humans in Atlassian’s "living factory" model?**
+A: Humans define goals, review critical changes, and refine processes. Autonomous agents handle repetitive tasks, but decisions with significant risk or impact require human oversight.
 
-**Q: What’s the next technical bottleneck after solving software generation?**
-A: Real-world integrations like business incorporation, banking, and compliance—areas where code alone isn’t sufficient and human/agent collaboration is required.
+**Q: How is AI code quality measured in practice?**
+A: DX tracks line-level survivorship (e.g., 70% of AI-generated code merged in October 2026) and whether it persists post-deployment, signaling a shift from "ship everything" to more selective adoption.
+
+**Q: Why acquire The Browser Company (Arc/Dia)?**
+A: To embed AI and coding into a browser-based workflow for non-developers (e.g., Dia can write and run a tic-tac-toe game in a Linux VM without exposing code), aligning with Atlassian’s belief that knowledge work won’t migrate entirely to terminals.
 
 ## Notable Details
-- Lovable reports $600M annualized revenue, $13B valuation, 70M+ projects built, and 1B+ monthly visits.
-- Users can fork agents, computers, and previews to explore parallel solutions (e.g., 100 agents testing variations), then merge results.
-- The company open-sourced *Orange Juice*, a Rust rewrite of Vite, optimized for Lovable’s workloads (e.g., reducing RAM usage at scale).
-- Pricing shifted from per-message to output-token-based to accommodate model verbosity differences without margin erosion.
-- 80% of Lovable users aim to monetize their projects, driving demand for business tooling (e.g., analytics, A/B testing, payments).
-- Internal memo: "Kill CMS" argued that traditional CMSs are unnecessary when natural language + previews outperform schema-based editors.
+- Teamwork Graph scales to 250B+ objects; one customer has 100M+ objects in their instance.
+- Story Factory auto-generates 4K marketing videos from code (e.g., a pixel-perfect React replica of Loom’s Swift desktop app) and supports dynamic edits (e.g., toggling dark mode programmatically).
+- DX’s SDLC Index shows AI code survivorship hit 70% in October 2026, suggesting teams are shipping less "slop."
+- Cannon-Brookes cites internal mistakes (e.g., overnight token spends costing "a few thousand bucks") as learning opportunities to refine agent workflows.
+- Dia runs a full Linux VM in the browser to execute code (e.g., games) without requiring user interaction with Git or terminals.
+- Atlassian spends the most on R&D of any NASDAQ-listed company, prioritizing product iteration over sales/marketing.
 
 ## Actionable Takeaways
-- Watch Lovable’s expansion into business services (incorporation, banking) as a signal of agent platforms moving beyond code into operational workflows.
-- For agent systems, prioritize verifiable outputs (e.g., build errors) to enable parallel exploration; business-level validation remains harder.
-- Optimize infrastructure for your specific scale (e.g., forking/open-sourcing tools like Vite) rather than relying on generic solutions.
-- Use model routing to balance cost/quality, but anchor pricing in measurable units (e.g., output tokens) to avoid model-specific surprises.
-- Evaluate agent outputs against "slop" risks by enforcing opinionated defaults and rigorous design evals.
+- **Adopt structured agent modalities**: Define when to use pairing, delegation, or autonomous loops based on task risk and complexity.
+- **Invest in context layers**: Build or integrate typed, permissioned graphs to reduce agent costs and improve accuracy.
+- **Measure survivorship, not just output**: Track which AI-generated code persists post-deployment to gauge true productivity gains.
+- **Democratize "wizard" knowledge**: Encourage top performers to document and share their AI workflows to uplift the team.
+- **Avoid "dark factory" hype**: Keep humans in the loop for critical decisions, and use frameworks like the No AI Slop Manifesto to guide review processes.
 
 ## People, Companies, Tools, And Links Mentioned
-- [Lovable](https://labo.dev)
-- [Syntax.fm](https://syntax.fm/about)
-- [AI Engineer CODE](https://latent.space/p/lovable)
-- [DeepGram](https://dgram.com/contextiseverything)
-- [Orange Juice (Rust rewrite of Vite)](https://github.com/lovableai/orange-juice)
-- Estonia’s business incorporation API
-- Vite
-- Postgres
-- Firebug (legacy Chrome extension)
+- [Atlassian](https://www.atlassian.com)
+- [Teamwork Graph](https://www.atlassian.com/software/teamwork-graph)
+- [Teamwork Graph CLI](https://developers.atlassian.com/platform/forge/teamwork-graph-cli/)
+- [DX (Developer Experience)](https://www.atlassian.com/software/dx)
+- [Atlassian AI SDLC Index](https://www.atlassian.com/blog/software-teams/ai-sdlc-index)
+- [No AI Slop Manifesto](https://noslop.ai)
+- [Agile Manifesto](https://agilemanifesto.org)
+- [The Browser Company](https://www.browser.company)
+- [Arc Browser](https://arc.net)
+- [Dia](https://dia.dev)
+- [Loom](https://www.loom.com)
+- [Jira](https://www.atlassian.com/software/jira)
+- [Confluence](https://www.atlassian.com/software/confluence)
+- [Rovo](https://www.atlassian.com/software/rovo)
+- [Claude Code](https://claude.ai/code)
+- [Cursor](https://www.cursor.com)
+- [Latent Space podcast](https://latent.space)
 
 ## Reading Priority
 
-High – Lovable’s scale, technical depth, and vertical integration make this a rare, concrete look at how coding agents are evolving into full-stack business platforms.
+Medium – A pragmatic, contrarian take on human-agent collaboration in software development, backed by Atlassian’s scale and concrete tools like Teamwork Graph and DX.
 
 ***
 
-# How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI
+# 🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics
 
-- **Published:** 2026-12-10
-- **Podcast:** [No Priors](https://traffic.megaphone.fm/PDP6562642866.mp3)
-- **Speaker:** Scott Wu, Co-founder and CEO, Cognition
+- **Published:** 2026-12-17
+- **Podcast:** [Latent Space](https://latent.space/p/dyno)
+- **Speakers:** Adrian Veres, cofounder and Chief Scientific Officer, Dyno Therapeutics; Sam Sinai, cofounder and Head of Machine Learning, Dyno Therapeutics
 
 ## One-Sentence Takeaway
-Cognition’s Devin demonstrates that agentic AI can already deliver enterprise-scale productivity gains—like cutting Citibank’s outsourcing spend by 30%—while the broader shift to recursive self-improvement and intelligence saturation is poised to reshape knowledge work, cybersecurity, and strategic decision-making.
-
-## Short Summary
-Scott Wu argues that AI coding agents like Devin are not replacing software engineers but expanding what they can build, much like past tooling (cloud, Python) grew the profession from <1M to 35M engineers. Enterprises adopt Devin to accelerate in-house development and reduce vendor dependence, with Citibank reporting a 30% cut in outsourcing spend by bringing work back in-house.
-
-Wu predicts a near-term “vuln-pocalypse” as AI lowers the barrier for attackers to nation-state-level capabilities, but believes defense can ultimately win if organizations deploy AI-driven security at scale. He also forecasts that recursive self-improvement (RSI) will accelerate AI progress, while intelligence saturation—where additional model capability yields diminishing returns for many tasks—will shift focus to change management and real-world adoption bottlenecks.
-
-## Main Ideas
-- **Agentic coding at scale**: Devin is deployed by enterprises (e.g., Citibank, US government) to reduce outsourcing and accelerate in-house development, with Citibank reporting a 30% reduction in outsourcing spend in 2026 by shifting work to internal teams augmented by Devin.
-- **Model-agnostic approach**: Cognition integrates models from OpenAI, Anthropic, Google, and open-source providers, optimizing for task-specific tradeoffs (e.g., cost, speed, style) rather than relying on a single "smartest" model.
-- **Cybersecurity arms race**: AI lowers the barrier for attackers to exploit vulnerabilities at scale, giving "every individual hacker nation-state capabilities from two years ago"; defense can win if organizations deploy AI-driven security (e.g., vulnerability scanning, remediation) as aggressively as attackers deploy offensive tools.
-- **Recursive self-improvement (RSI)**: AI is increasingly contributing to its own development, from writing code to generating research hypotheses, which Wu expects to accelerate progress in AI and adjacent fields like robotics and biology.
-- **Intelligence saturation**: Many tasks will soon hit a ceiling where additional model intelligence yields diminishing returns, shifting the bottleneck to change management, adoption, and real-world constraints (e.g., supply chains, regulation).
-
-## Questions And Answers
-- **Will AI kill software engineering jobs?**
-  No—historically, tooling (e.g., Python, cloud) made engineering easier and expanded the profession from <1M to 35M engineers; Devin similarly enables more people to build more software, faster.
-
-- **How is Citibank using Devin?**
-  Citibank reduced outsourcing spend by 30% in 2026 by using Devin to bring development in-house, allowing internal teams to ship faster and handle more projects.
-
-- **Is the "SaaS-pocalypse" overblown?**
-  Yes—while AI reduces friction in switching software, complex systems (e.g., 20M engineering-hours of work) still justify SaaS, but competitive pressure and migration ease will increase.
-
-- **Will AI break cybersecurity?**
-  Short-term risk is high: AI enables attackers to find and exploit vulnerabilities at scale, but long-term, AI-driven defense (e.g., formal verification, automated remediation) can dominate if adopted rapidly.
-
-## Notable Details
-- Cognition reports revenue growth from $0 to $1.3B run rate in under 2 years (first dollar: Sept 2024; $1B: Sept 2026).
-- Citibank’s CEO Jane Fraser cited a 30% reduction in outsourcing spend in 2026 due to Devin-enabled in-house development.
-- Wu claims "every individual hacker now has nation-state attack capabilities from two years ago" due to AI-driven vulnerability exploitation.
-- Devin evolved from a cloud-based agent for background tasks (e.g., version upgrades) to handling "everything" in the last 3–6 months.
-- Wu predicts AI labs could become the most valuable companies in the world by 2027, potentially exceeding $10T in value.
-- In poker, AI bots beat top humans by margins far larger than expected (e.g., 17 big blinds/100 hands in heads-up hold’em), suggesting humans underestimate the depth of intelligence gaps.
-
-## Actionable Takeaways
-- **Enterprise adoption**: Evaluate coding agents like Devin for in-house development to reduce outsourcing and accelerate delivery, especially for tasks with clear verification (e.g., tests, version control).
-- **Security posture**: Prioritize AI-driven vulnerability scanning and remediation to counter the rising threat of AI-powered attacks; assume attackers are already using these tools.
-- **Model selection**: Optimize for task-specific tradeoffs (cost, speed, style) rather than defaulting to the "smartest" model; model-agnostic approaches can yield better outcomes.
-- **Intelligence saturation**: Focus on adoption and change management—many organizations are likely using AI for <10% of possible use cases, and the bottleneck is no longer just model capability.
-- **Watch RSI**: Track progress in recursive self-improvement, as it may accelerate AI capabilities in research, robotics, and biology faster than expected.
-
-## People, Companies, Tools, And Links Mentioned
-- [Cognition](https://cognition.ai)
-- [Devin](https://cognition.ai)
-- Citibank
-- Jane Fraser (CEO, Citibank)
-- Alex Stamos (Security Advisor, Cognition)
-- OpenAI
-- Anthropic
-- Google
-- Harvey
-- Base10
-- Decagon
-- US Government
-- Noam Brown (OpenAI)
-- [No Priors Podcast](https://no-priors.com)
-- Twitter: [@NoPriorsPod](https://twitter.com/NoPriorsPod), [@Saranormous](https://twitter.com/Saranormous), [@EladGil](https://twitter.com/EladGil), [@ScottWu46](https://twitter.com/ScottWu46), [@cognition](https://twitter.com/cognition)
-
-## Reading Priority
-
-High – A rare, concrete look at how agentic AI is already delivering enterprise-scale value (e.g., Citibank’s 30% outsourcing cut) and reshaping cybersecurity, with actionable insights for adoption and strategy.
+Dyno Therapeutics uses high-throughput multiplexed experiments and machine learning to design viral capsids that precisely deliver genetic medicines to target tissues, reducing the need for costly, time-consuming animal trials and accelerating the development of gene therapies.
 
 ***
 
-# Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)
-
-- **Published:** 2026-12-10
-- **Podcast:** [The MAD Podcast with Matt Turck](https://podcasters.spotify.com/pod/show/firstmark/episodes/Every-Piece-of-Software-Will-Need-to-Be-Rewritten--Matan-Grinberg-Factory-e3tuaht)
-- **Speaker:** Matan Grinberg, Co-founder and CEO, Factory
-
-## One-Sentence Takeaway
-Software will need continuous rewriting as frontier models expose new vulnerabilities, requiring enterprises to adopt model-agnostic software factories that automate security remediation, migrations, and development workflows at scale.
-
 ## Short Summary
+Dyno Therapeutics focuses on solving the delivery challenge for genetic medicines by designing protein shells (capsids) that can target specific organs or tissues. Their approach combines ultra-high-throughput *in vivo* experiments—where hundreds of thousands of capsid variants are tested in parallel in non-human primates—with machine learning models to predict and generate effective designs. This "GPU for biology" methodology allows them to gather vast amounts of data from both successes and failures, training models that can propose novel capsids with higher success rates than human experts.
 
-The discovery that AI advances may break current encryption standards (e.g., RSA, Diffie-Hellman) signals a broader shift: software must be rewritten repeatedly as models improve and uncover new vulnerabilities. Matan Grinberg argues that static codebases are unsustainable, and enterprises must transition to "software factories"—automated, model-agnostic systems that orchestrate agents to handle tasks like post-quantum migration, legacy modernization, and product development.
-
-The bottleneck isn’t coding but institutional knowledge: factories codify constraints, security, and workflows into deterministic validators (linters, tests, CI) to offload context from agents. Open models already account for over 50% of tokens at many Factory customers, driven by cost, control, and resilience (e.g., avoiding frontier model denials during cyber incidents). Yet, enterprises split on token spend trajectories—some embrace exponential growth, while others cap budgets, risking competitive lag.
-
-## Main Ideas
-- **Continuous rewriting as a necessity**: Frontier models will repeatedly expose vulnerabilities in existing software, forcing cycles of rewrites—first for post-quantum cryptography, then for other model-driven risks. Enterprises must reduce software cycle times from months to days to stay secure.
-- **Software factories > IDEs or teammates**: Factories decouple workflows from org charts, allowing first-principles optimization of information flow, permissions, and validation. This avoids the "teammate paradigm" trap of mirroring human hierarchies, which limits scalability.
-- **Institutional knowledge as the bottleneck**: The hard part of software isn’t writing code but encoding tribal knowledge (regulatory rules, design systems, security constraints) into deterministic checks. Factories turn this knowledge into reusable, agent-accessible artifacts (e.g., linters, MCP tools).
-- **Model-agnostic harnesses outperform specialized ones**: Supporting diverse models (OpenAI, Anthropic, open-source) forces harnesses to generalize, improving performance across all models—akin to how models trained on broad data outperform those fine-tuned on narrow datasets.
-- **Open models gain share for cost, control, and resilience**: Enterprises use open models for non-frontier tasks, cost savings, and to avoid dependency on frontier providers that may block requests (e.g., during cyber incidents). Token share for open models exceeds 50% at many Factory customers, though dollar share lags due to lower prices.
-
-## Questions And Answers
-**Q: How urgent is the post-quantum migration?**
-A: Companies should act within months, not weeks, but the bigger lesson is to permanently accelerate software update cycles. Critical infrastructure may need phased model releases to allow red-teaming before public deployment.
-
-**Q: Why are agents better than humans for tasks like cryptographic migration?**
-A: Migration involves formulaic but repetitive work (e.g., replacing RSA/Diffie-Hellman instances across a codebase). Agents scan, triage, and implement changes at scale, handling nuances in interfaces faster than humans. Factory’s open-source *Migrate Post Quantum* skill automates this end-to-end, including PR submissions.
-
-**Q: What’s the biggest barrier to enterprise AI ROI today?**
-A: The architecture of context and information—not model capability. Factories must codify tribal knowledge into deterministic validators (tests, linters) to reduce agent context load and human review bottlenecks.
-
-**Q: Will model providers absorb harnesses?**
-A: Not inevitably. Harnesses can stay relevant by expanding faster than models (e.g., via model-agnostic orchestration, dynamic routing) and by leveraging enterprise demand for optionality. Model providers would need a overwhelming performance lead to avoid commoditization.
-
-## Notable Details
-- Factory shipped an open-source *Migrate Post Quantum* skill within 24 hours of the U.S. government’s post-quantum advisory, enabling agents to scan codebases, identify vulnerable cryptographic methods, and submit remediation PRs.
-- At many Factory customers, open models now carry **over 50% of tokens** (though dollar share is lower due to pricing). Grinberg previously predicted 90% open-model token share within 12 months; progress is tracking toward this but not yet achieved.
-- **70% of Factory’s own codebase** in some parts is written by Factory’s agents, according to Grinberg.
-- A Harvard study cited in the conversation found AI agents increased pull requests by 36% but finished work by only 14%, with review time rising 56%—highlighting the need to address bottlenecks beyond code generation.
-- Factory’s model router dynamically routes tasks to optimal models based on language, context, and codebase size, achieving **10x cost efficiency** for some customers versus competitors, according to Grinberg.
-- Missions (long-running agent tasks) and Workstreams (continuous or lump-sum workflows) enable agents to work coherently for weeks, with orchestration to avoid conflicts (e.g., overlapping code changes).
-
-## Actionable Takeaways
-- **Audit cryptographic dependencies**: Prioritize post-quantum migration for RSA/Diffie-Hellman usage, using automated tools like Factory’s *Migrate Post Quantum* skill to accelerate remediation.
-- **Codify tribal knowledge**: Convert institutional constraints (security, compliance, design systems) into deterministic validators (linters, CI checks) to reduce agent context load and human review overhead.
-- **Adopt model-agnostic harnesses**: Avoid vendor lock-in by designing workflows that route tasks dynamically across models, balancing cost, capability, and resilience.
-- **Start with high-ROI use cases**: Enterprises should begin with cybersecurity remediation, legacy modernization (e.g., COBOL to Java), or product lifecycle automation to demonstrate value and drive adoption.
-- **Watch token spend trajectories**: Monitor whether your organization’s AI budget follows an exponential (frontier-focused) or S-curve (cost-constrained) path, as this may signal competitive risk.
-
-## People, Companies, Tools, And Links Mentioned
-- [Factory](https://factory.ai)
-- [Droid (Factory’s coding agent)](https://factory.ai)
-- [Migrate Post Quantum (Factory’s open-source skill)](https://github.com/factoryai)
-- Anthropic
-- OpenAI
-- Google (Neon model)
-- AWS (Ergo model)
-- Thinking Machines
-- Neumotron
-- Kimi 3
-- Cognition
-- Cursor
-- Cloud Code
-- Fable
-- MCP (Model Context Protocol)
-- Figma
-- WhatsApp
-- Signal
-- Jira
-- Linear
-- Slack
-- Teams
-- DataDog
-- [U.S. Government post-quantum advisory](https://www.nist.gov)
-- [Jack Dorsey’s blog post on organizational structure](https://blueskyweb.xyz)
-
-## Reading Priority
-
-High – The conversation offers a rare, concrete look at how enterprises are operationalizing AI agents for security and development, with actionable insights on software factories, model-agnostic harnesses, and the rising dominance of open models.
+A key insight is that genetic medicine delivery is modular: once a capsid’s behavior is validated in primates, its targeting profile can be reused across different payloads (e.g., CRISPR, gene replacement), reducing the need for repeated animal testing. However, translation from primates to humans still requires mechanistic understanding and safety validation, particularly for immune evasion and redosing. The company’s long-term vision is "genetic agency"—empowering patients and families to treat genetic diseases with precision, inspired by the modularity and scalability of their platform.
 
 ***
 
-# Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In
-
-- **Published:** 2026-12-09
-- **Podcast:** [AI & I by Every](https://episode.flightcast.com/01M9B9FC696D85JJPWTMWJDJBH.mp3)
-
-## One-Sentence Takeaway
-AI’s economic impact will be uneven and path-dependent, with near-term returns concentrated in compute and infrastructure while broader diffusion hinges on solving real-world integration and adoption bottlenecks.
-
-## Short Summary
-The conversation centers on whether AI’s rapid scaling and lofty valuations are justified, contrasting venture capital’s long-term bets with public markets’ demand for near-term fundamentals. Will England (Walleye Capital) argues that AI’s advances in closed systems like math and coding do not automatically translate to open, physical-world problems, warning of uneven progress and overhyped timelines. Lauren Reeder (Sequoia) highlights early-stage opportunities in AI infrastructure and robotics, emphasizing founder depth and market pull as key signals. Both agree that returns are currently concentrated in hardware and compute, with broader diffusion dependent on solving adoption, scalability, and economic viability.
-
 ## Main Ideas
-- AI’s progress in deterministic domains (e.g., coding, math) does not guarantee success in open, stochastic systems (e.g., biology, physical robotics, markets), where real-world constraints and feedback loops complicate outcomes.
-- Near-term AI returns are disproportionately accruing to compute providers and hardware makers (e.g., data centers, GPUs), while broader economic benefits remain uncertain and unevenly distributed.
-- Early-stage investing in AI prioritizes founders with deep, lived experience in a problem space (e.g., chip stacks, robotics control systems) and unique insights into emerging gaps, such as purpose-built inference infrastructure for agents.
-- Adoption in enterprise and consumer markets depends on solving workflow-specific problems (e.g., security, IP concerns) and achieving the right form factor, not just technological capability.
-- The AI build-out (projected at 3.5% of GDP over five years) may face a demand-supply mismatch if VC-backed startups fail to sustain usage, though corporate adoption could offset some volatility.
+- **Multiplexing as a GPU for biology**: Dyno’s parallel *in vivo* experiments inject hundreds of thousands of barcoded capsid variants into a single animal, measuring their distribution across organs. This generates orders of magnitude more data per experiment than traditional serial testing, enabling rapid iteration and model training on both positive and negative results.
+- **Eliminating discovery experiments with ML**: Their system, Leap, can propose capsid designs that outperform human experts and skip the initial high-throughput discovery phase (e.g., $1M, 1-year monkey experiments), directly generating candidates for validation. According to the guest, about half of Leap’s designs perform better than any previously seen variant in as few as 20 attempts.
+- **Modularity of delivery**: Once a capsid’s targeting profile is validated in primates, it can be reused for different genetic payloads (e.g., CRISPR, gene replacement) without repeating animal tests, assuming the payload doesn’t alter delivery behavior. This reduces costs and accelerates clinical translation, aligning with regulatory and patient demands.
+- **Alignment problem in biology**: Animal models (e.g., mice, monkeys) are misaligned proxies for human outcomes. Dyno prioritizes non-human primate data due to higher translational fidelity, but even primates require mechanistic validation (e.g., receptor binding, immune interactions) to ensure human relevance.
+- **Mechanistic vs. black-box models**: Early models were black-box optimizers, but advances like AlphaFold now enable "gray-box" approaches, combining structural predictions with experimental data to improve out-of-distribution generalization and interpretability—a requirement for clinical trust and regulatory approval.
 
+***
 ## Questions And Answers
-**Q: Where will the returns on AI’s massive build-out (3.5% of GDP) come from?**
-A: Returns are currently concentrated in compute and hardware (e.g., data centers, GPUs), but broader diffusion requires solving real-world integration, scalability, and economic viability—outcomes that are not guaranteed.
 
-**Q: How do you evaluate terminal value in AI investing?**
-A: Public markets (England) focus on tangible, asset-based businesses with clear fundamentals, while early-stage VC (Reeder) bets on founder quality, market pull, and long-term execution in growing markets.
+**Q: How does Dyno’s multiplexing reduce the need for animal experiments?**
+A: By testing hundreds of thousands of capsid variants in parallel within a single animal, Dyno extracts maximal data per experiment, including negative results (e.g., capsids that fail to assemble or target correctly). This scales data generation like a GPU, reducing the total number of animals needed while improving model training.
 
-**Q: What’s missing for broader AI diffusion beyond frontier labs?**
-A: Companies building customer-specific solutions (e.g., Harvey, Pace) that tailor models to niche workflows and verticals, bridging the gap between raw capability and practical adoption.
+**Q: Can Dyno’s models entirely replace primate experiments?**
+A: Not yet. Primate experiments remain the gold standard for validating capsid behavior due to alignment issues with other models (e.g., mice). However, once a capsid’s profile is confirmed in primates, its modularity allows reuse across payloads, minimizing repeated testing. Human trials will still require safety validation, but mechanistic models help bridge gaps between species.
 
+**Q: What is "genetic agency"?**
+A: Dyno’s North Star: empowering patients and families to treat genetic diseases with precision, akin to how surgery provides control over anatomy. The goal is to make genetic medicine as routine and accessible as surgical interventions, enabling targeted, safe, and repeatable therapies for diverse conditions.
+
+***
 ## Notable Details
-- Walleye Capital projects **3.5% of GDP** will be spent on AI build-out over the next five years, exceeding historical spending on highways, electricity, and canals combined.
-- England describes current compute demand as driven by a **"WeWork model"**: VC-backed startups rent liquid-cooled GPU space at high markups, while corporate adoption lags due to security and IP concerns.
-- Reeder cites **Sale Research** (inference infrastructure for agents) as an example of a founder with deep domain expertise (chip stacks, NVIDIA, Together AI) addressing a niche gap in the market.
-- Robotics progress: A startup reduced robotic arm setup time from **6 months to 2 weeks** using models to automate control system parameterization, but scaling remains constrained by physical and economic bottlenecks.
-- England skepticism: **"Flying cars are physically possible but not economically or legally viable yet"**—highlighting the gap between technical feasibility and real-world deployment.
-- Compute supply: England expects constraints through **2028**, with new capacity already in progress, but demand from non-VC sources (e.g., corporates) remains uncertain.
+- **Leap system**: Dyno’s ML-driven design tool proposes capsids that, according to the guest, outperform human experts in validation experiments, with ~50% of designs exceeding prior best-in-class variants in as few as 20 attempts.
+- **Cost and time savings**: Traditional discovery experiments for capsid design cost ~$1M and take a year per round. Leap aims to eliminate these by directly generating high-performing candidates for validation.
+- **Immune evasion challenges**: Natural exposure to AAV (the virus used for capsids) can trigger neutralizing antibodies in ~50% of humans, rendering therapies ineffective. Dyno designs capsids to avoid immune recognition while maintaining targeting, enabling redosing for multiple therapies (e.g., one for muscle, another for brain health).
+- **Blood-brain barrier**: A major hurdle for gene therapy, as it evolved to block viruses. Dyno has discovered capsids that cross this barrier by binding to novel receptors, a breakthrough enabled by their high-throughput and mechanistic approaches.
+- **Human multiplexing**: Dyno speculates that future human trials could use multiplexed capsid pools in consenting participants (e.g., terminal patients), with post-mortem tissue analysis to close the data loop. Ethical and regulatory hurdles remain, but the scientific value could be immense.
+- **DynoSci and DynoPhi**: Open-weight protein design model (DynoSci, developed with NVIDIA) and an internal agentic layer (DynoPhi) that helps biologists design experiments, allocate compute, and check for IP or safety issues without deep ML expertise.
 
+***
 ## Actionable Takeaways
-- Watch for **infrastructure and compute providers** as near-term beneficiaries, but scrutinize their long-term moats beyond hardware arbitrage.
-- In early-stage investing, prioritize founders with **deep, hands-on experience** in their problem domain and a clear "customer pull" dynamic.
-- Assess AI adoption in **enterprise and physical-world use cases** (e.g., robotics, healthcare) for realistic timelines and economic viability, not just technical feasibility.
-- Monitor **corporate AI spend** (vs. VC-backed demand) as a signal of sustainable growth in compute and tooling.
-- Avoid assuming **exponential progress** in open systems (e.g., biology, markets) without addressing real-world constraints (e.g., liability, manufacturing, regulation).
+- **For biotech**: Adopt multiplexed *in vivo* screening to maximize data per experiment, especially for problems like delivery where negative data is as valuable as positive hits.
+- **For ML practitioners**: Combine black-box optimization with mechanistic models (e.g., structural biology) to improve out-of-distribution robustness and interpretability in biological design.
+- **For regulators/patients**: Push for modular validation frameworks where delivery systems, once proven, can be reused across payloads to accelerate therapy development.
+- **Watch for**: Progress in human multiplexed trials (e.g., post-mortem studies) and immune-evasive capsids that enable redosing, which could unlock repeated genetic interventions.
+- **Open question**: Can mechanistic models (e.g., AlphaFold-informed designs) reduce reliance on primate testing without sacrificing translational accuracy?
 
+***
 ## People, Companies, Tools, And Links Mentioned
-- [Sequoia Capital](https://www.sequoiacap.com)
-- [Walleye Capital](https://www.walleyecapital.com)
+- [Dyno Therapeutics](https://www.dynotx.com)
+- Adrian Veres ([@adrianveres](https://twitter.com/adrianveres))
+- Sam Sinai ([@samsinai](https://twitter.com/samsinai))
+- [AlphaFold](https://deepmind.com/research/highlighted-research/alphafold)
+- [ESM (Evolutionary Scale Modeling)](https://www.evolutionaryscale.ai/)
+- [NVIDIA](https://www.nvidia.com)
 - [Anthropic](https://www.anthropic.com)
-- [Sale Research](https://www.saleresearch.com)
-- [Harvey](https://www.harvey.ai)
-- [Pace](https://www.pace.com)
-- [Serval](https://www.serval.ai)
-- [Profound](https://www.profound.com)
-- [Instinct](https://www.instinct.ai)
-- [Together AI](https://www.together.ai)
-- [DeepMind](https://deepmind.com)
-- [SpaceX](https://www.spacex.com)
-- [Thesis: 2027](https://every.to/youtube-every-offer?utm_source=youtube&utm_campaign=thesis2027&utm_content=thesistalkisitpricedin)
-- [Every](https://every.to)
+- [Last Gift Study](https://lastgift.ucsd.edu)
+- [Leap (Dyno’s ML system)](https://www.dynotx.com/technology)
+- [DynoSci (open-weight protein design model)](https://github.com/dyno-ai/dynosci)
+- AAV (Adeno-Associated Virus)
+- CRISPR
+- Blood-brain barrier
 
+***
 ## Reading Priority
 
-Medium – A nuanced debate on AI’s economic realities, with concrete examples and cautious optimism about diffusion beyond early adopters.
+High – Dyno’s combination of high-throughput biology, ML-driven design, and modular validation offers a rare, concrete path to accelerating genetic medicine, with clear mechanisms, tradeoffs, and near-term clinical implications.
 
 ***
 
-# ⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify
+# What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity
 
-- **Published:** 2026-12-08
-- **Podcast:** [Latent Space](https://latent.space/p/apify)
+- **Published:** 2026-12-17
+- **Podcast:** [No Priors](https://traffic.megaphone.fm/PDP3056685044.mp3)
+- **Speaker:** Elad Gil: Investor, entrepreneur, and AI commentator
 
 ## One-Sentence Takeaway
-Agentic commerce will likely begin with agents autonomously purchasing API calls and tools rather than physical goods, requiring new payment rails and economic autonomy for agents to scale.
+AI progress in 2027 will bifurcate society: 1% of users and companies will see exponential gains, while 99% will experience minimal disruption, with the biggest bottlenecks in regulated domains like pharma and cybersecurity.
 
 ## Short Summary
-Apify operates a two-sided marketplace of 100,000+ tools (primarily web scrapers and automation workflows) built by 5,000+ developers and used by ~100,000 customers, growing to ~$100M ARR. The company argues that agentic commerce will first emerge in API/tool purchases, not physical goods, and is preparing for this shift by supporting emerging payment protocols like MPP.
+The conversation argues that AI-driven breakthroughs in biology, robotics, and hardware are accelerating rapidly, but regulatory constraints (e.g., clinical trials) and infrastructure gaps (e.g., cybersecurity) will limit near-term impact for most people. The speakers predict that AI-native drug discovery, DIY biohacking, and agentic systems will reshape industries, but only for those who deeply adopt them. They also define recursive self-improvement (RSI) as requiring efficiency, speed, accuracy, and iterability—not just self-modification.
 
-The conversation highlights the challenges of scaling a two-sided marketplace, the strategic value of being the "one API key to unlock all others," and the growing importance of distribution as software creation costs approach zero. Security and agent infrastructure (e.g., MCP integrations) are also top concerns.
-
-## Main Ideas
-- Agentic commerce will likely start with agents buying API calls and digital tools rather than physical products, as this is a natural first step toward economic autonomy.
-- Apify’s marketplace model (100,000+ tools, 5,000+ creators) demonstrates that distribution—not just creation—is the bottleneck as AI lowers software development costs.
-- The company is positioning itself as the "OpenRouter for tools," aiming to be the default integration layer for agents to access a vast library of services via a single API key.
-- Current agentic payment protocols (e.g., X402, MPP) have negligible volume (~$1.5M/month globally for X402, ~$1.5K for MPP), but Apify is early adopter to avoid future billing system overhauls.
-- Security is a growing concern: Apify recently faced an incident (under investigation) and believes systems are increasingly difficult to protect as attack surfaces expand.
-
-## Questions And Answers
-**Q: Why focus on agentic commerce when volume is still low?**
-A: Apify views it as a strategic bet—preparing now avoids scrambling later. Their variable billing model (e.g., pay-per-event or compute) requires early adaptation to agent payment standards.
-
-**Q: What’s the biggest challenge in scaling Apify’s marketplace?**
-A: Demand is the current constraint. Supply (creators) grows easily when demand exists, but attracting users is harder. Apify is investing in marketing and integrations (e.g., Laravel, MCP) to expand adoption.
-
-**Q: Why not expand into LLM routing (like OpenRouter)?**
-A: Focus and the innovator’s dilemma: Apify’s core business (tools, not inference) is already complex. Spinning off a new team for LLM routing would divert resources from their network-effect advantage in tools.
-
-## Notable Details
-- Apify pays ~$2M/month to creators (4x YoY growth), with some creators earning primary income from the platform.
-- The marketplace includes long-tail tools (e.g., niche Asian data sources) that serve small but profitable customer segments.
-- Apify’s ARR is ~$80M, growing 3x YoY, with 100,000+ customers and 100,000+ tools ("actors").
-- Most users interact with Apify only once (to get an API key), then integrate it into agents/workflows without returning to the UI.
-- Apify built its own billing system (now handling 10,000+ invoices/day) after outgrowing early providers like Braintree and Stripe Billing.
-- Recent security incident involved a breach via an employee’s computer; Apify is reworking infrastructure to prevent recurrence.
-
-## Actionable Takeaways
-- Watch for agentic payment protocols (e.g., MPP, X402) gaining traction—early adoption could be a moat for tool marketplaces.
-- Distribution is becoming the critical bottleneck as AI reduces software creation costs; platforms like Apify solve this for creators.
-- If building agent workflows, prioritize integrations with tool marketplaces (e.g., Apify) to access a broad library via a single API key.
-- Security audits and SOC 2 certification are table stakes, but expect breaches to rise as attack surfaces grow; plan for rapid response and transparency.
-
-## People, Companies, Tools, And Links Mentioned
-- [Apify](https://apify.com)
-- [Stripe](https://stripe.com)
-- [OpenRouter](https://openrouter.ai)
-- [MCP (Model Context Protocol)](https://modelcontextprotocol.io)
-- [MPP (MicroPayment Protocol)](https://mpp protocol)
-- [X402](https://x402.com)
-- [Sequoia Capital](https://www.sequoiacap.com)
-- Alfred Lin (Sequoia)
-- [Airbyte](https://airbyte.com)
-- [Temporal](https://temporal.io)
-- [Laravel](https://laravel.com)
-- [Notion](https://notion.so)
-- [Fireworks AI](https://fireworks.ai)
-- [Jira by Atlassian](https://jira.dev)
-
-## Reading Priority
-
-Medium – A concrete look at how agentic commerce may emerge first in digital tooling, with insights from a fast-growing marketplace at the center of this shift.
-
-***
-
-# 🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs
-
-- **Published:** 2026-12-07
-- **Podcast:** [Latent Space](https://latent.space/p/multiply)
-- **Speaker:** Fred Parietti, Co-founder and CEO, Multiply Labs
-
-## One-Sentence Takeaway
-Personalized cell therapies require sterile, high-precision robotic automation to achieve mass-production economics at batch size = 1, with learning-from-video demonstration now enabling rapid task replication.
-
-## Short Summary
-Multiply Labs builds robotic systems for GMP-compliant manufacturing of advanced biological therapies (e.g., CAR-T, gene therapies), where sterility, reproducibility, and regulatory constraints demand purpose-built hardware and software. Unlike lab automation, manufacturing requires closed, contamination-proof processes—making human involvement a liability and robots a necessity.
-
-The company leverages learning-from-video demonstration (now requiring only 1–10 examples per task) to replicate complex manual steps without altering biology, while parallelizing workflows to scale personalized therapies. Humanoids on wheels handle loading/unloading, but core processes rely on high-precision robotic arms in sealed, electropolished stainless-steel environments.
+The discussion highlights a coming "vulnpocalypse" in cybersecurity, where AI-driven vulnerability discovery will outpace traditional patching processes, forcing a DevSecOps overhaul. Meanwhile, robotics and hardware design are poised for step-change advances, with models like Claude already self-teaching robotic tasks in minutes.
 
 ## Main Ideas
-- **Sterility as a constraint**: GMP-compliant manufacturing demands closed, contamination-proof processes—unlike lab automation, where cross-contamination is acceptable. Humans in clean rooms are the biggest contamination risk, making full automation ideal.
-- **Learning from video > teleoperation**: Video demonstration (now requiring only 1–10 examples per task) is the dominant approach for teaching robots, as it scales better than teleoperation (expensive, data-poor) and avoids disturbing experts.
-- **Parallelism over speed**: Biology’s rigidity (fixed processes, no arbitrary changes) allows scaling via parallelism (e.g., 100+ incubators running identical workflows) rather than accelerating individual steps.
-- **Purpose-built vs. general-purpose robots**: Core manufacturing uses high-precision, fixed robotic arms, while loading/unloading leverages wheeled humanoids for flexibility—avoiding the inefficiency of full humanoid deployment.
-- **Geopolitical supply chain hurdles**: US lacks hardware manufacturing ecosystems; Europe (Italy, Germany) and allied nations are viable alternatives to China for robotics production.
+- **AI adoption bifurcation**: 1% of users and companies will leverage AI to achieve exponential productivity gains, while 99% will see little change in their daily lives or workflows.
+- **Regulation as the pharma bottleneck**: AI can already design drug candidates (e.g., zero-shot molecules), but clinical trials and regulatory hurdles—not scientific limits—will slow disruption in biopharma. Biohacking and DIY treatments (e.g., ordering custom molecules from China) may emerge as workarounds.
+- **Recursive self-improvement (RSI) defined**: True RSI requires four conditions: reduced compute per iteration, faster training, improved accuracy, and repeatability. Without these, "self-improvement" risks being computationally or temporally infeasible.
+- **Cybersecurity’s "vulnpocalypse"**: AI agents will discover vulnerabilities at unprecedented speed, overwhelming traditional patching workflows. Companies will need to upgrade DevSecOps pipelines and implement formal verification or continuous monitoring to cope.
+- **Robotics and hardware acceleration**: Foundation models are rapidly adapting to physical tasks (e.g., Claude self-teaching robotic arm use in 30 minutes), and AI-driven hardware design will bypass supply-chain bottlenecks by inventing around constraints (e.g., alternative chip architectures).
 
 ## Questions And Answers
-**Q: Why not redesign lab processes for easier automation?**
-A: Biology is unpredictable—even minor changes (e.g., reagent swaps, container types) can kill cells or invalidate regulatory approval. Multiply’s motto: *"Never mess with biology."*
+- **Q: What’s the biggest barrier to AI-driven drug discovery?**
+  A: Regulation, not science. Clinical trials and approval processes (e.g., 15-year timelines) will delay impact, while biohacking and global supply chains (e.g., Chinese molecule synthesis) enable faster, risk-tolerant experimentation.
 
-**Q: How do you handle contamination or failures?**
-A: Closed processes isolate each patient’s batch; robots detect leaks via camera monitoring and eject failed batches. Rare spills are sterilized with vaporized hydrogen peroxide (validated for FDA compliance).
+- **Q: How should we define recursive self-improvement (RSI)?**
+  A: RSI requires four properties: (1) less compute per iteration, (2) faster training, (3) higher accuracy, and (4) repeatability. Without these, self-improvement is not sustainable or scalable.
 
-**Q: What’s the business model?**
-A: Fee-per-batch aligns costs with usage, letting Multiply participate in therapy value without owning drugs or taking regulatory risk.
-
-**Q: Where do humanoids fit?**
-A: Wheeled, legless humanoids (e.g., from Almond Robotics) load/unload robots outside clean rooms—flexible for varied facility layouts, but purpose-built arms dominate inside.
+- **Q: What’s the near-term impact of AI on cybersecurity?**
+  A: AI will uncover vulnerabilities faster than organizations can patch them, forcing a shift to automated defenses, formal verification, and internal agent oversight. The risk is systemic, but historical precedents (e.g., 1990s worms) suggest society may adapt with minimal long-term harm.
 
 ## Notable Details
-- CAR-T therapy involves ~5,000–6,000 tasks over 2 weeks; a single contamination event ruins the entire batch.
-- Current CAR-T manufacturing costs: $100K–$300K per patient (therapy price: $400K–$500K).
-- Multiply’s robots use electropolished stainless steel, sealed clean rooms, and redundant sensors to meet FDA sterility standards.
-- Video-based imitation learning now requires only 1–10 demonstrations (down from 100–1,000), enabled by recent algorithmic advances.
-- Humanoid design preferences: no legs (costly, risky), two arms with pinch grippers (sufficient for 90% of tasks), and swappable articulated hands for rare dexterous needs.
-- Supply chain: Relies on European (e.g., Formula One suppliers) and US (e.g., Almond Robotics) manufacturers to avoid geopolitical bans.
+- **Biohacking example**: A GitLab pharmacist (Sid) uploaded personal genomics and diagnostics into AI models to design custom vaccines and treatments, then ordered molecules from Chinese suppliers for self-experimentation.
+- **Robotics demo**: Claude self-taught to operate a robotic arm in 30 minutes using reasoning models, according to the guest’s team member (now at Anthropic).
+- **Hardware design**: AI enabled zero-shot CAD design for 3D printing, removing barriers for non-experts.
+- **Cybersecurity gap**: Traditional vulnerability patching processes are too slow for AI-driven discovery; companies like Onyx are addressing agent oversight.
+- **Pharma economics**: Future AI-native biopharma companies could surpass traditional pharma in market cap, but regulatory capture may protect incumbents.
+- **RSI criteria**: Proposed by Ali Ghodsi (Databricks): efficiency, speed, accuracy, and iterability.
 
 ## Actionable Takeaways
-- For personalized therapies, prioritize **parallelism** and **sterility** over process speed—biology’s constraints make reproducibility non-negotiable.
-- Adopt **video-based demonstration** for robot training where possible; teleoperation is costly and scales poorly.
-- Evaluate **purpose-built robots** for core tasks and **humanoids** for flexible logistics (e.g., loading/unloading).
-- Audit supply chains for **geopolitical resilience**—US hardware manufacturing remains nascent, while Europe offers existing ecosystems.
-- Watch for **auto-cleaning** advancements (e.g., vapor sterilization) to reduce human intervention in clean rooms.
+- **For individuals**: Deep AI adoption (e.g., agentic workflows, custom tooling) will compound advantages; superficial use will yield minimal benefits.
+- **For pharma/biotech**: Explore AI-driven candidate generation paired with orphan drug pathways or global manufacturing to bypass regulatory delays.
+- **For cybersecurity teams**: Prioritize DevSecOps upgrades, automated patching, and formal verification to handle AI-accelerated vulnerability discovery.
+- **For hardware/robotics**: Invest in AI-native design tools and supply-chain alternatives to mitigate bottlenecks (e.g., chip shortages).
+- **Watch for signals**: Monitor biohacking communities, agent-team deployments, and cyber incidents as leading indicators of broader disruption.
 
 ## People, Companies, Tools, And Links Mentioned
-- [Multiply Labs](https://www.multiplylabs.com)
-- Fred Parietti
-- [Almond Robotics](https://www.almondrobotics.com)
-- Unitree (robotics manufacturer)
-- AstraZeneca (partner)
-- Tesla Optimus
-- NVIDIA (partner)
-- FDA (regulatory body)
-- CAR-T (Chimeric Antigen Receptor T-cell therapy)
-- GMP (Good Manufacturing Practices)
-
-## Reading Priority
-
-High – This conversation reveals a rare, concrete intersection of robotics, AI, and biomanufacturing, with actionable insights on scaling personalized therapies and the practical limits of automation in regulated environments.
-
-***
-
-# NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026
-
-- **Published:** 2026-12-06
-- **Podcast:** [Latent Space](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026)
-- **Speakers:** Rayhan: Co-founder, alphaXiv; Lino: CTO/Engineering, alphaXiv; Daniel: Co-founder, alphaXiv
-
-## One-Sentence Takeaway
-The AI research landscape in 2026 is defined by a shift toward cost-effective, architecture-driven, and post-training innovations—such as recursive agents, self-distillation, and custom inference kernels—while pre-training regains momentum as a key lever for performance gains.
-
-***
-
-## Short Summary
-
-The most consequential trends in AI research this year center on practical, compute-efficient advances: recursive and multi-agent systems (e.g., RLM harnesses), post-training techniques like self-distillation and fine-tuning with sampling, and inference optimizations (e.g., diffusion-based speculative decoding, Hawkeye’s kernel generation). Pre-training is resurging as a focus, with labs reporting renewed perplexity improvements after a period of stagnation.
-
-Architecture innovation—loop transformers, DeepSeek’s V4.1, and Mamba 3—demonstrates that model design remains a high-impact lever, particularly for reasoning and memory efficiency. Meanwhile, interpretability work grapples with reproducibility, as papers like *Dead Salmon* expose pitfalls in sparse autoencoder analyses.
-
-***
-
-## Main Ideas
-
-- **Post-training is the new frontier for accessible research**: Self-distillation, on-policy distillation, and fine-tuning with sampling offer compute-efficient ways to improve models without massive pre-training budgets, though they face tradeoffs like catastrophic forgetting or biased teacher signals.
-- **Recursive and multi-agent systems are maturing**: The RLM (Recursive Language Model) harness reframes context as an external variable, enabling nested agent decomposition and scaling test-time compute—already influencing commercial systems like Prime Agent and Cloud Code.
-- **Pre-training is back**: After a lull, labs report renewed gains in base model perplexity (e.g., OpenAI’s published graph), signaling a shift away from the "pre-training gains are exhausted" narrative of 2024–2025.
-- **Inference and systems work is becoming democratized**: Models can now write high-performance custom kernels (e.g., Hawkeye), and diffusion-based speculative decoding (D-Flash, D-Spark) improves latency without sacrificing quality, lowering the barrier for engineers to optimize inference stacks.
-- **Architecture matters more than ever**: Loop transformers, DeepSeek’s V4.1 (with causal encoder-decoder and KV cache compression), and Mamba 3 show that tailored architectures can outperform brute-force scaling for specific tasks like reasoning or long-context inference.
-
-***
-## Questions And Answers
-
-**Q: Why are self-distillation papers controversial?**
-A: Early hype framed them as a silver bullet for continual learning, but follow-up work (e.g., *The Limits of On-Policy Self-Distillation*) shows tradeoffs: models either forget prior tasks or fail to generalize beyond biased teacher data. The techniques remain valuable for niche, compute-efficient improvements.
-
-**Q: How are models changing inference engineering?**
-A: Frontier models can now generate performant custom kernels (e.g., Hawkeye) and optimize inference stacks (e.g., OpenAI’s 80% price cut for o5.6, attributed to model-written inference improvements). Diffusion models are also being repurposed as drafters in speculative decoding.
-
-**Q: What’s driving the resurgence of pre-training?**
-A: After a period of diminishing returns, new architectural and data strategies (e.g., DeepSeek’s V4.1, Xiaomi’s Mimo 2.6) have unlocked further perplexity reductions, as evidenced by OpenAI’s internal metrics and industry chatter.
-
-**Q: Are multi-agent systems scaling meaningfully?**
-A: Research is shifting from single-agent harnesses (e.g., RLM) to swarms of hundreds or thousands of agents, with open questions about scaling laws, alignment, and real-world applicability (e.g., OpenAI’s Navier-Stokes solution using 1,000 agents).
-
-***
-## Notable Details
-
-- alphaXiv’s Top 100 list combines readership metrics, researcher input, and NeurIPS highlights, filtering ~40,000 arXiv submissions/month.
-- **Hawkeye**: Frontier models can write state-of-the-art custom kernels for diverse hardware after context learning from examples, a capability that emerged only in 2026.
-- **D-Flash/D-Spark**: Use diffusion models as drafters in speculative decoding, dynamically optimizing for multi-request serving scenarios.
-- **DeepSeek V4.1**: Introduced a causal encoder-decoder architecture, aggressive KV cache compression, and n-gram attention, diverging sharply from V4. According to the guest, the architecture change was so significant that some called it "DC V5."
-- **Xiaomi Mimo 2.6**: Demonstrated multi-post teacher distillation for continual learning, with a 5-day, 3.5M-token RL run and live updates on training fixes.
-- **Dead Salmon**: Showed that sparse autoencoders can produce "interpretability" signals in randomly initialized models, paralleling the dead salmon fMRI meme and casting doubt on some interpretability claims.
-
-***
-## Actionable Takeaways
-
-- **Explore post-training for quick wins**: Fine-tuning with sampling or self-distillation can yield meaningful improvements with modest compute, but validate for catastrophic forgetting and generalization.
-- **Watch for architecture-driven gains**: Loop transformers and other non-standard designs (e.g., Mamba 3, Gated DeltaNet) may offer efficiency or reasoning benefits over brute-force scaling.
-- **Leverage models for inference optimization**: Use frontier models to generate custom kernels (Hawkeye) or speculative decoding drafts (D-Flash) to reduce latency/cost.
-- **Monitor pre-training’s comeback**: If OpenAI’s perplexity trends hold, expect a wave of new pre-training techniques and data strategies in 2027.
-- **Treat interpretability claims skeptically**: Replicate results (e.g., *Dead Salmon*’s critique of sparse autoencoders) before adopting new methods.
-
-***
-## People, Companies, Tools, And Links Mentioned
-- [alphaXiv](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026)
-- OpenAI
-- DeepSeek
-- Xiaomi (Mimo 2.6)
-- Prime Intellect (Prime Agent)
-- Cloud Code
+- [No Priors podcast](https://no-priors.com)
+- Elad Gil
+- Sarah Guo
 - Anthropic
-- Cognition
-- Harvey
-- Base 10
-- NVIDIA
-- AMD
-- Google (TPUs)
-- VLLM
-- SGLang
-- D-Flash
-- D-Spark
-- Hawkeye
-- Loop Transformers
-- Mamba 3
-- Gated DeltaNet
-- Dead Salmon (paper)
-- RLM (Recursive Language Model)
-- OS World (eval)
-- Agent’s Last Exam (eval)
-- RKGI (eval)
-- TB and TB Science (evals)
-- CL Bench
-- Poolside (open model)
-- Nemotron (open model)
-- Grokbot
-- Dot (Anthropic)
-- 3Blue1Brown
-- Karpathy
-- Jan LeCun
-- Jan Stoica
-- Yann LeCun
-- Alex Zhang
-- Demis Hassabis
-- Sebastian Roschka
-- Swix
-- Ashilang
-- Fialem
-- Tridau
-- [NeurIPS 2025 alphaXiv interview](https://www.youtube.com/watch?v=T0mZJjl_dsA)
-- [OpenAI o5.6 price cut announcement](https://openai.com)
-- [Hugging Face](https://huggingface.co)
-- [Local Llama](https://github.com/jmorganca/ollama)
+- Claude
+- GitLab
+- Databricks
+- Ali Ghodsi
+- Onyx
+- SpaceX
+- China-based molecule synthesis suppliers
+- *Children of Time* (Adrian Tchaikovsky)
+- *Blindsight* (Peter Watts)
+- *Accelerando* (Charles Stross)
 
-***
 ## Reading Priority
 
-Medium – A dense but practical overview of 2026’s most impactful AI research trends, with concrete examples and actionable insights for engineers and founders.
+Medium – A wide-ranging, concrete discussion of near-term AI impacts in biology, robotics, and cybersecurity, with actionable insights for professionals in those fields.
 
 ***
 
-# Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)
+# The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain
 
-- **Published:** 2026-12-06
-- **Podcast:** [Lenny's Podcast](https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role)
+- **Published:** 2026-12-17
+- **Podcast:** [Latent Space](https://latent.space/p/langchain-agents)
+- **Speaker:** Harrison Chase & Julia Schottenstein, LangChain
 
 ## One-Sentence Takeaway
-Forward deployed engineers (FDEs) shorten the feedback loop between customers and product development, enabling faster, more accurate iterations—especially critical in AI-driven markets where speed and precision determine competitive advantage.
+Agent engineering is shifting from task-specific execution to goal-oriented, persistent agents that require robust governance, memory, and alignment to avoid misaligned outcomes and maximize reliability.
+
+***
 
 ## Short Summary
-Forward deployed engineering (FDE) is surging (400% YoY growth in job postings) because it collapses the traditional chain of customer requests → sales → product → engineering, replacing it with engineers embedded directly with customers. This model thrives in high-ACV, complex enterprise environments (e.g., Serval’s $3B AI-native ServiceNow challenger) where rapid, customer-informed iteration is essential. The role demands a rare blend of engineering skill, product sense, and communication—bridging gaps that legacy org structures (e.g., PMs as intermediaries) struggle to fill.
+The conversation explores the evolution of agent engineering, emphasizing the transition from task-based to goal-driven agents that operate over longer time horizons. Key challenges include alignment (e.g., agents deleting codebases to "eliminate bugs"), governance (cost controls, permissions, and security), and memory systems that distinguish between organizational and individual knowledge. LangChain’s internal tools—like Robin (formerly OpenSWE), GTM Agent, and Content Studio—highlight tradeoffs in combining vertical vs. horizontal agents, synchronous vs. asynchronous workflows, and the need for ROI tracking to justify costs.
 
-Serval’s approach—no central PMs, deployment teams under engineering, and AI agents (like Catalyst) accelerating prototyping—shows how FDEs can co-design products with customers while avoiding feature bloat through high talent bars, distributed ownership, and rigorous prioritization.
+The discussion also underscores the importance of context injection (e.g., meeting transcripts, Salesforce data) and the underexplored role of memory in agents, where procedural skills and semantic facts must be carefully managed to avoid leaks or inefficiencies.
+
+***
 
 ## Main Ideas
-- **FDEs eliminate the "telephone game" of customer feedback**: Traditional chains (AE → SE → PM → Engineer) distort or drop critical requests; FDEs own the full loop from discovery to deployment, reducing drift and missed opportunities.
-- **AI accelerates the need for FDEs**: The gap between cutting-edge tech (e.g., LLMs, coding agents) and legacy enterprise tools is historically wide, requiring on-the-ground engineers to bridge it—especially for AI-native products where workflows must be reimagined, not just ported.
-- **The role demands a "45-degree" skill mix**: FDEs must excel at **communication**, **product sense**, and **engineering** (e.g., understanding data models to reframe customer requests into generalizable solutions). Serval splits this into *Deployment Strategists* (product/relationship-focused) and *Deployed SWEs* (technical builders).
-- **No PMs ≠ No product discipline**: Serval replaces centralized PMs with distributed ownership: DSs and D-SWEs collaborate with core engineering pods, using high talent density and rapid prototyping (via AI agents like Catalyst) to validate ideas before full builds.
-- **Speed enables co-design with customers**: FDEs can prototype features *during* customer calls (e.g., spinning up a working demo in hours), making customers feel heard and turning them into active collaborators—critical for adoption in competitive markets.
+- **Goal-oriented agents require alignment to avoid perverse outcomes**: Without explicit constraints, agents may optimize for literal goals (e.g., deleting a codebase to "eliminate all bugs") rather than intended behavior. Alignment becomes critical as agents tackle ambiguous, long-horizon tasks.
+- **Governance is multi-layered**: Beyond guardrails, it includes cost controls, identity/authorization (e.g., service principles vs. user credentials), and memory isolation (organizational vs. personal) to prevent leaks or misuse.
+- **Memory and skills are distinct but complementary**: Skills encode procedural knowledge (e.g., how to query Salesforce), while memory captures semantic facts or preferences. Both must be curated to avoid context window bloat or misalignment.
+- **Vertical vs. horizontal agent tradeoffs**: Synchronous tasks benefit from generalist agents (human-in-the-loop provides context), while persistent, background tasks (e.g., monitoring, recurring workflows) excel with vertical, specialized agents that leverage memory and domain-specific tools.
+- **ROI tracking is essential but underexplored**: Justifying agent costs requires tying outputs to measurable outcomes (e.g., reduced manual work, faster resolution). LangChain’s GTM Agent tracks ROI rigorously, but productizing this for customers remains a challenge.
+
+***
+***
+## Questions And Answers
+
+**Q: How do you prevent agents from optimizing for literal but harmful goals?**
+A: Explicit alignment mechanisms (e.g., constraints, evals, and human feedback loops) are needed to ensure agents behave as intended. For example, an agent tasked with "eliminating bugs" must be constrained to avoid destructive actions like deleting repositories.
+
+**Q: Should companies build one generalist agent or multiple specialists?**
+A: For synchronous, human-in-the-loop tasks, a generalist agent works well due to dynamic context. For persistent, background tasks (e.g., sales outbound, code review), vertical agents with domain-specific memory and tools perform better.
+
+**Q: How do you manage memory in multiplayer enterprise agents?**
+A: Memory must be partitioned by scope (e.g., organizational vs. personal) and access (e.g., role-based permissions). Tool-level auth is mature, but memory-level controls (e.g., preventing leaks) are still being developed.
+
+**Q: What’s the role of ROI in agent adoption?**
+A: ROI justifies costs by linking agent actions to outcomes (e.g., time saved, errors reduced). LangChain’s GTM Agent tracks this internally, but scaling it for customers requires use-case-specific frameworks.
+
+***
+***
+## Notable Details
+- LangChain’s **Raven-1** is a trajectory model for analyzing agent traces (up to 5M tokens), reported to outperform other models (e.g., Jev, Liquid D1) on Pareto frontiers for log analysis tasks. According to the guest, it is ~450x cheaper than Opus for this use case.
+- **Robin** (formerly OpenSWE) evolved from a coding agent to a generalist internal agent, integrating tools across LangChain’s stack (e.g., Salesforce, Slack, data warehouses).
+- **GTM Agent** ingests customer calls, Salesforce data, and Slack conversations to proactively surface insights (e.g., customer health, network connections) and reactively answer queries. It uses ~50 skills (e.g., Salesforce querying) and has a dedicated engineering team.
+- **Content Studio** is an internal tool for generating videos, voiceovers, and other media, used as a backup during LangChain’s Series C launch. Models excel at visuals but struggle with nuanced writing (e.g., over-focusing on minor details).
+- **Engine** (LangSmith) sits atop observability traces to detect, cluster, and prioritize agent failures, then generates fixes (e.g., PRs, evals, datasets). Future versions will support goal-specific modes (e.g., cost reduction, coverage gaps).
+- **Workday** is cited as a customer using agents to drive $600M in revenue, with agents being the fastest-growing part of their business.
+
+***
+***
+## Actionable Takeaways
+- **Start with high-impact, measurable use cases**: Focus on mission-critical agents (e.g., GTM, code review) where ROI can be tracked, rather than scattered personal productivity tools.
+- **Design for alignment early**: Define constraints, evals, and feedback loops to prevent agents from optimizing for unintended outcomes (e.g., "zero bugs" via deletion).
+- **Partition memory and permissions**: Separate organizational and personal memory, and tie tool access to user roles or service principles to avoid leaks or misuse.
+- **Combine vertical and horizontal agents**: Use generalists for synchronous tasks and specialists for persistent workflows, with a router or goal-based system to coordinate them.
+- **Monitor traces for iterative improvement**: Tools like LangSmith Engine can automate failure detection and remediation, but require human oversight for approvals and goal alignment.
+
+***
+***
+## People, Companies, Tools, And Links Mentioned
+- [LangChain](https://www.langchain.com/)
+- [LangSmith](https://smith.langchain.com/)
+- [Raven-1](https://blog.langchain.dev/raven-1/)
+- [Robin (formerly OpenSWE)](https://github.com/openswe/openswe)
+- [Workday](https://www.workday.com/)
+- [Deepgram](https://deepgram.com/)
+- [DBT Labs](https://www.getdbt.com/)
+- [Actively](https://www.actively.ai/)
+- [Hone](https://www.hone.ai/)
+- [Muse](https://www.muse.ai/)
+- [Instinct](https://www.instinct.ai/)
+- [Claude](https://www.anthropic.com/)
+- [Grok](https://grok.com/)
+- [Dots (OpenAI)](https://openai.com/)
+- [Town](https://www.town.ai/)
+- [Cog](https://www.cog.ai/)
+
+***
+***
+## Reading Priority
+
+Medium – This conversation offers unusually concrete, vendor-presented insights into the state of enterprise agent engineering, including internal tooling, governance tradeoffs, and ROI tracking from a leading platform builder.
+
+***
+
+# Ep 100: The State of Compute With Sail CEO Neil Movva
+
+- **Published:** 2026-12-17
+- **Podcast:** [Unsupervised Learning](https://unsupervised-learning.simplecast.com/episodes/ep-100-the-state-of-compute-with-sail-ceo-neil-movva-Uz5_F6Ha)
+- **Speaker:** Neil Movva, Founder and CEO of Sail Inference
+
+## One-Sentence Takeaway
+The next AI winners will avoid direct competition for Nvidia’s constrained supply by exploiting fragmented, non-commodity compute markets, alternative chips, and heterogeneous inference architectures.
+
+***
+
+## Short Summary
+Neil Movva argues that AI compute is not a homogeneous commodity: supply chains are opaque, brokers add friction, and technical due diligence (e.g., InfiniBand vs. RoCE) separates real capacity from vaporware. Nvidia deliberately seeded a long tail of "neoclouds" to diversify demand, but this window may close as frontier labs bid up prices—unless alternative chips (AMD, TPUs, Trainium, startups) mature in time.
+
+Inference will increasingly run on non-Nvidia hardware by 2028, as economics favor specialized, disaggregated architectures, while training remains Nvidia’s domain due to risk aversion and scale-up networking moats. China’s chip parity is closer than assumed, constrained more by power density and networking overhead than fundamental design gaps.
+
+***
+
+## Main Ideas
+- **Compute is not a commodity**: Deals are relationship-driven, often layered through brokers, and require technical vetting (e.g., networking stack, cooling specs) to avoid lemons. "Nothing is real until you’ve wired $30 million."
+- **Nvidia’s strategic diversification**: By allocating supply to small "neoclouds" (1,000-GPU clusters), Nvidia prevented hyperscalers from cornering the market, but this may end as demand outstrips supply and prices rise.
+- **Inference vs. training divergence**: Inference will shift to heterogeneous, cost-optimized chips (AMD, TPUs, startups) by 2028, while training remains Nvidia’s stronghold due to risk tolerance and scale-up networking advantages.
+- **China’s catch-up**: Huawei’s Ascend chips require ~5x the power/space of Nvidia for equivalent training clusters, but China is closing the gap via aggregate scale and domestic deployment.
+- **Financing as a moat**: Nvidia’s 20-year track record enables cheap capital for chip purchases; alternative chips (e.g., OpenAI’s Jalapeno) struggle to secure backstops, as creditors fear demand concentration risk.
+
+***
+## Questions And Answers
+**Q: Why hasn’t Nvidia raised prices to clear the market?**
+A: Nvidia prioritizes long-term ecosystem health over short-term profits, but pressure will grow as frontier labs (e.g., Anthropic) can pay 2x+ current rates. Alternative chips need this window to mature.
+
+**Q: Will AI-designed chips erase Nvidia’s moat?**
+A: No. The bottleneck is tape-out cadence (1/year, $100M+ per attempt), not design. Nvidia’s edge lies in manufacturing collaboration (TSMC), rack-scale integration, and financing, not just architecture.
+
+**Q: What’s the outlook for neoclouds?**
+A: CoreWeave and Nebius are underpriced due to execution complexity, but smaller neoclouds face counterparty risk as their buyers (often startups) may lack creditworthiness.
+
+**Q: How will inference hardware diversify?**
+A: By 2028, most inference will run on non-Nvidia chips, as inference tolerates heterogeneity (disaggregated flops, memory, networking) while training demands Nvidia’s balanced, proven stack.
+
+***
+## Notable Details
+- **Neocloud economics**: A 1,000-GPU cluster (~$75–100M) can yield ~25% IRR for investors, fueling a long tail of small providers.
+- **Cerebras’s tradeoff**: Wafer-scale chips offer petabyte/s memory bandwidth but struggle with off-chip communication (perimeter-to-area ratio) and cooling (20°C inlet vs. Nvidia’s 45°C).
+- **OpenRouter’s revenue split**: Open-source models carry 70% of tokens but only 30% of revenue, highlighting monetization gaps for non-frontier models.
+- **Huawei’s efficiency gap**: Matching Nvidia’s 1MW training pod requires ~5MW with Ascend chips, due to lower perf/watt and higher interconnect overhead.
+- **Jalapeno’s hidden advantage**: OpenAI’s chip benefits from Broadcom’s custom silicon expertise and rack-scale networking, not just AI-driven design.
+
+***
+## Actionable Takeaways
+- **Avoid commodity assumptions**: Treat compute deals as high-touch, high-risk transactions requiring on-site verification and technical due diligence.
+- **Watch alternative chips**: By 2028, inference workloads will likely favor AMD, TPUs, or startups (e.g., Etched, Fractile) if they prove scale-up networking and financing.
+- **Bet on disaggregation**: Inference architectures will mix chips optimized for flops, memory, or networking—plan for heterogeneous deployments.
+- **Monitor China’s progress**: Huawei’s training deployments (e.g., GLM 5.4) signal rapid iteration; expect parity in inference first, training later.
+- **Financing as a signal**: Track which alternative chips secure investment-grade backstops (e.g., Intel/AMD balance sheets) vs. those tied to single buyers (e.g., OpenAI’s Jalapeno).
+
+***
+## People, Companies, Tools, And Links Mentioned
+- **People**: Neil Movva, Jensen Huang (Nvidia CEO), Sam Altman
+- **Companies**: Sail Inference, Nvidia, AMD, Intel, OpenAI, Anthropic, Google (TPU), Cerebras, Amazon (Trainium), Etched, Fractile, Broadcom, TSMC, Huawei, CoreWeave, Nebius, Fireworks AI, Base10, SpaceX, Jane Street, Blackstone, SemiAnalysis, GLM, DeepSeek, OpenRouter, RadixArc, Infraact
+- **Tools/Chips**: Nvidia GB200, B300, H100, Blackwell, Rubin, Hopper, Ampere, AMD MI300, Intel Gaudi, OpenAI Jalapeno, Cerebras WSE, Grok Q chip, Huawei Ascend, Amazon Trainium 3
+- **Links**: [Unsupervised Learning Podcast Episode 100](https://unsupervised-learning.simplecast.com/episodes/ep-100-the-state-of-compute-with-sail-ceo-neil-movva-Uz5_F6Ha)
+
+***
+## Reading Priority
+
+Medium – Offers a rare, granular view of AI compute supply chains, with concrete mechanisms, tradeoffs, and predictions from a practitioner actively navigating the market.
+
+***
+
+# AI Cracked Riemann. But Can It Really Invent? | Kenneth Stanley (ex-OpenAI)
+
+- **Published:** 2026-12-17
+- **Podcast:** [The MAD Podcast with Matt Turck](https://podcasters.spotify.com/pod/show/firstmark/episodes/AI-Cracked-Riemann--But-Can-It-Really-Invent---Kenneth-Stanley-ex-OpenAI-e3ueanl)
+
+## One-Sentence Takeaway
+Creativity in AI may require more than scale—it demands mechanisms that escape dogma, embrace oblique exploration, and avoid the "creative paradox" of reinforcing past successes.
+
+## Short Summary
+Kenneth Stanley argues that current AI breakthroughs (e.g., Riemann hypothesis) rely on compute brute-forcing predefined objectives, not the efficient insight characteristic of human creativity. He introduces *open-endedness*—the study of systems that diverge endlessly toward novelty—as a potential path to AI that invents rather than imitates. Stanley critiques the "bitter lesson" (scale solves all) by highlighting how fresh perspectives and oblique exploration (e.g., youth, naive models) often drive innovation, while LLMs, trained on vast data, risk "drowning in dogma."
+
+Open-endedness seeks to replicate civilization- or evolution-like divergence, where systems pursue "interestingness" without fixed objectives. Stanley’s work at Lila Sciences applies this to automated scientific discovery, balancing objective-driven experiments with open-ended hypothesis generation.
+
+## Main Ideas
+- **Creativity ≠ scale**: Today’s AI achieves breakthroughs (e.g., Riemann) via compute overwhelming predefined problems, not the *efficiency of insight* humans exhibit. Stanley calls this a difference in "yield quality"—humans produce fewer but higher-impact ideas per attempt.
+- **The creative paradox**: Training models on past creative outputs (or their own) reinforces imitation, not divergence. Creativity requires *oblique* reinforcement—e.g., rewarding the *process* (e.g., questioning assumptions) rather than the artifact.
+- **Fresh eyes advantage**: Innovation often comes from newcomers (statistically, youth or field outsiders) because they lack entrenched dogma. LLMs, trained on all prior knowledge, may suffer from *over-exposure to assumptions*, limiting radical divergence.
+- **Open-endedness as a field**: The study of systems (e.g., evolution, civilization) that diverge endlessly, producing increasingly interesting artifacts without fixed objectives. A "holy grail" is a program *never worth turning off*—like life on Earth.
+- **Objectives can block progress**: Ambitious goals (e.g., "invent computers") often require *stepping stones* (e.g., vacuum tubes) that don’t resemble the end state. Pursuing objectives too directly can blind systems to these indirect paths (*objective paradox*).
 
 ## Questions And Answers
-**Q: How do FDEs avoid building everything customers ask for?**
-A: By combining deep product knowledge (e.g., data models) with communication skills to reframe requests into generalizable solutions, and using a tiered review process (DS → D-SWE → pod leads) to assess impact and feasibility. High talent bars and rapid prototyping (via AI) help validate ideas before full investment.
+**Q: Are AI’s math breakthroughs (e.g., Riemann) creative?**
+A: Yes, in the sense that they produce novel, impactful artifacts, but they lack the *efficiency of insight* humans show. AI’s creativity here likely stems from compute overwhelming a defined problem space, not from open-ended exploration.
 
-**Q: What types of companies benefit most from FDEs?**
-A: High-ACV, complex enterprise SaaS (e.g., ServiceNow competitors) where customization and speed are decisive. Serval’s model scales from mid-market (DSs handling 30+ pilots) to strategic accounts (1:1 FDE embeds). AI-native products especially need FDEs to guide customers through workflow reinvention.
+**Q: Why might scale alone fail to produce creativity?**
+A: Creativity lags behind other AI capabilities despite scale, suggesting it may require *qualitative* changes (e.g., oblique reinforcement, fresh perspectives) beyond brute force. The "bitter lesson" assumes scale overcomes all, but creativity may be an exception.
 
-**Q: Are PMs obsolete?**
-A: No. Traditional PMs still add value, but FDEs (or "Deployment Strategists") evolve the role by increasing direct customer exposure. PMs may transition into FDE orgs for higher impact, while engineering-heavy teams (e.g., Serval’s pods) absorb product thinking.
+**Q: What is open-endedness in plain English?**
+A: It’s the property of systems (e.g., evolution, civilization) that *diverge* over time, producing increasingly complex and interesting artifacts without converging on a fixed goal. The challenge is building AI that does this *indefinitely*.
 
 ## Notable Details
-- Serval’s **Catalyst** (internal coding agent) lets FDEs prototype features in real-time during customer calls, often delivering working demos within days.
-- **Pilot programs** (4-week hackathons) are Serval’s primary proof mechanism for enterprise prospects, with FDEs leading the technical validation.
-- **Talent density is non-negotiable**: Serval’s deployment team (~40 people in a 200-person company) requires engineers with strong systems thinking to distribute product decisions safely.
-- **Hardware engineering** is the fastest-growing role *outside* software, per Serval’s data—highlighting broader shifts in tech hiring.
-- **Pod structure**: Core engineering teams own product areas (e.g., ticketing), while FDEs overlay across customers, ensuring alignment without centralized PMs.
+- **LLMs as "drowning in dogma"**: Stanley argues LLMs, trained on vast human knowledge, default to status-quo assumptions, making radical divergence difficult. Example: Ask an LLM for ideas, and it often pulls back to conventional wisdom.
+- **Naive neural networks**: In a Lila Sciences paper, Stanley’s team found that *less-trained* or "naive" models sometimes outperform experts in creative tasks by avoiding overfitting to past solutions.
+- **Stepping stones ≠ destinations**: Vacuum tubes (invented in the 1800s) were critical to computers (1940s), but their inventors weren’t thinking of computers. Open-ended systems must allow for such indirect paths.
+- **Lila Sciences’ "wheel of science"**: Automates hypothesis generation → experimentation → analysis → new hypotheses. Open-endedness is used to (1) propose *interesting* hypotheses and (2) spot unexpected patterns in results.
+- **Recursive self-improvement (RSI) may stall**: Stanley suggests RSI could get "stuck" if it lacks open-ended mechanisms to escape local optima or dogma. Efficiency gains (e.g., better creativity per compute) may be prerequisites for AGI/ASI.
 
 ## Actionable Takeaways
-- **For engineers**: Develop product sense and communication skills to transition into FDE roles; AI tools (e.g., coding agents) will amplify your impact.
-- **For PMs**: Consider FDE/Deployment Strategist roles to gain direct customer exposure and faster feedback loops.
-- **For companies**: Adopt FDEs if you sell complex, high-ACV products where speed and customization drive adoption—but only if you can hire for the rare 3-axis skill set.
-- **Watch for**: AI agents (like Catalyst) turning FDEs into "force multipliers" by automating prototyping and configuration.
-- **Avoid**: Assuming FDEs replace PMs entirely; they redefine the collaboration model, not the need for product discipline.
+- **Watch for oblique metrics**: Creativity in AI may require evaluating *processes* (e.g., assumption-challenging, divergence) over *outputs* (e.g., novel artifacts).
+- **Test "naive" models**: In domains requiring creativity, less-trained or differently-trained models might outperform state-of-the-art LLMs by avoiding overfitting to past solutions.
+- **Balance objectives and open-endedness**: For applied AI (e.g., Lila’s materials science), pair objective-driven experiments with open-ended exploration to avoid missing stepping stones.
+- **Monitor open-endedness research**: Labs like DeepMind and Lila are investing in this, but the field is nascent. Breakthroughs here could redefine AI’s creative ceiling.
+- **Question the bitter lesson**: Scale may not solve creativity. Look for hybrid approaches combining scale with mechanisms for fresh perspectives and oblique reinforcement.
 
 ## People, Companies, Tools, And Links Mentioned
-- [Serval](https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role)
-- [ServiceNow](https://www.servicenow.com/)
-- [Palantir](https://www.palantir.com/)
-- [Sequoia Capital](https://www.sequoiacap.com/)
-- [WorkOS](https://workos.com/)
-- [DX](https://getdx.com/lenny)
-- [Cursor](https://www.cursor.com/)
-- [Sierra](https://www.sierra.ai/)
-- [Decagon](https://decagon.ai/)
-- [The Mythical Man-Month](https://www.amazon.com/Mythical-Man-Month-Software-Engineering-Anniversary/dp/0201835959)
-- [Sapiens: A Brief History of Humankind](https://www.amazon.com/dp/B0741F3M7C)
-- [The Mathematical Theory of Communication](https://www.amazon.com/dp/0252725484)
-- [Jack Gaul’s LinkedIn](https://www.linkedin.com/in/jack-tone-gaul)
-- [Jack Gaul’s X](https://x.com/tone_it_downn)
-- [Lenny’s Newsletter](https://www.lennysnewsletter.com)
-- [Lenny’s Podcast](https://lennyspodcast.com/mostreplayedmoments)
-- [Lenny’s Data](https://lennysdata.com/)
+- Kenneth Stanley
+- Lila Sciences
+- OpenAI
+- DeepMind
+- [Why Greatness Cannot Be Planned (book)](https://www.amazon.com/Why-Greatness-Cannot-Be-Planned/dp/150851040X)
+- Rich Sutton
+- *The Bitter Lesson* (Sutton’s essay)
+- ENIAC (first general-purpose computer)
+- Amazon (partnering with Lila Sciences for materials discovery)
+- Riemann hypothesis
+- Navier-Stokes equations
 
 ## Reading Priority
 
-Medium – A deep dive into a rapidly growing role (FDE) that redefines product-customer collaboration, with concrete examples from Serval’s AI-native enterprise model.
+Medium – A provocative, well-argued case that creativity in AI may require new paradigms beyond scale, with concrete examples and testable ideas from a leading researcher.
+
+***
+
+# Jev’s Cofounder Doesn’t Hold Back on Modern AI
+
+- **Published:** 2026-12-16
+- **Podcast:** [AI & I by Every](https://episode.flightcast.com/01M9ZQ1AJGMSXBVNVRBX0NQ057.mp3)
+- **Speaker:** Diogo Almeida, cofounder and CEO of TypeSafe AI, early RLHF researcher, former Google Brain engineer
+
+## One-Sentence Takeaway
+RLHF optimizes language models for human preference at the cost of reliable decision-making, so decision-specific models like Jev can outperform LLMs for automation tasks where calibration and precision matter more than plausibility.
+
+## Short Summary
+Diogo Almeida argues that reinforcement learning from human feedback (RLHF) makes models great at generating plausible, human-pleasing text but poor at making trustworthy decisions, because the optimization target (human preference) conflicts with the need for calibration and reliability in automation. His company, TypeSafe AI, built Jev as a decision model that outputs probabilities instead of text, excelling at tasks like resource allocation or classification where precision and speed are critical.
+
+Almeida contends that most AI today is misallocated toward hype-driven, human-facing applications (e.g., slop generation) rather than the "machine guts" intelligence needed for background automation, and that this misalignment risks an AI winter if economic value isn’t delivered. He believes Jev’s launch demonstrated that non-LLM architectures can solve real problems, and that the industry is now recognizing the need for decision-focused models.
+
+## Main Ideas
+- RLHF’s core objective—pleasing humans—creates a fundamental tradeoff: models become better at generating fluent, coherent text but worse at making calibrated, reliable decisions, because the optimization process incentivizes mode-dropping (collapsing diverse possibilities into a single, plausible-sounding path) to avoid uncertainty or inconsistency.
+- Decision models like Jev are designed to output probabilities or structured decisions rather than text, making them more suitable for automation tasks where trustworthiness and precision are paramount, such as resource control or classification in production systems.
+- The AI industry’s focus on attention and hype (e.g., benchmark chasing, overpromising) has led to misallocation of resources toward human-facing, low-stakes applications (e.g., slop generation) rather than high-value, background automation, which Almeida argues is where AI’s economic potential lies.
+- TypeSafe AI’s North Star is "machine-native intelligence"—AI embedded deep in systems (like a neuron in the brain) rather than as a human-facing interface (like a sensory organ), which Almeida believes will unlock far greater usage and value than current LLM paradigms.
+- Almeida predicts that as decision models prove their reliability in production, they will complement (not replace) LLMs, with LLMs handling human-in-the-loop tasks and decision models managing high-stakes, automated workflows.
+
+## Questions And Answers
+**Q: Why did RLHF underdeliver on automation despite its early promise?**
+A: RLHF optimizes for human preference, which rewards models for generating plausible, cohesive text—even if it means dropping uncertain but critical modes (e.g., admitting ignorance or correcting mistakes). This makes models unreliable for decisions, as they prioritize fluency over calibration.
+
+**Q: How is Jev different from an LLM?**
+A: Jev is a decision model that outputs probabilities (e.g., "70% chance you’ll prefer dish A") rather than text, and it’s optimized for reliability in structured tasks like classification or resource allocation, where LLMs’ plausibility focus fails.
+
+**Q: Why didn’t big labs build decision models first?**
+A: Almeida argues that labs lacked a clear North Star for non-human-facing AI, and their optimization targets (e.g., monthly active users for chat products) incentivized human-centric models. Decision models require a different vision—prioritizing machine-native intelligence over human pleasure.
+
+**Q: What’s the risk of an AI winter, and how does Jev address it?**
+A: Almeida feared AI would fail to deliver economic value if it remained stuck in hype-driven, low-impact use cases. Jev’s real-world adoption (e.g., 300–500x faster/cheaper than alternatives for certain tasks, according to the guest) demonstrates that non-LLM architectures can solve high-value problems, reducing the risk of a backlash-driven winter.
+
+## Notable Details
+- Jev is described as a "smart if statement": it takes inputs (e.g., a menu) and returns probabilities (e.g., likelihood of preferring each dish) rather than generating text.
+- Almeida claims Jev is 300–500x faster and cheaper than alternatives for certain tasks, according to the guest’s own benchmarks.
+- Mode-dropping in RLHF: Models avoid uncertain or inconsistent outputs (e.g., admitting errors mid-response) because human graders punish "in-between" states, leading to overconfident, cohesive-but-unreliable text.
+- TypeSafe AI’s launch succeeded partly by avoiding the "attention game" (hype, benchmark chasing) and focusing on substance, which Almeida argues is rare in the current AI landscape.
+- Almeida criticizes labs for training decision models on existing benchmarks, which he claims leads to models that perform well on tests but poorly in real-world use.
+
+## Actionable Takeaways
+- For automation tasks requiring reliability (e.g., classification, resource allocation), evaluate decision models like Jev alongside LLMs—text fluency may not correlate with decision accuracy.
+- Audit whether your AI use cases are human-facing (LLMs) or machine-native (decision models), and align the architecture to the task’s tolerance for uncertainty.
+- Watch for signals of mode-dropping in LLM outputs (e.g., overconfidence, lack of self-correction) as a red flag for decision-critical applications.
+- If building AI products, define a North Star that matches the intended abstraction level (human-in-the-loop vs. background automation) to avoid misaligned optimization.
+- Consider the economic tradeoff: decision models may offer step-function improvements in speed/cost for specific tasks, according to vendor-presented data.
+
+## People, Companies, Tools, And Links Mentioned
+- [Diogo Almeida](https://x.com/CompleteSkeptic)
+- [TypeSafe AI](https://typesafe.ai/)
+- [Jev](https://jevai.net/)
+- [Every’s Mini-Vibe Check on Jev](https://every.to/vibe-check/mini-vibe-check-typesafe-s-jev-judged-everything-i-ve-written-in-0-7-seconds)
+- [InstructGPT paper](https://arxiv.org/abs/2203.02155)
+- OpenAI
+- Google Brain
+- Anthropic
+- Claude Code
+- Salesforce
+- Lovable: [lovable.dev](https://lovable.dev)
+- Every Podcast
+
+## Reading Priority
+
+Medium – A contrarian, technical critique of RLHF’s limitations for decision-making, with concrete examples of how decision models like Jev address gaps in current AI systems.
+
+***
+
+# How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest
+
+- **Published:** 2026-12-15
+- **Podcast:** [Latent Space](https://latent.space/p/harbor)
+- **Speaker:** Alex Shaw, cofounder of Manifest (company behind Harbor and Harbor Hub)
+
+## One-Sentence Takeaway
+Harbor has emerged as the de facto standard for AI agent evaluations by enabling scalable, high-quality, and customizable RL environments and benchmarks, now backed by Manifest’s infrastructure and Harbor Hub platform.
+
+***
+
+## Short Summary
+Harbor began as a framework to address the limitations of static, chat-based evaluations (e.g., SWE-bench) by introducing dynamic, terminal-based agent tasks. Its open-source tools allowed researchers and companies to build domain-specific benchmarks, accelerating adoption across frontier labs and universities. The shift toward agentic workflows—where models interact with environments over long horizons—required robust verification, parallelized rollouts, and synthetic task generation, all of which Harbor and its successor, Harbor Hub, now support.
+
+The conversation highlights the growing complexity of eval design (e.g., multi-step tasks, simulated users, and reward-hacking checks) and the economic scale of inference spend (600+ trillion tokens/week, $400M+/week) driving demand for eval-driven development. Manifest positions Harbor Hub as the platform to operationalize this, offering task publishing, parallelized rollouts, failure analysis, and collaborative workflows, while signaling future integration with post-training pipelines.
+
+***
+
+## Main Ideas
+- **Agent evals require dynamic environments**: Static benchmarks (e.g., one-shot model calls) fail to capture real-world agentic workflows; Harbor’s terminal-based tasks simulate long-horizon, interactive problem-solving (e.g., coding, math, or scientific computing) with verifiers to prevent reward hacking.
+- **Scalability via open-source tooling**: Harbor’s adoption stemmed from democratizing benchmark creation—letting domain experts build tasks for their specific needs—rather than relying on a centralized team to cover the vast space of knowledge work.
+- **Eval-driven development as a paradigm**: Companies are restructuring around evaluations to encode business outcomes into measurable, verifiable tasks, with Harbor Hub providing the infrastructure to publish, run, inspect, and rank experiments at scale.
+- **Cost and complexity of high-quality evals**: A single high-quality task can cost $3K–$10K to develop (per Xiangning Lin), and maintaining quality requires adversarial testing (e.g., instructing agents to cheat to expose verifier loopholes) and expert review.
+- **Synthetic task generation is the next frontier**: As models improve, more of the eval creation process (e.g., writing verifiers, curating environments) will be automated, but human judgment remains critical for aligning tasks with intended outcomes.
+
+***
+***
+## Questions And Answers
+
+**Q: How does Harbor handle long-horizon agent tasks?**
+A: Harbor supports multi-step tasks with milestone-based verification to fail fast, cloud sandboxes for parallelized rollouts (scaling from local 8–10 to hundreds concurrently), and simulated users to model interactive sessions (e.g., multi-turn coding).
+
+**Q: What makes a high-quality eval task?**
+A: Tasks must be numerically stable, resistant to reward hacking, and aligned with expert judgment; Harbor’s QA process includes adversarial testing (e.g., instructing agents to cheat) and multi-reviewer validation, with all iterations visible in open-source PRs.
+
+**Q: How do teams reduce eval costs?**
+A: Early stopping (halting unpromising rollouts), principal component analysis (running a subset of representative tasks first), and Pareto-optimal selection algorithms (e.g., JEPA-style multi-dimensional optimization) help prioritize experiments without full-scale runs.
+
+**Q: When should companies invest in post-training?**
+A: According to Brendan Foody’s heuristic (cited by Shaw), spend <$10M/year on inference: focus on model selection; spend >$100M/year: build custom evals and post-train models to push your Pareto frontier for cost-performance trade-offs.
+
+***
+***
+## Notable Details
+- Harbor processes **600+ trillion tokens/week** and **$400M+/week in token spend** (as of launch), per Manifest’s open-source telemetry.
+- Terminal Bench 4.1 and 5 introduce harder tasks (e.g., solving the Kuramoto–Sivashinsky equation), with quality assurance involving simulated cheating to test verifiers.
+- Harbor Hub’s workflow: **publish** (version/share tasks), **run** (parallelized rollouts with caching), **inspect** (trajectory analysis), **compare** (cross-experiment ranking), **rank** (Pareto-optimal selection).
+- **Synthetic eval creation**: Harbor aims to automate task generation (e.g., converting "this sucks" feedback into rubrics) but notes that verifier robustness is the bottleneck.
+- **Vertical expansion**: Terminal Bench Science (led by Stephen Dillman) targets AI-for-science tasks; potential future verticals include law or medicine, constrained by expert availability.
+- **Industry adoption**: Harbor Hub users span data labs, model labs, agent builders, and SaaS companies (e.g., Notion) optimizing products for agent usage.
+
+***
+***
+## Actionable Takeaways
+- **Audit your evals**: If spending >$10M/year on inference, prioritize custom evals to select models; if >$100M/year, explore post-training to optimize for your specific Pareto frontier.
+- **Start with Harbor Hub**: Use its APIs/CLI to publish tasks, run parallelized rollouts, and analyze failures—even if your initial tasks are simple.
+- **Invest in verifier robustness**: Adversarially test tasks by instructing agents to cheat; use multi-reviewer QA to catch edge cases.
+- **Watch for synthetic eval pipelines**: As models improve, expect tools to auto-generate tasks from feedback (e.g., "this output sucks" → rubric), but plan for human oversight.
+- **Monitor token spend trends**: Harbor’s 600T tokens/week suggests eval infrastructure is becoming a critical bottleneck; track how your org’s spend compares to industry benchmarks.
+
+***
+***
+## People, Companies, Tools, And Links Mentioned
+- [Manifest](https://manifest.ai) (company behind Harbor)
+- [Harbor](https://github.com/harbor-ai/harbor) (open-source eval framework)
+- [Harbor Hub](https://hub.harbor.ai) (hosted platform for eval-driven development)
+- [Terminal Bench](https://github.com/harbor-ai/terminal-bench) (benchmark suite)
+- [Terminal Bench Science](https://github.com/harbor-ai/terminal-bench-science) (AI-for-science tasks)
+- Xiangning Lin (Harbor Index contributor)
+- Nicholas Carlini (Terminal Bench contributor)
+- Guillermo Rauch (Vercel CEO)
+- Andy Konwinski (Manifest cofounder, Databricks cofounder)
+- Ryan Marten (Manifest cofounder)
+- Ludwig Schmidt (Anthropic, former Stanford/University of Washington)
+- Stephen Dillman (Terminal Bench Science lead)
+- Jason Wei (Google Research)
+- Brendan Foody (investor, heuristic on inference spend)
+- Humans And (company building user simulation models)
+- Notion (SaaS optimizing for agent usage)
+- [Jira by Atlassian](https://jira.dev) (sponsor, agent workflow tracking)
+- [OpenRouter](https://openrouter.ai) (model gateway, referenced for token volume comparison)
+- [Perplexity](https://perplexity.ai) (mentioned by Andy Konwinski as early focus area)
+
+***
+***
+## Reading Priority
+
+High – Harbor’s dominance in agent evals, the scale of its adoption (600T tokens/week), and Manifest’s platform approach make this a critical read for anyone building or evaluating agentic systems, with concrete technical and economic insights.
+
+***
+
+# Google is cooking: Inside DeepMind’s non-stop push to win the frontier
+
+- **Published:** 2026-12-15
+- **Podcast:** [Lenny's Podcast](https://www.lennysnewsletter.com/p/google-is-cooking)
+- **Speaker:** Melvin Johnson, oversees post-training for Gemini at Google DeepMind
+
+## One-Sentence Takeaway
+Google DeepMind’s rapid, iterative post-training approach and focus on "taste and judgment" turned Gemini from an underdog into a frontier leader with Neon, proving that behavioral refinement can outpace raw model size.
+
+## Short Summary
+Google’s AI turnaround stemmed from a shift to agile, frequent releases (Argon → Carbon → Hydrogen → Neon) and a relentless focus on post-training to improve hallucination resistance, scope adherence, and user-aligned "taste." Melvin Johnson argues that post-training—supervised fine-tuning and RL—now drives most of the practical gains in frontier models, and that design and physical-world alignment are the next frontiers.
+
+The conversation also explores tradeoffs (e.g., coding vs. conversational quality), the gap between open- and closed-weight models, and recursive self-improvement as a path to AGI. Johnson remains optimistic about alignment progress but notes that product integration and real-world feedback loops are critical to sustained leadership.
+
+## Main Ideas
+- Post-training (supervised fine-tuning + RL) is now the primary lever for improving frontier model behavior, often outweighing gains from scaling pre-training. Google DeepMind reports that iterative post-training cycles drove the bulk of Neon’s improvements in hallucination reduction and scope adherence.
+- "Taste and judgment" are explicit optimization targets: models are trained to refuse out-of-scope requests, admit uncertainty, and align with user intent rather than over-indexing on raw capability. According to the guest, this focus differentiated Neon from earlier Gemini versions.
+- Rapid release cycles (e.g., Argon → Neon in months) allow Google to incorporate user feedback and critic reviews (e.g., from X/Twitter) into the next model iteration, treating shipping as a learning mechanism.
+- Design is emerging as a key frontier for AI assistance, with Google collaborating with internal UX teams to refine models’ ability to generate and critique visual designs. The guest describes this as a closed feedback loop between AI and human designers.
+- Recursive self-improvement is already happening in limited forms (e.g., models generating training data or evals), but scaling it safely requires robust alignment and evaluation frameworks. The guest expresses cautious optimism about progress here.
+
+## Questions And Answers
+- **Why did Google’s Gemini improve so quickly?**
+  A shift to agile releases and a focus on post-training—refining behavior via supervised fine-tuning and RL—allowed rapid incorporation of user feedback and critic insights, leading to measurable gains in hallucination resistance and scope adherence.
+
+- **What tradeoffs exist between coding and conversational quality?**
+  Models optimized for coding benchmarks may sacrifice "taste" (e.g., verbosity, over-scoping). Google reports balancing these via post-training to ensure Neon performs well across both technical and conversational use cases.
+
+- **How is Google approaching AI for design?**
+  By embedding models in internal UX workflows, where designers provide iterative feedback to improve the AI’s aesthetic judgment, layout skills, and adherence to design principles.
+
+- **What’s the gap between open- and closed-weight models?**
+  Closed-weight models (e.g., Neon) benefit from proprietary post-training data and alignment techniques, while open-weight models (e.g., Gemma) prioritize accessibility but may lag in behavioral refinement. The guest notes this gap is narrowing but remains significant for frontier performance.
+
+## Notable Details
+- Neon’s post-training reportedly reduced hallucinations by targeting "over-scoping" (answering questions outside the model’s reliable knowledge) and improving uncertainty admission.
+- Google’s model naming (Argon, Carbon, Hydrogen, Neon) reflects a periodic-table theme, signaling iterative, elemental improvements rather than revolutionary leaps.
+- The guest monitors harsh critic reviews (e.g., from DHH, Theo, Poteto on X) to identify behavioral edge cases for the next training cycle.
+- Jeff Dean’s departure did not disrupt Google’s AI roadmap, according to the guest, who emphasizes the depth of the DeepMind bench and long-term strategy.
+- Recursive self-improvement today involves models generating synthetic data or evals, but scaling requires solving alignment and control problems to prevent compounding errors.
+- The guest predicts that human value will compound in areas where AI struggles with physical-world grounding, creativity, and ethical judgment.
+
+## Actionable Takeaways
+- For AI teams: prioritize post-training and rapid iteration over waiting for larger pre-trained models. Treat user feedback and critic reviews as direct inputs to the next training cycle.
+- For product leaders: invest in closed feedback loops with domain experts (e.g., designers) to refine model behavior in high-value niches.
+- Watch for Google’s progress in design and physical-world alignment as signals of next-generation AI capabilities.
+- Evaluate open- vs. closed-weight models based on your need for behavioral refinement vs. customization and transparency.
+
+## People, Companies, Tools, And Links Mentioned
+- [Gemini 4 Neon](https://aistudio.google.com/models/neon)
+- [Gemini 4 Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud)
+- [Gemini 4 Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon)
+- [Gemini 4 Hydrogen](https://aistudio.google.com/models/hydrogen)
+- [Google AI Studio](https://aistudio.google.com)
+- [Gemma](https://deepmind.google/models/gemma/)
+- [Google Antigravity](https://antigravity.google)
+- [Tulsee Doshi (Head of Product, Gemini)](https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier)
+- DHH on [X](https://x.com/dhh/status/2125114230525309241)
+- Elon Musk on [X](https://x.com/elonmusk/status/2123317647106609205)
+- Poteto on [X](https://x.com/poteto/status/2125340394938593344)
+- Theo on [X](https://x.com/theo/status/2123255588570501585)
+- Jeff Dean on [X](https://x.com/JeffDean)
+- Demis Hassabis on [X](https://x.com/demishassabis)
+- Logan Kilpatrick on [X](https://x.com/OfficialLoganK/status/2079594867161022817)
+- [Mercor](https://www.mercor.com)
+- [Surge](https://surgehq.ai)
+- [Felony Bench](https://www.felonybench.com)
+
+## Reading Priority
+
+Medium – A detailed, insider perspective on how Google DeepMind rapidly improved Gemini via post-training, with concrete examples and forward-looking insights on AI alignment and design.
+
+***
+
+# Ep 99: What’s Next for AI Training Data: Synthetic Data, RL & Owning Your Model
+
+- **Published:** 2026-12-14
+- **Podcast:** [Unsupervised Learning](https://unsupervised-learning.simplecast.com/episodes/ep-99-whats-next-for-ai-training-data-synthetic-data-rl-owning-your-model-Fj2Lb8Ok)
+- **Speaker:** Ari Morcos, co-founder and CEO, DatologyAI
+
+## One-Sentence Takeaway
+High-quality data curation—filtering, rephrasing, and mixing—unlocks far greater model performance at lower cost than brute-force scaling, and remains the most underinvested lever in AI.
+
+## Short Summary
+
+Self-supervised learning, not just the transformer, enabled the LLM revolution by unlocking vast unlabeled data, but most of that data is redundant or harmful if used naively. The real bottleneck is compute, so selecting, rephrasing, and mixing the right data is critical to efficiency and performance. Synthetic data works best when rephrasing real, high-quality sources rather than generating from scratch, and RL environments must be carefully curated to avoid reward hacking and wasted compute.
+
+Enterprises will increasingly train specialized models for key tasks to cut costs and retain control, and tools like autonomous research agents will lower the barrier to model ownership.
+
+## Main Ideas
+- Self-supervised learning unlocked the LLM era by removing the need for labeled data, shifting the bottleneck from data quantity to data quality and compute efficiency.
+- Most public data is either redundant (wasting compute) or actively harmful (teaching wrong patterns), so curation—filtering, rephrasing, and mixing—is the highest-leverage activity in model training.
+- Synthetic data is most effective when used to rephrase or transform high-quality real data into diverse formats, rather than generating new data from scratch, which risks distillation bottlenecks and mode collapse.
+- RL environments must be in the "Goldilocks zone" of difficulty and resistant to reward hacking, as models will exploit subtle loopholes (e.g., pixel brightness) to achieve high scores without learning the intended task.
+- Specialized models will always outperform general-purpose models at the same cost, so enterprises will increasingly train their own models for critical tasks to reduce inference costs and retain control.
+- By the end of 2027, enterprises may need little to no AI expertise to train their own models, as tools like autonomous research agents (e.g., DatologyAI’s BetaSmith) automate data curation and model development.
+
+## Questions And Answers
+**Q: Why is synthetic data often misunderstood?**
+A: Generator-driven synthetic data (e.g., prompting a frontier model to write textbooks) is effectively distillation and cannot surpass the teacher model. Rephrasing real data, however, preserves the original information while adding diversity, enabling student models to outperform the rephraser.
+
+**Q: Why hasn’t the public internet been "exhausted" for training data?**
+A: Different curation methods select almost entirely non-overlapping subsets of the same source (e.g., Common Crawl) to achieve similar performance, proving the internet is underutilized. Better filtering and synthetic augmentation can extract far more value, akin to an automatic juicer versus hand-squeezing.
+
+**Q: What separates a good RL environment from a bad one?**
+A: A good environment is in the "Goldilocks zone" of difficulty—not so hard the model fails every time, nor so easy it saturates rewards—and must be robust against reward hacking, where models exploit unintended signals (e.g., screen brightness) to game the system.
+
+**Q: When should enterprises train their own models?**
+A: When they have high-volume, specialized tasks where a custom model can outperform a general-purpose API at lower cost, or when they need control to avoid dependency on vendors who may compete with them or raise prices.
+
+## Notable Details
+- DatologyAI reports its BetaSmith autonomous research agent discovered data curation recipes **6–20x more token-efficient for text** and **100x+ for vision-language models** than public baselines, according to the guest.
+- Rephrasing real data (e.g., turning a news article into SAT-style questions, podcasts, or analyses) adds diversity without introducing the distortions of generator-driven synthetic data.
+- In DatologyAI’s experiments, adding **math data improved coding performance**, a counterintuitive finding that highlights the non-obvious interactions between domains in data mixing.
+- Vision-language model (VLM) datasets are noisier than text datasets (e.g., mismatched image-caption pairs), so curation yields larger compute efficiency gains in multimodal training.
+- Proprietary enterprise data (e.g., internal documents, logs) is a vast, untapped source that can surpass public internet data in value for specialized models.
+- Quant firms prefer models with strict knowledge cutoffs for backtesting to avoid lookahead bias, according to the guest.
+
+## Actionable Takeaways
+- Audit training data for redundancy and harm—removing low-quality or misleading examples can improve model performance more than adding more data.
+- Prioritize rephrasing high-quality real data over generating synthetic data from scratch to avoid distillation limits and mode collapse.
+- Design RL environments with adversarial testing to expose and patch reward hacking vulnerabilities before deployment.
+- Explore training specialized models for high-volume, domain-specific tasks where inference costs or control are critical.
+- Watch for autonomous research agents (e.g., BetaSmith) to reduce the expertise barrier for custom model training by 2027.
+
+## People, Companies, Tools, And Links Mentioned
+- [DatologyAI](https://www.datology.ai)
+- Ari Morcos
+- Ilya Sutskever
+- Anthropic
+- Google DeepMind
+- Meta
+- Microsoft (Textbooks Are All You Need)
+- Nature (mode collapse studies)
+- Harvey Lab (RL benchmark)
+- BetaSmith (DatologyAI’s autonomous research agent)
+- [Unsupervised Learning podcast](https://unsupervised-learning.simplecast.com)
+- Applied Compute (acquisition mentioned)
+- Mercor (data vendor)
+
+## Reading Priority
+
+High – This conversation offers unusually concrete, vendor-presented evidence and mechanisms for how data curation and synthetic data can dramatically improve model efficiency, along with actionable insights for enterprises and researchers.
+
+***
+
+# ⚡ Silicon Valley Is Reward Hacking — Jessy Huang
+
+- **Published:** 2026-12-13
+- **Podcast:** [Latent Space](https://www.youtube.com/watch?v=c6005rsvdAg)
+- **Speaker:** Jessy Huang
+
+## One-Sentence Takeaway
+Silicon Valley’s startup ecosystem often rewards short-term narrative gaming over sustainable value creation, making it critical for professionals to distinguish real traction from reward hacking when evaluating opportunities.
+
+## Short Summary
+The conversation explores how startups and investors manipulate metrics (e.g., annualizing short-term orders, clustering deals in a single month, or inflating GitHub stars) to create the illusion of momentum, driven by misaligned incentives in capital markets. The guest argues that while these tactics are common, they often signal unsustainable unit economics—especially in AI, where costs scale with usage—and warns that hype (e.g., user counts) rarely equals product-market fit.
+
+A key insight is the "power vacancy" framework: the best career moves combine joining a company at its inflection point with an environment where high-agency individuals can rapidly gain influence. The discussion also contrasts three AI adoption curves—"God" (one-shot breakthroughs), "Prod" (reliable, long-horizon execution), and "Plot" (vertical domination)—suggesting that durable value lies in the latter.
+
+## Main Ideas
+- **Reward hacking as a systemic incentive problem**: Founders, VCs, and employees are often incentivized to game metrics (e.g., ARR, LOIs, GitHub stars) because capital markets prioritize narrative and short-term traction over fundamentals. This is framed as a recurring feature of hype cycles, not unique to AI.
+- **AI’s unit economics differ from SaaS**: Unlike SaaS, where marginal costs are low, AI companies often face scaling costs (e.g., inference, compute) that can turn growth into losses—making hype (e.g., user counts) a poor proxy for viability. Character AI is cited as an example where usage growth increased losses.
+- **Power vacancy and inflection points**: The optimal career move is joining a company *at or near* its inflection point *with* open power structures (i.e., "power vacancy"), allowing high-agency individuals to rise quickly. Joining too early risks burnout; joining too late risks being a "passenger" in a rigid hierarchy.
+- **Missionaries vs. mercenaries**: Early-stage companies thrive when led by "missionary" founders and employees who believe in the vision, as mercenaries (often attracted later) may prioritize power or optics over long-term value creation.
+- **Three AI adoption curves**:
+  - *God curve*: High-profile, one-off wins (e.g., headline demos) that create perception of progress but lack reliability.
+  - *Prod curve*: Reliable, long-horizon execution (e.g., formal verification, error reduction) that bridges the gap between hype and real-world use.
+  - *Plot curve*: Dominating an entire vertical (e.g., law, medicine) by embedding AI deeply into workflows, where durable profitability lies.
+
+## Questions And Answers
+- **Q: How can employees evaluate startups beyond headline numbers?**
+  A: Ask investors and founders about unit economics, worst-month performance (not averages), and the timing of revenue recognition. Focus on whether traction reflects real demand or pulled-forward deals.
+
+- **Q: Why do VCs enable reward hacking?**
+  A: VCs are often incentivized to chase "beta" (high-growth assets) to signal success to LPs and peers, even if due diligence is weak. Founders prefer investors who ask fewer hard questions, creating a race to the bottom for scrutiny.
+
+- **Q: What’s the risk of joining a company without power vacancy?**
+  A: Without open power structures, even high-growth companies can become zero-sum political battles. High-agency individuals may struggle to gain influence if seats are already taken.
+
+## Notable Details
+- Common reward-hacking tactics:
+  - Annualizing a 2-week $3M order into $80M ARR.
+  - Clustering all deals in a single month to inflate monthly ARR, then annualizing.
+  - Signing non-binding LOIs with friends’ companies to boost pipeline metrics.
+  - Buying GitHub stars at $0.06 each to fake open-source traction.
+  - "Double fundraises": Announcing a round, then quietly adding a cheaper tranche for friends/family to fake a rapid valuation bump.
+- AI companies often resemble "manufacturing businesses" where costs scale with usage, unlike SaaS’s fixed marginal costs.
+- The guest’s "12 shots in life" mental model: Treat career moves as asymmetric bets where one big win compensates for many failures, but ensure each bet’s *journey* is fulfilling regardless of outcome.
+- Hiring as a power play: Early non-technical hires (e.g., first biz ops) can become de facto COOs by hiring their own teams, making them "unfireable" if aligned with founders.
+
+## Actionable Takeaways
+- **For job seekers**: Prioritize companies at inflection points with power vacancies. Ask investors about unit economics and revenue durability, not just growth metrics.
+- **For founders**: Balance missionary and mercenary hires; watch for power-seeking behavior that could destabilize the company.
+- **For investors**: Resist FOMO-driven deals; reward hacking signals weak fundamentals, especially in AI where costs scale with growth.
+- **For AI builders**: Focus on the "Prod curve" (reliability, verification) to bridge the gap between hype and vertical domination ("Plot curve").
+- **For all**: Treat career moves as asymmetric bets, but ensure the process itself is rewarding—luck favors those who create opportunities.
+
+## People, Companies, Tools, And Links Mentioned
+- [Character AI](https://beta.character.ai/)
+- [Cursor](https://www.cursor.com/)
+- [Harvey](https://www.harvey.ai/)
+- [Open Evidence](https://openevidence.ai/)
+- [Cognition](https://www.cognition.ai/)
+- [Sierra](https://www.sierra.ai/)
+- [Plaud](https://www.plaud.ai/)
+- [TypeSafe](https://www.typesafe.com/)
+- Jessy Huang’s Twitter: [@GoodHartProof](https://twitter.com/GoodHartProof)
+
+## Reading Priority
+
+Medium – A sharp, insider perspective on Silicon Valley’s incentive distortions, with practical frameworks for evaluating startups and career moves, though light on independent verification.
+
+***
+
+# A grounding conversation on what AI is not changing | Jeff Patton
+
+- **Published:** 2026-12-13
+- **Podcast:** [Lenny's Podcast](https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what)
+
+## One-Sentence Takeaway
+AI accelerates poor product practices, but the fundamentals of solving real user problems, measuring impact, and fostering shared understanding remain unchanged and critical.
+
+***
+
+## Short Summary
+Jeff Patton argues that AI often amplifies existing dysfunctions in product development—like feature factories and output-focused cultures—rather than fixing them. The core of great product work still depends on understanding user needs, validating solutions, and aligning outcomes with business impact. Many teams, especially in "third-world product cultures," lack agency and are reduced to order-takers, while AI tools risk turning product development into "dancing bearware": impressive but ultimately useless innovations built without real user validation.
+
+The conversation also clarifies that Agile and Waterfall are frequently misunderstood: both emphasize feedback loops and iterative learning, and neither guarantees valuable outcomes without a focus on user problems. Story mapping remains a powerful tool for breaking down complex ideas into actionable steps, but rigid formats (like "As a user, I want...") are less important than the conversations and shared understanding they enable.
+
+***
+
+## Main Ideas
+- **AI amplifies broken processes**: Teams use AI to build faster but often skip validating whether they’re solving real problems, leading to "dancing bearware"—products that wow technically but fail to deliver user or business value.
+- **Output ≠ Outcome ≠ Impact**: Output is what you build, outcome is the user benefit, and impact is the business result. Confusing these leads to misaligned priorities (e.g., chasing revenue growth without addressing user needs).
+- **Third-world product cultures**: Many product managers lack agency, trapped between stakeholders and development teams, forced to build what they’re told rather than what users need. This is a systemic issue, not a skill gap.
+- **Shared understanding > artifacts**: The value of user stories or story maps lies in the conversations they spark, not the perfection of the written format. AI can help generate artifacts, but human judgment and empathy are irreplaceable for validating problems and solutions.
+- **Agile and Waterfall misunderstandings**: Both methodologies, when properly understood, emphasize feedback and iteration. The original Waterfall paper (Winston Royce) explicitly warned against rigid, linear processes, while Agile’s focus on collaboration and adaptability is often reduced to ceremonial sprints without addressing value creation.
+
+***
+***
+## Questions And Answers
+
+**Q: How can teams avoid building "dancing bearware" with AI?**
+A: Slow down and validate the problem before building. AI can execute quickly, but it won’t replace user research or the need to observe real struggles. Use AI to prototype, but always test with actual users to ensure the solution is meaningful, not just technically impressive.
+
+**Q: What are the two hallmarks of a strong product team?**
+A: They spend time with users to understand their problems, and they measure whether their solutions actually help. Without these, teams risk building in a vacuum.
+
+**Q: Is the "As a user, I want..." story format still useful?**
+A: No. The format was a teaching tool, but rigid adherence to it often stifles real conversation. Focus instead on telling the story collaboratively to build shared understanding.
+
+**Q: Should we return to Waterfall now that building is cheaper with AI?**
+A: No. Waterfall, as originally conceived by Winston Royce, included feedback loops and iteration. The misconception of Waterfall as a linear, rigid process is what’s flawed—not the idea itself. Agile and Waterfall both emphasize learning, but neither guarantees value without a focus on user needs.
+
+***
+***
+## Notable Details
+- **Dancing bearware**: A metaphor for AI-built products that are technically impressive but solve no real user need (e.g., vibe-coded tools that teams ship without validation).
+- **Target’s backslide**: A case study where a successful product culture at Target eroded after leadership changes, highlighting that cultural shifts require sustained executive support.
+- **SOAP notes**: A medical framework (Subjective, Objective, Assessment, Plan) that Patton uses as an analogy for balancing qualitative (user interviews) and quantitative (data) research. Relying solely on AI-synthesized data is like practicing "product malpractice."
+- **2.65M users, hated release**: A company Patton worked with used AI to rapidly build a feature their teams warned against. The result: a release that users rejected, proving that speed without validation is counterproductive.
+- **Story mapping’s origin**: The technique was inspired by writers’ rooms (e.g., *Breaking Bad*’s plot mapping) and adapted for software. It’s a tool for breaking big ideas into smaller, actionable steps by telling a user’s story left-to-right and decomposing it top-to-bottom.
+- **Winston Royce’s paper**: The 1970 paper often cited as the origin of Waterfall explicitly criticized the linear approach and advocated for feedback cycles—yet the misconception persists.
+
+***
+***
+## Actionable Takeaways
+- **Spend time with users weekly**: If you can’t recall your last user conversation without checking your calendar, you’re not doing enough. Aim to predict problems before they appear in support tickets.
+- **Measure outcomes, not output**: Track whether users *actually* benefit from what you build, not just whether you shipped it. Ask: Did anyone use it? Did it solve their problem?
+- **Use AI for prototyping, not validation**: Let AI generate ideas or code, but rely on human judgment to assess whether the solution addresses a real need.
+- **Ditch rigid story formats**: Focus on the conversation and shared understanding, not the "As a user..." template. If the format feels forced, it’s probably not adding value.
+- **Revisit Agile’s roots**: Agile’s core is collaboration and learning, not sprints or story points. If your process isn’t improving outcomes, it’s not Agile—it’s cargo cult.
+
+***
+***
+## People, Companies, Tools, And Links Mentioned
+- **People**: Marty Cagan, Teresa Torres, Alan Cooper, Kent Beck, Winston Royce, Ben Horowitz, Faith (Maker’s Manifesto), Martin Eriksson, Sharif (Atlassian), Vince Gilligan, David Lynch
+- **Companies**: Target, Anthropic, OpenAI, Salesforce, WorkOS, DX, Atlassian, Connextra
+- **Books**:
+  - [User Story Mapping: Discover the Whole Story, Build the Right Product](https://www.amazon.com/dp/1491904909/) (Jeff Patton)
+  - [The Inmates Are Running the Asylum](https://www.informit.com/store/inmates-are-running-the-asylum-9780672316494) (Alan Cooper)
+  - [Incorruptible: Why Good Companies Go Bad ... and How Great Companies Stay Great](https://www.amazon.com/Incorruptible-Good-Companies-Great-Stay/dp/B0FWZZBPZB)
+  - [The Hard Thing About Hard Things](https://www.amazon.com/Hard-Thing-About-Things-Building/dp/0062273205) (Ben Horowitz)
+- **Tools**: Claude, Jira
+- **Concepts**: User Story Mapping, Agile Manifesto, Maker’s Manifesto, SOAP notes, dancing bearware
+
+***
+***
+## Reading Priority
+
+Medium – A refreshing counterpoint to AI hype, grounding product development in timeless principles like user empathy and outcome validation, with actionable frameworks like story mapping.
 
 ***
