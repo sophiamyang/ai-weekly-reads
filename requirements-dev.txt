@@ -1,2 +1,2 @@
 pytest>=9.1.1,<10
-pyflakes>=3.0,<4
+pyflakes>=4.1.0,<5
