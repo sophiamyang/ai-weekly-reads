@@ -84,7 +84,7 @@ The conversation highlights the rapid evolution from context-window optimization
 - Benchmark (VC firm)
 - Eric Vishria (Benchmark)
 - Cursor (IDE)
-- Cloud Code (competitor)
+- Claude Code (competitor)
 - TreeSitter (parsing tool)
 - Cognition (DeepWiki)
 - Andrej Karpathy
@@ -356,8 +356,8 @@ A: Teams are smaller (e.g., 4 people at $10M ARR), with fewer engineers but more
 - **For enterprises**: AI-native startups can reach $2M ARR in 3 months—adjust expectations for traction and team size accordingly.
 
 ## People, Companies, Tools, And Links Mentioned
-- **People**: Jared Friedman, Gary Tan, Pete Kuman, Paul Graham, Peter Steinberger, Boris Cherney, Blake Scholl, Nat Friedman, Danny Gross
-- **Companies**: Y Combinator, Scribd, Conductor, Cmux, Cappy, Lemon Slice, Wafer, DeepGram, Corgi, Ploy, StarCloud, Boom Supersonic, Scale AI, Optimizely, OpenClaw, CloudCode, Agent Mail, Instinct, Grokbot, Dot, Muse, Harvey, Libora, Together AI, Modal, Andromeda (Nat Friedman/Daniel Gross)
+- **People**: Jared Friedman, Gary Tan, Pete Kuman, Paul Graham, Peter Steinberger, Boris Cherny, Blake Scholl, Nat Friedman, Danny Gross
+- **Companies**: Y Combinator, Scribd, Conductor, Cmux, Cappy, Lemon Slice, Wafer, DeepGram, Corgi, Ploy, StarCloud, Boom Supersonic, Scale AI, Optimizely, OpenClaw, Agent Mail, Instinct, Grokbot, Dot, Muse, Harvey, Libora, Together AI, Modal, Andromeda (Nat Friedman/Daniel Gross)
 - **Tools/Projects**: Bookface, Work at a Startup, Co-Founder Matching, Startup School, Office Hour Simulator, QM (harness), GLM (model), DeepSeek (model), Claude Code, Codex, Hermés
 - **Links**: [Forward Deployed Podcast: How Y Combinator Reinvented Itself for AI](https://latent.space/p/yc-ai)
 
